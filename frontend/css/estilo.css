@@ -1,0 +1,57 @@
+/* Estilo base. Cores com contraste suficiente (WCAG 2.2) e ecrã adaptável. */
+:root {
+  --fundo: #ffffff;
+  --texto: #1b1b1f;
+  --marca: #1d3557;
+  --marca-texto: #ffffff;
+  --ligacao: #0b4f9c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+.topo {
+  padding: 1rem;
+  background: var(--marca);
+  color: var(--marca-texto);
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+a {
+  color: var(--ligacao);
+}
+
+/* Ligação para quem usa só o teclado: aparece quando recebe o foco */
+.saltar {
+  position: absolute;
+  left: -999px;
+}
+
+.saltar:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  color: #000000;
+  z-index: 10;
+}
+
+:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}

@@ -1,0 +1,10 @@
+# Ficheiros gerados pela compilação
+out/
+
+# Ficheiros do editor
+.idea/
+.vscode/
+nbproject/private/
+
+# Configuração local com a palavra-passe da base de dados (o modelo config.exemplo.properties vai para o GitHub)
+config.properties
