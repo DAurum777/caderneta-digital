@@ -46,9 +46,34 @@
 
 # 
 
-# \## Documentação técnica
+## Documentação técnica
 
-# 
+Requisito: Java 17 ou superior, com o `javac` instalado (JDK). Para confirmar, corre `java -version` e `javac -version`.
+
+Compilar e executar, a partir da pasta principal do projecto:
+
+Windows (PowerShell):
+
+mkdir out -Force
+javac -encoding UTF-8 -d out src\ao\isptec\caderneta\Main.java src\ao\isptec\caderneta\controller\SaudeController.java src\ao\isptec\caderneta\util\Estaticos.java
+java -cp out ao.isptec.caderneta.Main
+
+
+Linux ou macOS:
+
+mkdir -p out
+javac -encoding UTF-8 -d out $(find src -name "*.java")
+java -cp out ao.isptec.caderneta.Main
+
+
+Depois abre `http://localhost:8080` no navegador. Deve aparecer a frase «A aplicação está a funcionar (servidor: ok).». Para parar o servidor, carrega em Ctrl+C.
+
+Pastas:
+
+- `src`: código Java do servidor e da API (endereços que começam por `/api`).
+- `frontend`: HTML, CSS e JavaScript dos ecrãs. O servidor Java entrega estes ficheiros.
+
+O servidor tem de arrancar na pasta principal do projecto, porque procura a pasta `frontend` a partir dela.
 
 # Por fazer.
 
