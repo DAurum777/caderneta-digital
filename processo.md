@@ -175,7 +175,7 @@ Fonte: o enunciado do Lab #02, secção «Tecnologias e ferramentas».
 
 ## Regras de uso da IA
 
-Usamos ferramentas de inteligência artificial no projecto, como apoio. O Paulo usou o Claude, da Anthropic, para organizar as tarefas, para se orientar no Git e no GitHub e para redigir e rever textos.
+Usamos a o Claude, da Anthropic, como ferramenta de apoio para organizar as tarefas, para se orientar no Git e no GitHub e para redigir e rever textos.
 
 Estas são as regras que vamos seguir:
 
@@ -191,3 +191,40 @@ Estas são as regras que vamos seguir:
 10. Usar a IA para rever e organizar texto.
 
 Fonte: o enunciado do Lab #02, secção «Fontes de consulta e uso da inteligência artificial», e a Definição de Pronto deste ficheiro.
+
+### Pergunta à IA (Actividade 8)
+
+Ferramenta: Gemini .
+
+Data: 13/12/2026.
+
+Pergunta feita: «Quais são os papéis do Scrum e os seus eventos?»
+
+Resposta obtida (texto da ferramenta, só com a disposição da lista e da tabela reposta):
+
+> **1. Os 3 Papéis do Scrum Team**
+>
+> O Scrum define um time coeso e autogerenciável, sem gerentes tradicionais atribuindo tarefas. Ele é composto por:
+>
+> - Product Owner (PO): Responsável por maximizar o valor do produto e gerenciar o Product Backlog. Define o que deve ser feito, prioriza os itens por valor e risco, e garante que o objetivo do produto esteja claro para todos.
+> - Scrum Master (SM): Responsável por garantir que o Scrum seja compreendido e aplicado conforme o Scrum Guide. Atua como facilitador e coach, remove impedimentos sistêmicos ou organizacionais e ajuda o time a melhorar suas práticas e colaboração.
+> - Developers (Desenvolvedores): Profissionais comprometidos em criar qualquer aspecto de um Incremento utilizável a cada Sprint. São multifuncionais e autogerenciáveis — decidem como transformar os itens do backlog em produto funcional, gerenciam o Sprint Backlog e mantêm a qualidade técnica.
+>
+> **2. Os 5 Eventos do Scrum**
+>
+> Todos os eventos têm timebox (duração máxima definida) para evitar reuniões longas e improdutivas, promovendo inspeção e adaptação:
+>
+> | Evento | Objetivo principal | Duração de referência (Sprint de 1 mês) |
+> |---|---|---|
+> | Sprint | O contêiner de todos os outros eventos. Entrega um Incremento de valor do produto. | Até 1 mês (comum: 1 a 2 semanas) |
+> | Sprint Planning | Define o que será entregue na Sprint e como o trabalho será realizado para atingir a Sprint Goal (Meta da Sprint). | Máximo de 8 horas |
+> | Daily Scrum | Reunião diária curta do time de Developers para inspecionar o progresso em direção à Sprint Goal e ajustar o plano diário. | Máximo de 15 minutos |
+> | Sprint Review | Inspeciona o resultado da Sprint com stakeholders e adapta o Product Backlog conforme o feedback e mudanças do contexto. | Máximo de 4 horas |
+> | Sprint Retrospective | Avalia como foi a Sprint em relação a pessoas, interações, processos, ferramentas e Definition of Done, definindo melhorias para a próxima. | Máximo de 3 horas |
+
+Análise:
+
+1. Termo desactualizado: a resposta fala em «papéis». O Scrum Guide 2020 fala em responsabilidades (accountabilities) dentro do Scrum Team (secção «Scrum Team»).
+2. Omissão: no Sprint Planning, a resposta só refere o quê e o como. O Guia tem três tópicos e o primeiro é o porquê, ou seja, por que a Sprint tem valor (secção «Sprint Planning»).
+
+Fonte: The Scrum Guide 2020, em scrumguides.org.
