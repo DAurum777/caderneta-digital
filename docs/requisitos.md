@@ -1,4 +1,4 @@
-# $ $ Requisitos da Caderneta Digital do Coordenador de Turno
+# # #Requisitos da Caderneta Digital do Coordenador de Turno
 
 ### Actores e perfis de utilizador
 
