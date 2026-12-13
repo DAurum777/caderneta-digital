@@ -84,3 +84,7 @@ Pedidos que rejeitamos:
 
 - RF12, agendar reuniões. Nenhum cenário o pede e nada depende dele. Com 5 sprints e 3 pessoas, preferimos acabar bem os módulos dos cenários. O RF11 já regista a data de cada reunião que aconteceu.
 - RF13, notificações e lembretes. Enviar mensagens exige e-mail ou SMS, ou seja, um serviço fora da aplicação. A aplicação executa só no computador (RNF11) e usa só dados fictícios (RNF10), por isso não temos como as enviar.
+
+### Diagrama de casos de uso
+
+![Diagrama de casos de uso](casos-de-uso.png)
