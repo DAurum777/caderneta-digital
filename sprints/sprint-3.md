@@ -54,11 +54,11 @@ Concluímos as quatro issues da sprint. Nenhuma voltou à lista do produto.
 
 O diagrama de casos de uso entrou no main com um commit directo, sem ramo, PR nem revisão. Isso não cumpre a Definição de Pronto e fica aqui escrito.
 
-Retorno do coordenador de turno:Noélio representou o coordenador
+Retorno do coordenador de turno: Noélio representou o coordenador.
 
-Quadro no fim da Sprint 3:
+Quadro da Sprint 3:
 
-![Quadro no fim da Sprint 3](../docs/quadros/sprint-3.png)
+![Quadro da Sprint 3](../docs/quadros/sprint-3.png)
 
 ## Medidas de fluxo da Sprint 3
 
@@ -74,7 +74,7 @@ O que correu bem: concluímos as quatro issues e todas fecharam com um PR.
 
 O que correu mal: só começámos o trabalho a 9/12. O PR do #12 foi juntado às 00h07 de 13/12 e o do #14 às 22h56 de 13/12. O diagrama entrou com um commit directo no main.
 
-Desafio a vigiar: o limite de 3 cartões em Em Curso cumpriu-se. Nunca tivemos mais de 3 cartões em Em Curso ao mesmo tempo.
+Desafio a vigiar: o limite de 3 cartões em Em Curso cumpriu-se. Nunca tivemos mais de 3 cartões em Em Curso ao mesmo tempo. O limite vale só para a coluna Em Curso. Na medida do trabalho em curso contámos também os cartões em Em revisão, porque o trabalho só acaba em Concluído. Por isso a medida deu 4.
 
 O que vamos mudar na Sprint 4:
 1. Exigir um pull request para entrar no main, nas definições do repositório.
@@ -82,6 +82,8 @@ O que vamos mudar na Sprint 4:
 3. Abrir os PRs mais cedo, para registar cada evento no próprio dia.
 
 O PR da reunião diária de 12/12/2026 foi juntado a 13/12/2026.
+
+A revisão e a retrospectiva fizeram-se a 13/12/2026. Registámo-las a 14/12/2026, depois da meia-noite. A hora do registo é a do merge deste PR no GitHub.
 
 ## Uso da IA na Sprint 3
 
