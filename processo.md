@@ -109,6 +109,10 @@ As nossas regras:
 
 Porque o limite é 3. Somos três e cada um trabalha numa issue de cada vez. Com o limite de 3, cada um tem uma issue em curso e ninguém começa coisas novas antes de acabar o que já abriu. As nossas sprints duram 4 dias e trabalhamos 3h a 4h por dia, em média. Uma issue aberta durante muito tempo põe em risco o Objectivo da Sprint. O Guia diz que, quando o trabalho em curso desce abaixo do limite, é o sinal para começar trabalho novo, e que ninguém deve puxar mais itens do que o limite. O GitHub só avisa quando passamos o limite e não bloqueia o cartão. Por isso o Dário vigia a coluna.
 
+As imagens do quadro ficam na pasta docs/quadros.
+
+![Quadro no fim da Sprint 3](docs/quadros/sprint3.png)
+
 O link do quadro está no README.
 
 Fonte: The Kanban Guide, secções «Defining and Visualizing the Workflow», «Actively Managing Items in a Workflow» e «Improving the Workflow».
@@ -175,7 +179,7 @@ Fonte: o enunciado do Lab #02, secção «Tecnologias e ferramentas».
 
 ## Regras de uso da IA
 
-Usamos a o Claude, da Anthropic, como ferramenta de apoio para organizar as tarefas, para se orientar no Git e no GitHub e para redigir e rever textos.
+Usamos o Claude, da Anthropic, como ferramenta de apoio para organizar as tarefas, para nos orientarmos no Git e no GitHub e para redigir e rever textos.
 
 Estas são as regras que vamos seguir:
 
