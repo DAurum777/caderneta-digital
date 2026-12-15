@@ -6,7 +6,7 @@ Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As ta
 
 
 
-\## Os cinco módulos e as tabelas
+## Os cinco módulos e as tabelas
 
 
 
@@ -26,11 +26,11 @@ Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As ta
 
 
 
-\## Tabelas criadas
+## Tabelas criadas
 
 
 
-\### utilizador
+### utilizador
 
 
 
@@ -44,11 +44,11 @@ Guarda quem entra na aplicação.
 
 | id | INT | Chave primária | Número automático |
 
-| nome\_utilizador | VARCHAR(50) | Único | Nome que a pessoa escreve para entrar |
+| nome_utilizador | VARCHAR(50) | Único | Nome que a pessoa escreve para entrar |
 
 | nome | VARCHAR(100) | | Nome completo |
 
-| palavra\_passe\_hash | VARCHAR(100) | | Hash da palavra-passe, no formato sal:hash |
+| palavra_passe_hash | VARCHAR(100) | | Hash da palavra-passe, no formato sal:hash |
 
 | perfil | ENUM | | Administrador, Coordenador de turno ou Direcção |
 
@@ -58,7 +58,7 @@ Nós nunca guardamos a palavra-passe. Guardamos o hash, que o ficheiro util/Hash
 
 
 
-\### turma
+### turma
 
 
 
@@ -82,7 +82,7 @@ Guarda as turmas. Os campos cobrem o requisito RF02, turnos, cursos, classes e t
 
 
 
-\### aluno
+### aluno
 
 
 
@@ -96,15 +96,15 @@ Guarda os alunos. Só guardamos os dados mínimos. Não há morada nem telefone.
 
 | id | INT | Chave primária | Número automático |
 
-| numero\_processo | VARCHAR(20) | Único | Número de processo do aluno |
+| numero_processo | VARCHAR(20) | Único | Número de processo do aluno |
 
 | nome | VARCHAR(100) | | Nome completo |
 
-| turma\_id | INT | Chave estrangeira para turma(id) | Turma do aluno |
+| turma_id | INT | Chave estrangeira para turma(id) | Turma do aluno |
 
 
 
-\## Tabelas propostas
+## Tabelas propostas
 
 
 
@@ -112,7 +112,7 @@ Os tipos destas tabelas são uma proposta.
 
 
 
-\### ocorrencia
+### ocorrencia
 
 
 
@@ -130,11 +130,11 @@ Guarda cada ocorrência que o coordenador regista.
 
 | descricao | TEXT | | O que aconteceu |
 
-| coordenador\_id | INT | Chave estrangeira para utilizador(id) | Coordenador que registou |
+| coordenador_id | INT | Chave estrangeira para utilizador(id) | Coordenador que registou |
 
 
 
-\### ocorrencia\_aluno
+### ocorrencia_aluno
 
 
 
@@ -146,9 +146,9 @@ Liga as ocorrências aos alunos. Uma ocorrência tem vários alunos, e um aluno 
 
 |---|---|---|---|
 
-| ocorrencia\_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência |
+| ocorrencia_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência |
 
-| aluno\_id | INT | Chave estrangeira para aluno(id) | Aluno que esteve na ocorrência |
+| aluno_id | INT | Chave estrangeira para aluno(id) | Aluno que esteve na ocorrência |
 
 
 
@@ -156,7 +156,7 @@ A chave primária junta os dois campos. Assim, o mesmo aluno não entra duas vez
 
 
 
-\### medida
+### medida
 
 
 
@@ -170,7 +170,7 @@ Guarda as medidas que o coordenador aplica a uma ocorrência.
 
 | id | INT | Chave primária | Número automático |
 
-| ocorrencia\_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência a que a medida responde |
+| ocorrencia_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência a que a medida responde |
 
 | descricao | TEXT | | Medida aplicada |
 
@@ -184,7 +184,7 @@ Os valores do campo estado estão por preencher.
 
 
 
-\## Histórico do aluno
+## Histórico do aluno
 
 
 
@@ -192,7 +192,7 @@ O histórico não tem tabela própria. É uma consulta que junta, para um aluno,
 
 
 
-\## Ligações entre as tabelas
+## Ligações entre as tabelas
 
 
 
@@ -200,17 +200,17 @@ O histórico não tem tabela própria. É uma consulta que junta, para um aluno,
 
 |---|---|
 
-| Uma turma tem muitos alunos | aluno.turma\_id aponta para turma.id |
+| Uma turma tem muitos alunos | aluno.turma_id aponta para turma.id |
 
-| Um coordenador regista muitas ocorrências | ocorrencia.coordenador\_id aponta para utilizador.id |
+| Um coordenador regista muitas ocorrências | ocorrencia.coordenador_id aponta para utilizador.id |
 
-| Uma ocorrência tem vários alunos e um aluno tem várias ocorrências | A tabela ocorrencia\_aluno liga as duas |
+| Uma ocorrência tem vários alunos e um aluno tem várias ocorrências | A tabela ocorrencia_aluno liga as duas |
 
-| Uma ocorrência tem várias medidas ou nenhuma | medida.ocorrencia\_id aponta para ocorrencia.id |
+| Uma ocorrência tem várias medidas ou nenhuma | medida.ocorrencia_id aponta para ocorrencia.id |
 
 
 
-\## Dados de teste
+## Dados de teste
 
 
 
@@ -218,7 +218,7 @@ O ficheiro database/seed.sql enche as tabelas utilizador, turma e aluno com dado
 
 
 
-\### Contas de teste
+### Contas de teste
 
 
 
@@ -238,7 +238,7 @@ Os três utilizadores do seed.sql usam palavras-passe fictícias, só para teste
 
 
 
-\### Como geramos os hashes
+### Como geramos os hashes
 
 
 
