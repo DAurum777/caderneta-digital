@@ -216,3 +216,63 @@ O histórico não tem tabela própria. É uma consulta que junta, para um aluno,
 
 O ficheiro database/seed.sql enche as tabelas utilizador, turma e aluno com dados fictícios. Tem 3 utilizadores, um por perfil, 3 turmas e 10 alunos. O schema.sql apaga as tabelas e cria-as de novo, por isso apaga também os dados. Corremos primeiro o schema.sql e depois o seed.sql.
 
+
+
+\### Contas de teste
+
+
+
+Os três utilizadores do seed.sql usam palavras-passe fictícias, só para testes.
+
+
+
+| Nome de utilizador | Perfil | Palavra-passe |
+
+|---|---|---|
+
+| administrador | Administrador | PALAVRA1 |
+
+| coordenador | Coordenador de turno | PALAVRA2 |
+
+| direccao | Direcção | PALAVRA3 |
+
+
+
+\### Como geramos os hashes
+
+
+
+Compilamos o util/Hash.java e corremos o método main com as palavras-passe que queremos. Cada linha que o programa escreve é o hash da palavra que está na mesma posição.
+
+
+
+```
+
+javac -encoding UTF-8 -d out src/ao/isptec/caderneta/util/Hash.java
+
+java -cp out ao.isptec.caderneta.util.Hash PALAVRA1 PALAVRA2 PALAVRA3
+
+```
+
+
+
+O sal é aleatório. Por isso, o hash da mesma palavra-passe sai diferente em cada execução. Todos servem.
+
+
+
+\### Como conferir uma palavra-passe e um hash
+
+
+
+Antes de o login existir, abrimos o jshell na pasta do projecto e chamamos o método conferir. Ele devolve true se a palavra-passe corresponde ao hash.
+
+
+
+```
+
+jshell --class-path out
+
+ao.isptec.caderneta.util.Hash.conferir("PALAVRA1", "hash copiado do seed.sql")
+
+```
+
