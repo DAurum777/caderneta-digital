@@ -57,8 +57,9 @@ O diagrama de casos de uso entrou no main com um commit directo, sem ramo, PR ne
 Retorno do coordenador de turno: Noélio representou o coordenador.
 
 Quadro da Sprint 3:
+![alt text](quadro-1.png)
 
-![Quadro da Sprint 3](../docs/quadros/sprint-3.png)
+
 
 ## Medidas de fluxo da Sprint 3
 
@@ -89,3 +90,4 @@ A revisão e a retrospectiva fizeram-se a 13/12/2026. Registámo-las a 14/12/202
 
 12/12: o Claude orientou o Dário com o código do esqueleto e com a forma de incorporar as tecnologias escolhidas.
 13/12: o Claude serviu para rever e organizar texto, para orientar os passos do Git, do GitHub e das medidas de fluxo, e para escrever o rascunho do requisitos.md e do diagrama.
+
