@@ -24,32 +24,63 @@ Aplicação web para o coordenador de turno gerir turmas, alunos, ocorrências, 
 
 ## Documentação técnica
 
-Requisito: Java 17 ou superior, com o `javac` instalado (JDK). Para confirmar, corre `java -version` e `javac -version`.
+Requisitos: Java 17 ou superior (o JDK, com o `javac`) e MySQL 8. Para confirmar o Java, corre `java -version` e `javac -version`.
 
-Compilar e executar, a partir da pasta principal do projecto:
+### Base de dados
+
+1. Entra no MySQL como administrador e cria a base e o utilizador. Escolhe a palavra-passe que quiseres:
+
+```sql
+CREATE DATABASE caderneta CHARACTER SET utf8mb4;
+CREATE USER 'caderneta'@'localhost' IDENTIFIED BY 'escolhe-uma-palavra-passe';
+GRANT ALL PRIVILEGES ON caderneta.* TO 'caderneta'@'localhost';
+```
+
+2. Na pasta principal do projecto, entra com o utilizador novo:
+
+```
+mysql -u caderneta -p --default-character-set=utf8mb4 caderneta
+```
+
+3. Dentro do MySQL, cria as tabelas e carrega os dados de teste, por esta ordem:
+
+```sql
+SOURCE database/schema.sql;
+SOURCE database/seed.sql;
+```
+
+4. Copia o `config.exemplo.properties` para `config.properties` e escreve a tua palavra-passe. O `config.properties` fica só no teu computador. O Git ignora este ficheiro.
+
+### Compilar e executar
+
+Corre estes comandos na pasta principal do projecto.
 
 Windows (PowerShell):
 
+```
 mkdir out -Force
-javac -encoding UTF-8 -d out src\ao\isptec\caderneta\Main.java src\ao\isptec\caderneta\controller\SaudeController.java src\ao\isptec\caderneta\util\Estaticos.java
-java -cp out ao.isptec.caderneta.Main
-
+javac -encoding UTF-8 -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp "out;lib/*" ao.isptec.caderneta.Main
+```
 
 Linux ou macOS:
 
+```
 mkdir -p out
-javac -encoding UTF-8 -d out $(find src -name "*.java")
-java -cp out ao.isptec.caderneta.Main
+javac -encoding UTF-8 -cp "lib/*" -d out $(find src -name "*.java")
+java -cp "out:lib/*" ao.isptec.caderneta.Main
+```
 
-
-Depois abre `http://localhost:8080` no navegador. Deve aparecer a frase «A aplicação está a funcionar (servidor: ok).». Para parar o servidor, carrega em Ctrl+C.
+Depois abre `http://localhost:8080` no navegador. Deve aparecer a frase «A aplicação está a funcionar (servidor: ok).». Abre também `http://localhost:8080/api/saude`. Se a ligação à base de dados funcionar, aparece `"baseDeDados":"ok"`. Para parar o servidor, carrega em Ctrl+C.
 
 Pastas:
 
 - `src`: código Java do servidor e da API (endereços que começam por `/api`).
 - `frontend`: HTML, CSS e JavaScript dos ecrãs. O servidor Java entrega estes ficheiros.
+- `database`: criação das tabelas e dados de teste.
+- `lib`: bibliotecas Java (driver do MySQL e Gson).
 
-O servidor tem de arrancar na pasta principal do projecto, porque procura a pasta `frontend` a partir dela.
+O servidor tem de arrancar na pasta principal do projecto, porque procura a pasta `frontend` e o `config.properties` a partir dela.
 
 ## Manual do utilizador
 
