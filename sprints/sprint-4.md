@@ -60,16 +60,23 @@ Plano da revisão da sprint: a 17/12 mostramos o que corre localmente, com a ent
 
 ### 14/12/2026
 
-- Noélio: Fiz: a Planning da Sprint 4. Vou fazer: a ligação do Java ao MySQL e depois o backend de turmas e alunos (#17). Impedimentos: Por preencher
-- Dário: Fiz: a Planning da Sprint 4. Vou fazer: instalar o MySQL 8 e escrever o schema.sql, depois a entrada com perfis (#16). Impedimentos: Por preencher
-- Paulo: Fiz: a Planning da Sprint 4. Vou fazer: corrigir o processo.md e o README, esboçar o protótipo e depois escrever as páginas. Impedimentos: Por preencher
+- Noélio: Fiz: a Planning da Sprint 4. Vou fazer: a ligação do Java ao MySQL e depois o backend de turmas e alunos (#17). Impedimentos: nenhum
+- Dário: Fiz: a Planning da Sprint 4. Vou fazer: instalar o MySQL 8 e escrever o schema.sql, depois a entrada com perfis (#16). Impedimentos: nenhum
+- Paulo: Fiz: a Planning da Sprint 4. Vou fazer: corrigir o processo.md e o README, esboçar o protótipo e depois escrever as páginas. Impedimentos: nenhum
 
 ### 15/12/2026
 
-- Noélio: Fiz: Por preencher. Vou fazer: Por preencher. Impedimentos: Estava ocupado com atividades desportivas
+- Noélio: Fiz: editei e adicionei as issues. Vou fazer: Escrever os modelos Turma e Aluno e os endereços da API. Impedimentos: Estava ocupado com atividades desportivas
 - Dário: Fiz: Instalei o MySQL 8.4, criei a base caderneta e o utilizador caderneta. Escrevi o database/schema.sql com as tabelas utilizador, turma e aluno. Testei o ficheiro duas vezes no MySQL e abri o PR do #32. Preciso da tua revisão. Vou fazer: Rever os PRs do Noélio. Escrever o util/Hash.java, o seed.sql e o docs/modelo-de-dados.md para fechar o #32. Começar o #16 na branch 16-entrar. Impedimentos: Nenhum.
-- Paulo: Fiz: Esbocei os ecrãs de entrar, registar aluno e registar ocorrência e guardei o PDF em docs/prototipo. Abri o PR do protótipo (#41). Corrigi o README e o processo.md (PRs #37 e #38, já juntados). 
-Vou fazer: corrigir a imagem do quadro no sprint-3.md e começar as páginas de entrar, turmas e alunos a partir do protótipo. Impedimentos: nenhum.
+- Paulo: Fiz: Esbocei os ecrãs de entrar, registar aluno e registar ocorrência e guardei o PDF em docs/prototipo. Abri o PR do protótipo (#41). Corrigi o README e o processo.md (PRs #37 e #38, já juntados). Vou fazer: corrigir a imagem do quadro no sprint-3.md e começar as páginas de entrar, turmas e alunos a partir do protótipo. Impedimentos: nenhum.
+
+### 16/12/2026
+
+- Noélio: Fiz: Terminei o #33. Criei o util/Conexao.java, a pasta lib com o driver do MySQL e o Gson e o config.exemplo.properties. O /api/saude mostra agora se a base de dados responde ou não. Actualizei o README com os comandos novos. O PR foi juntado. Revi o PR do Paulo. Vou fazer: Escrever o backend para registar turmas e alunos (#17) na branch 17-turmas-alunos e abrir o PR para o Dário rever. Impedimentos: Nenhum.
+
+- Dário: Fiz: Terminei a #32. Fiz o Hash.java, o seed.sql e o docs/modelo-de-dados.md e abri o PR #42 com Closes #32. Revi o PR #46 do Noélio. Compilei, corri o servidor, o /api/saude respondeu com baseDeDados ok e dei o Approve. Vou fazer: Começar a #16 (entrar). Preparar a revisão e a retrospectiva da Sprint 4. Impedimentos: Nenhum.
+
+- Paulo: Fiz: Escrevi as páginas de entrar, turmas e alunos (index.html, turmas.html, alunos.html, css/estilo.css e js) a partir do protótipo. Testei-as no navegador, em computador e em telemóvel, com os dados do seed.sql, e abri o PR #47 com Closes #36. Vou fazer: confirmar com o Dário e o Noélio os campos JSON da API, corrigir a imagem do quadro no sprint-3.md e ligar as páginas à API real quando o #16 e o #17 estiverem no main. Impedimentos: nenhum.
 
 ## Contribuições e revisões da Sprint 4
 
@@ -111,4 +118,6 @@ O que vamos mudar na Sprint 5: Por preencher.
 
 - Dário, 15/12: Usei o Claude para me ajudar com os comandos que criam as tabelas, com os tipos de dados do MySQL e com a forma de correr o ficheiro. Li as explicações, corri o schema.sql duas vezes no MySQL e confirmei as tabelas com SHOW TABLES e DESCRIBE.
 - Paulo, 15/12: Usei a ferramenta de design do Claude para criar os esboços do protótipo e o Claude para me guiar nos comandos de Git e nos PRs. Revi o PDF e confirmei que cada ecrã tem os campos com etiqueta, os botões e uma mensagem de erro.
+- Dário, 16/12: Usei a IA para me ajudar a escrever a primeira versão do Hash.java, porque eu não sabia como ia funcionar. Ela corrigiu alguns erros, gerou os dados fictícios do seed.sql e organizou o texto do modelo-de-dados.md. Pedi-lhe as principais ideias sobre o sal e o hash e porque se usam. Li os textos, compilei o código e corri os scripts no MySQL.
+- Paulo, 16/12: Usei o Claude para escrever a primeira versão das páginas (HTML, CSS e JavaScript) a partir do protótipo e para me guiar nos comandos de Git e nos PRs. Li o código, corri o servidor e testei as páginas com as três contas de teste.
 - Noélio: Por preencher.
