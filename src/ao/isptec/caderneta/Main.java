@@ -1,6 +1,8 @@
 package ao.isptec.caderneta;
 
+import ao.isptec.caderneta.controller.AlunosController;
 import ao.isptec.caderneta.controller.SaudeController;
+import ao.isptec.caderneta.controller.TurmasController;
 import ao.isptec.caderneta.util.Estaticos;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -22,6 +24,9 @@ public class Main {
 
         // API. O servidor escolhe sempre o endereço mais específico.
         servidor.createContext("/api/saude", new SaudeController());
+        servidor.createContext("/api/turmas", new TurmasController());
+        servidor.createContext("/api/alunos", new AlunosController());
+
 
         // Frontend: qualquer outro endereço vai buscar um ficheiro à pasta frontend.
         servidor.createContext("/", new Estaticos("frontend"));
