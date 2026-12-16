@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alunos | Caderneta Digital</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/alunos.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral-marca">
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6"/></svg></div>
+        <div><strong>Caderneta Digital</strong><small id="perfil-texto"></small></div>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="turmas.html">Turmas</a></li>
+          <li><a href="alunos.html" aria-current="page">Alunos</a></li>
+        </ul>
+      </nav>
+      <div class="lateral-utilizador">
+        <span class="avatar" id="iniciais" aria-hidden="true"></span>
+        <span class="nome" id="nome-utilizador"></span>
+        <button type="button" id="sair">Sair</button>
+      </div>
+    </aside>
+    <main class="conteudo" id="conteudo">
+      <header>
+        <h1>Alunos</h1>
+        <p>Escolhe uma turma para ver os alunos. O coordenador de turno também regista alunos aqui.</p>
+      </header>
+
+      <p class="vazio" id="sem-turmas" hidden>Ainda não há turmas. Pede ao administrador para criar uma turma antes de registares alunos.</p>
+
+      <div id="area-lista">
+        <div class="campo filtro">
+          <label for="filtro-turma">Turma</label>
+          <select id="filtro-turma" name="turma"></select>
+        </div>
+
+        <div id="erro-lista" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
+
+        <div class="tabela-caixa" id="caixa-alunos" hidden>
+          <table>
+            <caption id="legenda">Alunos da turma</caption>
+            <thead>
+              <tr><th scope="col">Número de processo</th><th scope="col">Nome</th></tr>
+            </thead>
+            <tbody id="corpo-alunos"></tbody>
+          </table>
+        </div>
+        <p class="vazio" id="sem-alunos" hidden>Esta turma ainda não tem alunos.</p>
+      </div>
+
+      <p class="vazio" id="nota-perfil" hidden>O teu perfil só pode consultar os alunos. Quem os regista é o coordenador de turno.</p>
+
+      <section class="cartao bloco-formulario" id="bloco-aluno" aria-labelledby="titulo-aluno" hidden>
+        <h2 id="titulo-aluno">Registar aluno</h2>
+        <p>Todos os campos são obrigatórios.</p>
+        <form id="form-aluno" novalidate>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="off" aria-describedby="erro-aluno">
+          </div>
+          <div class="campo">
+            <label for="numero-processo">Número de processo</label>
+            <input id="numero-processo" name="numero_processo" type="text" inputmode="numeric" autocomplete="off" aria-describedby="erro-aluno">
+          </div>
+          <div class="campo">
+            <label for="turma-aluno">Turma</label>
+            <select id="turma-aluno" name="turma_id" aria-describedby="erro-aluno"></select>
+          </div>
+          <div id="erro-aluno" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
+          <p id="sucesso-aluno" class="sucesso" role="status" hidden></p>
+          <div class="acoes">
+            <button type="submit" class="botao botao-principal">Registar aluno</button>
+            <button type="reset" class="botao botao-secundario">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
