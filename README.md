@@ -82,6 +82,18 @@ Pastas:
 
 O servidor tem de arrancar na pasta principal do projecto, porque procura a pasta `frontend` e o `config.properties` a partir dela.
 
+### Endereços da API
+
+Todos os endereços devolvem JSON. Quando há um erro a resposta tem a forma `{"erro": "texto que explica como corrigir"}`.
+
+- `GET /api/turmas`: lista as turmas.
+- `POST /api/turmas`: cria uma turma. O corpo tem `nome`, `turno` (Manhã, Tarde ou Noite), `curso` e `classe`.
+- `PUT /api/turmas/ID`: edita uma turma. O corpo é igual ao do POST.
+- `GET /api/alunos?turma=ID`: lista os alunos de uma turma. Com `&nome=texto`, mostra só os alunos cujo nome contém o texto.
+- `POST /api/alunos`: regista um aluno. O corpo tem `numeroProcesso`, `nome` e `turmaId`.
+
+Limitação desta versão: estes endereços ainda não verificam o perfil de quem os usa. A verificação entra depois da entrada por palavra-passe que o Dario está a fazer
+
 ## Manual do utilizador
 
 Por fazer.
