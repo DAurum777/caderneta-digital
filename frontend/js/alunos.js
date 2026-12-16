@@ -1,0 +1,127 @@
+import { Api, iniciarPagina, criar, mostrarErro, esconder, marcarInvalidos, mostrarSucesso, mensagemDe, textoDaTurma, PERFIL_COORDENADOR } from './comum.js';
+
+const filtro = document.getElementById('filtro-turma');
+const corpoTabela = document.getElementById('corpo-alunos');
+const caixaTabela = document.getElementById('caixa-alunos');
+const vazio = document.getElementById('sem-alunos');
+const semTurmas = document.getElementById('sem-turmas');
+const erroLista = document.getElementById('erro-lista');
+const legenda = document.getElementById('legenda');
+const formulario = document.getElementById('form-aluno');
+const blocoForm = document.getElementById('bloco-aluno');
+const notaPerfil = document.getElementById('nota-perfil');
+const erroForm = document.getElementById('erro-aluno');
+const sucesso = document.getElementById('sucesso-aluno');
+const nome = document.getElementById('nome');
+const processo = document.getElementById('numero-processo');
+const turmaForm = document.getElementById('turma-aluno');
+
+let turmas = [];
+
+function preencherTurmas(select) {
+  select.replaceChildren();
+  turmas.forEach((t) => {
+    const opcao = criar('option', textoDaTurma(t));
+    opcao.value = String(t.id);
+    select.append(opcao);
+  });
+}
+
+async function mostrarAlunos() {
+  esconder(erroLista);
+  if (!filtro.value) return;
+  const turma = turmas.find((t) => String(t.id) === filtro.value);
+  legenda.textContent = 'Alunos da turma ' + turma.nome;
+  try {
+    const alunos = await Api.alunos(filtro.value);
+    corpoTabela.replaceChildren();
+    caixaTabela.hidden = alunos.length === 0;
+    vazio.hidden = alunos.length > 0;
+    alunos.forEach((a) => {
+      const linha = criar('tr');
+      const processoCelula = criar('th', a.numero_processo);
+      processoCelula.scope = 'row';
+      linha.append(processoCelula, criar('td', a.nome));
+      corpoTabela.append(linha);
+    });
+  } catch (e) {
+    mostrarErro(erroLista, mensagemDe(e));
+  }
+}
+
+filtro.addEventListener('change', () => {
+  const endereco = new URL(window.location.href);
+  endereco.searchParams.set('turma', filtro.value);
+  window.history.replaceState(null, '', endereco);
+  mostrarAlunos();
+});
+
+formulario.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  esconder(erroForm);
+  esconder(sucesso);
+  const campos = [nome, processo, turmaForm];
+  marcarInvalidos(campos, false);
+
+  const vazios = campos.filter((c) => !c.value.trim());
+  if (vazios.length > 0) {
+    marcarInvalidos(vazios, true);
+    mostrarErro(erroForm, 'Todos os campos são obrigatórios. Preenche os que estão marcados.');
+    vazios[0].focus();
+    return;
+  }
+
+  const botao = formulario.querySelector('button[type="submit"]');
+  botao.disabled = true;
+  try {
+    await Api.criarAluno({
+      numero_processo: processo.value.trim(),
+      nome: nome.value.trim(),
+      turma_id: Number(turmaForm.value)
+    });
+    const turmaGravada = turmaForm.value;
+    formulario.reset();
+    turmaForm.value = turmaGravada;
+    mostrarSucesso(sucesso, 'Aluno registado.');
+    filtro.value = turmaGravada;
+    await mostrarAlunos();
+    nome.focus();
+  } catch (e) {
+    mostrarErro(erroForm, mensagemDe(e));
+    if (e.estado === 400) marcarInvalidos([processo], true);
+  } finally {
+    botao.disabled = false;
+  }
+});
+
+formulario.addEventListener('reset', () => {
+  esconder(erroForm);
+  marcarInvalidos([nome, processo, turmaForm], false);
+});
+
+const eu = await iniciarPagina();
+if (eu) {
+  try {
+    turmas = await Api.turmas();
+  } catch (e) {
+    mostrarErro(erroLista, mensagemDe(e));
+  }
+  const podeRegistar = eu.perfil === PERFIL_COORDENADOR;
+  blocoForm.hidden = !podeRegistar;
+  notaPerfil.hidden = podeRegistar;
+
+  if (turmas.length === 0) {
+    semTurmas.hidden = false;
+    document.getElementById('area-lista').hidden = true;
+    blocoForm.hidden = true;
+  } else {
+    preencherTurmas(filtro);
+    preencherTurmas(turmaForm);
+    const pedida = new URLSearchParams(window.location.search).get('turma');
+    if (pedida && turmas.some((t) => String(t.id) === pedida)) {
+      filtro.value = pedida;
+      turmaForm.value = pedida;
+    }
+    await mostrarAlunos();
+  }
+}

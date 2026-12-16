@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turmas | Caderneta Digital</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/turmas.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral-marca">
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6"/></svg></div>
+        <div><strong>Caderneta Digital</strong><small id="perfil-texto"></small></div>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="turmas.html" aria-current="page">Turmas</a></li>
+          <li><a href="alunos.html">Alunos</a></li>
+        </ul>
+      </nav>
+      <div class="lateral-utilizador">
+        <span class="avatar" id="iniciais" aria-hidden="true"></span>
+        <span class="nome" id="nome-utilizador"></span>
+        <button type="button" id="sair">Sair</button>
+      </div>
+    </aside>
+    <main class="conteudo" id="conteudo">
+      <header>
+        <h1>Turmas</h1>
+        <p>Consulta as turmas e abre a lista de alunos de cada uma.</p>
+      </header>
+
+      <div id="erro-lista" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
+
+      <div class="tabela-caixa" id="caixa-turmas" hidden>
+        <table class="tabela-larga">
+          <caption>Turmas registadas</caption>
+          <thead>
+            <tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Curso</th><th scope="col">Classe</th><th scope="col">Alunos</th></tr>
+          </thead>
+          <tbody id="corpo-turmas"></tbody>
+        </table>
+      </div>
+      <p class="vazio" id="sem-turmas" hidden>Ainda não há turmas. O administrador pode criar a primeira no formulário desta página.</p>
+
+      <p class="vazio" id="nota-perfil" hidden>O teu perfil só pode consultar as turmas. Quem cria turmas é o administrador.</p>
+
+      <section class="cartao bloco-formulario" id="bloco-turma" aria-labelledby="titulo-turma" hidden>
+        <h2 id="titulo-turma">Criar turma</h2>
+        <p>Todos os campos são obrigatórios.</p>
+        <form id="form-turma" novalidate>
+          <div class="campo">
+            <label for="nome">Nome da turma</label>
+            <input id="nome" name="nome" type="text" autocomplete="off" placeholder="Por exemplo, 10A" aria-describedby="erro-turma">
+          </div>
+          <div class="campo">
+            <label for="turno">Turno</label>
+            <select id="turno" name="turno" aria-describedby="erro-turma">
+              <option value="">Escolhe o turno</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noite">Noite</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="curso">Curso</label>
+            <input id="curso" name="curso" type="text" autocomplete="off" placeholder="Por exemplo, Informática" aria-describedby="erro-turma">
+          </div>
+          <div class="campo">
+            <label for="classe">Classe</label>
+            <input id="classe" name="classe" type="text" autocomplete="off" placeholder="Por exemplo, 10.ª" aria-describedby="erro-turma">
+          </div>
+          <div id="erro-turma" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
+          <p id="sucesso-turma" class="sucesso" role="status" hidden></p>
+          <div class="acoes">
+            <button type="submit" class="botao botao-principal">Criar turma</button>
+            <button type="reset" class="botao botao-secundario">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
