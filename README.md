@@ -71,7 +71,7 @@ javac -encoding UTF-8 -cp "lib/*" -d out $(find src -name "*.java")
 java -cp "out:lib/*" ao.isptec.caderneta.Main
 ```
 
-Depois abre `http://localhost:8080` no navegador. Deve aparecer a frase «A aplicação está a funcionar (servidor: ok).». Abre também `http://localhost:8080/api/saude`. Se a ligação à base de dados funcionar, aparece `"baseDeDados":"ok"`. Para parar o servidor, carrega em Ctrl+C.
+Depois abre `http://localhost:8080` no navegador. Aparece o ecrã de entrar. Entra com uma das contas da secção Contas de teste, mais abaixo. Abre também `http://localhost:8080/api/saude`. Se a ligação à base de dados funcionar, aparece `"baseDeDados":"ok"`. Para parar o servidor, carrega em Ctrl+C.
 
 Pastas:
 
@@ -84,7 +84,15 @@ O servidor tem de arrancar na pasta principal do projecto, porque procura a past
 
 ### Endereços da API
 
-Todos os endereços devolvem JSON. Quando há um erro a resposta tem a forma `{"erro": "texto que explica como corrigir"}`.
+Todos os endereços devolvem JSON. Quando há um erro, a resposta tem a forma `{"erro": "texto que explica como corrigir"}`.
+
+Entrar na aplicação:
+
+- `POST /api/entrar`: entra na aplicação. O corpo tem `nomeUtilizador` e `palavraPasse`. A resposta tem `nome` e `perfil`. O servidor guarda a sessão num cookie.
+- `GET /api/eu`: diz quem entrou. A resposta tem `nome` e `perfil`.
+- `POST /api/sair`: termina a sessão.
+
+Turmas e alunos:
 
 - `GET /api/turmas`: lista as turmas.
 - `POST /api/turmas`: cria uma turma. O corpo tem `nome`, `turno` (Manhã, Tarde ou Noite), `curso` e `classe`.
@@ -92,8 +100,35 @@ Todos os endereços devolvem JSON. Quando há um erro a resposta tem a forma `{"
 - `GET /api/alunos?turma=ID`: lista os alunos de uma turma. Com `&nome=texto`, mostra só os alunos cujo nome contém o texto.
 - `POST /api/alunos`: regista um aluno. O corpo tem `numeroProcesso`, `nome` e `turmaId`.
 
-Limitação desta versão: estes endereços ainda não verificam o perfil de quem os usa. A verificação entra depois da entrada por palavra-passe que o Dario está a fazer
+Quem tem acesso a cada endereço:
 
+- Sem entrar, os endereços de turmas e alunos respondem 401.
+- Com um perfil sem acesso, respondem 403.
+- Ver turmas e alunos: o Administrador, o Coordenador de turno e a Direcção.
+- Criar e editar turmas: só o Administrador.
+- Registar alunos: só o Coordenador de turno.
+
+### Contas de teste
+
+O `seed.sql` cria três contas fictícias, cada uma com um perfil. Os utilizadores vêm só do `seed.sql`, porque a aplicação ainda não cria utilizadores.
+
+- `administrador`, palavra-passe `PALAVRA1`, perfil Administrador.
+- `coordenador`, palavra-passe `PALAVRA2`, perfil Coordenador de turno.
+- `direccao`, palavra-passe `PALAVRA3`, perfil Direcção.
+
+### Como funciona a entrada
+
+A base de dados não guarda a palavra-passe em texto. Guarda só um resumo dela (hash PBKDF2 com sal aleatório). Quando alguém entra, o servidor cria um código aleatório e guarda-o na memória. O navegador recebe esse código num cookie chamado `sessao`. O JavaScript das páginas não lê o cookie (HttpOnly) e o navegador só o envia em pedidos do mesmo sítio (SameSite=Strict). Quando a pessoa sai, o servidor apaga a sessão.
+
+Se os dados estão errados, a mensagem não diz se o erro está no utilizador ou na palavra-passe.
+
+### Limitações da entrada
+
+- As sessões ficam na memória do servidor. Quando reiniciamos o servidor, todos têm de entrar outra vez.
+- As sessões não expiram sozinhas. Acabam quando a pessoa sai ou quando o servidor reinicia.
+- Não limitamos as tentativas de entrada. Quem erra a palavra-passe tenta outra vez sem espera.
+- O servidor responde mais depressa quando o utilizador não existe. Em teoria, quem mede o tempo de resposta consegue saber se um nome de utilizador existe.
+- Todos os coordenadores de turno vêem todas as turmas. Ainda não ligamos cada coordenador às suas turmas.
 ## Manual do utilizador
 
 Por fazer.
