@@ -7,6 +7,7 @@ import ao.isptec.caderneta.util.Estaticos;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import ao.isptec.caderneta.controller.EntrarController;
 
 /**
  * Ponto de entrada do backend.
@@ -23,6 +24,12 @@ public class Main {
         HttpServer servidor = HttpServer.create(new InetSocketAddress(PORTA), 0);
 
         // API. O servidor escolhe sempre o endereço mais específico.
+         // Entrar, saber quem entrou e sair
+        EntrarController entrar = new EntrarController();
+        servidor.createContext("/api/entrar", entrar);
+        servidor.createContext("/api/eu", entrar);
+        servidor.createContext("/api/sair", entrar);
+        
         servidor.createContext("/api/saude", new SaudeController());
         servidor.createContext("/api/turmas", new TurmasController());
         servidor.createContext("/api/alunos", new AlunosController());

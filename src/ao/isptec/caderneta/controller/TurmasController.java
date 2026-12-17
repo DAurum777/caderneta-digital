@@ -3,6 +3,7 @@ package ao.isptec.caderneta.controller;
 import ao.isptec.caderneta.dao.TurmaDao;
 import ao.isptec.caderneta.model.Turma;
 import ao.isptec.caderneta.util.Json;
+import ao.isptec.caderneta.util.Sessao;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
@@ -26,8 +27,11 @@ public class TurmasController implements HttpHandler {
             // O que vem depois de /api/turmas: vazio, ou /3 (o id da turma)
             String resto = troca.getRequestURI().getPath().substring("/api/turmas".length());
 
-            if (resto.isEmpty() && metodo.equals("GET")) {
-                Json.enviar(troca, 200, dao.listar());
+      if (resto.isEmpty() && metodo.equals("GET")) {
+                // Qualquer perfil que entrou pode ver as turmas
+        if (Sessao.exigir(troca) != null) {
+                    Json.enviar(troca, 200, dao.listar());
+                }
             } else if (resto.isEmpty() && metodo.equals("POST")) {
                 criar(troca);
             } else if (resto.matches("/\\d{1,9}") && metodo.equals("PUT")) {
@@ -44,6 +48,9 @@ public class TurmasController implements HttpHandler {
     }
 
     private void criar(HttpExchange troca) throws IOException, SQLException {
+         if (Sessao.exigir(troca, "Administrador") == null) {
+            return;
+        }
         Turma pedido = Json.ler(troca, Turma.class);
         String erro = validar(pedido);
         if (erro != null) {
@@ -54,6 +61,9 @@ public class TurmasController implements HttpHandler {
     }
 
     private void editar(HttpExchange troca, int id) throws IOException, SQLException {
+         if (Sessao.exigir(troca, "Administrador") == null) {
+            return;
+        }
         Turma pedido = Json.ler(troca, Turma.class);
         String erro = validar(pedido);
         if (erro != null) {
