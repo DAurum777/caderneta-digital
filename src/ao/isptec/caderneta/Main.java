@@ -1,6 +1,7 @@
 package ao.isptec.caderneta;
 
 import ao.isptec.caderneta.controller.AlunosController;
+import ao.isptec.caderneta.controller.OcorrenciasController;
 import ao.isptec.caderneta.controller.SaudeController;
 import ao.isptec.caderneta.controller.TurmasController;
 import ao.isptec.caderneta.util.Estaticos;
@@ -30,6 +31,7 @@ public class Main {
         servidor.createContext("/api/eu", entrar);
         servidor.createContext("/api/sair", entrar);
         
+        servidor.createContext("/api/ocorrencias", new OcorrenciasController());
         servidor.createContext("/api/saude", new SaudeController());
         servidor.createContext("/api/turmas", new TurmasController());
         servidor.createContext("/api/alunos", new AlunosController());
