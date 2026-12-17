@@ -8,11 +8,11 @@ Objectivo da Sprint: ter uma versão da aplicação que corre localmente, com en
 
 Issues escolhidas:
 
-- Modelo de dados: `database/schema.sql`, `database/seed.sql` e `docs/modelo-de-dados.md` (Dário). Issue nova, número: Por preencher.
-- Ligar o Java ao MySQL: pasta `lib/`, `util/Conexao.java` e `config.exemplo.properties` (Noélio). Issue nova, número: Por preencher.
-- Correcções do processo.md e do README (Paulo). Issue nova, número: Por preencher.
-- Protótipo da interface: esboços dos ecrãs de entrar, registar aluno e registar ocorrência, em `docs/prototipo` (Paulo). Issue nova, número: Por preencher.
-- Páginas de entrar, turmas e alunos: HTML, CSS e JavaScript na pasta `frontend` (Paulo). Issue nova, número: Por preencher.
+- Modelo de dados: `database/schema.sql`, `database/seed.sql` e `docs/modelo-de-dados.md` (Dário). Issue nova, número: #32.
+- Ligar o Java ao MySQL: pasta `lib/`, `util/Conexao.java` e `config.exemplo.properties` (Noélio). Issue nova, número: #33.
+- Correcções do processo.md e do README (Paulo). Issue nova, número: #34.
+- Protótipo da interface: esboços dos ecrãs de entrar, registar aluno e registar ocorrência, em `docs/prototipo` (Paulo). Issue nova, número: #35.
+- Páginas de entrar, turmas e alunos: HTML, CSS e JavaScript na pasta `frontend` (Paulo). Issue nova, número: #36.
 - #16 Entrar com palavra-passe e ver só o que o perfil permite: a entrada, a sessão e o acesso por perfil no servidor (Dário)
 - #17 Registar e consultar turmas e alunos: os modelos, os endereços da API e a gravação na base de dados (Noélio)
 - #18 Registar uma ocorrência com vários alunos. Entra na sprint só se o #16 e o #17 estiverem em revisão até 16/12. O Noélio, como Product Owner, decide nesse dia. (Noélio)
@@ -47,7 +47,7 @@ Revisões de código desta sprint: o Dário revê os PRs do Noélio. O Noélio r
 
 Regras para esta sprint:
 
-- Nenhum commit directo no main. O Dário activa a protecção do ramo main nas definições do repositório. Data de activação: Por preencher.
+- Nenhum commit directo no main. O Dário activa a protecção do ramo main nas definições do repositório. Data de activação: 14/12/2026.
 - Em Curso tem no máximo 3 cartões.
 - Cada PR abre-se no dia em que o trabalho começa, e o colega revê no mesmo dia.
 - A Definição de Pronto é a do processo.md, com os oito pontos.
@@ -78,46 +78,89 @@ Plano da revisão da sprint: a 17/12 mostramos o que corre localmente, com a ent
 
 - Paulo: Fiz: Escrevi as páginas de entrar, turmas e alunos (index.html, turmas.html, alunos.html, css/estilo.css e js) a partir do protótipo. Testei-as no navegador, em computador e em telemóvel, com os dados do seed.sql, e abri o PR #47 com Closes #36. Vou fazer: confirmar com o Dário e o Noélio os campos JSON da API, corrigir a imagem do quadro no sprint-3.md e ligar as páginas à API real quando o #16 e o #17 estiverem no main. Impedimentos: nenhum.
 
+### 17/12/2026
+
+- Noélio: Fiz: Juntei o PR #52, por isso o #17 e o #16 ficaram no main. Fiz o #18, o registo de uma ocorrência com vários alunos. Criei as tabelas, o modelo, o DAO com transacção e o controlador, que só deixa o Coordenador de turno registar. O PR está em revisão com o Dário. Vou fazer: Acompanhar a revisão do Dário no PR do #18, gravar o vídeo da demonstração e enviá-lo ao coordenador, preencher a minha parte do sprint-4.md e pôr a tag sprint-4 quando o PR do fecho estiver juntado. Impedimentos: O #18 esperou pelo #16, que só ficou juntado às 22h.
+
+
+- Dário: Fiz: Acabei o #16. Fiz a classe Utilizador, o UtilizadorDao, a Sessao e o EntrarController, e liguei os endereços /api/entrar, /api/eu e /api/sair no Main. Fiz o TurmasController e o AlunosController verificarem o perfil: o Administrador cria e edita turmas, o Coordenador de turno regista alunos e os três perfis consultam. Actualizei o README com a entrada, as contas de teste e as regras de acesso. Testei com as três contas no navegador e no PowerShell, com 16 pedidos, e abri o PR #52 do #16 com Closes #16. Vou fazer: Escrever a revisão e a retrospectiva da Sprint 4 e actualizar o Desafio a vigiar no processo.md. Rever os PRs do Noélio que abrirem hoje. Fazer a Planning da Sprint 5 a 18/12. Impedimentos: Nenhum. Preciso que o Paulo reveja o PR do #16 hoje, porque o Noélio espera pelo merge para continuar.
+
+- Paulo: Fiz: Revi o PR #52 do Dário, o do #16. Escrevi no sprint-4.md a reunião diária, a revisão, a retrospectiva e as medidas de fluxo da Sprint 4, a partir do rascunho do Dário. Vou fazer: Ligar as páginas à API real, agora que o #16 e o #17 estão no main: pôr SIMULAR = false no api.js e trocar os nomes dos campos para os do servidor (nomeUtilizador, palavraPasse, numeroProcesso e turmaId). Fazer a captura do quadro e guardá-la em docs/quadros/sprint4.png. Impedimentos: Nenhum.
+
 ## Contribuições e revisões da Sprint 4
 
 Plano de 14/12/2026. A 17/12 confirmamos o que cada um fez e corrigimos o que mudou.
 
 - Noélio: Contribuição: código (a ligação do Java ao MySQL e o backend de turmas e alunos, #17) e documentação (o ficheiro desta sprint). Revisão de código a um colega: os PRs do Paulo.
-- Dário: Contribuição: código (a entrada com palavra-passe e perfis, #16) e documentação (o modelo de dados, a revisão e a retrospectiva). Revisão de código a um colega: os PRs do Noélio.
+- Dário: Contribuição: código (o schema.sql, o seed.sql e o Hash.java do modelo de dados, e a entrada com palavra-passe e perfis, #16) e documentação (o modelo de dados, a secção da entrada no README, a revisão, a retrospectiva e as medidas de fluxo). Revisão de código a um colega: todos os PRs do Noélio desta sprint, entre eles o #46.
 - Paulo: Contribuição: código (as páginas de entrar, turmas e alunos) e documentação (o protótipo, as correcções do processo.md e do README e o registo das reuniões diárias). Revisão de código a um colega: os PRs do Dário.
 
 ## Revisão da Sprint 4 (17/12/2026)
 
-O que foi demonstrado: Por preencher.
+Hoje revimos o que fizemos na Sprint 4 e falámos do trabalho de cada um. Presentes: o Noélio, o Dário e o Paulo. Não definimos hoje os novos objectivos. Fazemos isso na Planning da Sprint 5.
+
+Cumprimos o Objectivo da Sprint. A aplicação corre localmente, entra-se com palavra-passe, cada perfil vê só o que lhe cabe e as turmas e os alunos gravam-se na base de dados MySQL.
+
+Concluímos estas issues:
+
+- #32 Modelo de dados (PRs #39 e #42)
+- #33 Ligar o Java ao MySQL (PR #46)
+- #36 Páginas de entrar, turmas e alunos (PR #47)
+- #16 Entrar com palavra-passe e ver só o que o perfil permite (PR #52)
+- #17 Registar e consultar turmas e alunos (PR #50)
+- #18 Registar uma ocorrência com vários alunos (PR #53)
+- #34 Correcções do processo.md e do README (PRs #37 e #38)
+- #35 Protótipo da interface (PR #41)
+- #40 Registo da reunião diária de 15/12 (PR #43)
+- #44 Registo da reunião diária de 16/12 (PR #49)
+- #48 Revisão do quadro da Sprint 3 (PR: Por preencher)
+- #51 Registo da reunião diária, da revisão e da retrospectiva da Sprint 4 (PR: Por preencher)
+
+O #18 Registar uma ocorrência com vários alunos entrou em curso a 17/12 e fechou no mesmo dia. O plano dizia que ele só entrava se o #16 e o #17 estivessem em revisão até 16/12, e os dois só chegaram à revisão a 17/12.
+
+ Por preencher: o Noélio confirma como decidiu.
+
+O que foi demonstrado: a entrada com os três perfis, o menu de cada perfil, a consulta de turmas e de alunos e o registo de um aluno pelo Coordenador de turno.
 
 Demonstração enviada ao coordenador de turno: Por preencher.
 
 Retorno do coordenador de turno: Por preencher.
 
-Quadro da Sprint 4: Por preencher.
+Quadro da Sprint 4:
+
+![Quadro da Sprint 4: issues concluídas](quadroSprint4-1.png)
 
 ## Medidas de fluxo da Sprint 4
 
 | Sprint | Trabalho em curso (máximo) | Débito | Idade do mais antigo em curso | Tempo de ciclo de 3 issues |
 |---|---|---|---|---|
-| 4 | Por preencher | Por preencher | Por preencher | Por preencher |
+| 4 | 3 | 11 | Nenhum item em curso no fim da sprint | #16: 2 dias, #17: 2 dias, #36: 2 dias |
 
-Interpretação: Por preencher.
+Interpretação: Concluímos 11 issues em 4 dias, 4 delas no último dia. O trabalho em curso chegou a 3 cartões ao mesmo tempo, contando o que esperava revisão. Nos dias com mais cartões, um já estava concluído quando outro entrava em curso. Cada issue demorou 1 a 2 dias. O modelo de dados voltou uma vez de Em revisão para Em Curso, porque o primeiro PR só levava o schema.sql. Na Sprint 5 vamos abrir os PRs mais cedo e fechar até ao segundo dia as issues de que as outras dependem.
 
 ## Retrospectiva da Sprint 4 (17/12/2026)
 
-O que correu bem: Por preencher.
+O que correu bem: cumprimos o Objectivo da Sprint e fizemos ainda o #18, que só entrava se houvesse tempo. As três partes encaixaram-se à primeira. O Paulo escreveu as páginas contra os endereços da API que combinámos no Planeamento, e a entrada do Dário funcionou com elas sem mudar nenhum nome de campo. O main esteve protegido desde 14/12, e todo o trabalho entrou por PR.
 
-O que correu mal: Por preencher.
+O que correu mal: o #16 e o #17 dependiam do modelo de dados e da ligação ao MySQL, e a ligação só entrou no main a 16/12. O trabalho do #16 começou a 16/12 e o PR abriu a 17/12, o último dia. A regra pedia o PR no dia em que o trabalho começa. Por isso o #18 só começou no último dia. Os endereços de turmas e de alunos também ficaram abertos a quem não tinha entrado, até o #16 chegar ao main.
 
-Desafio a vigiar: Por preencher.
+Desafio a vigiar: o limite de 3 cartões em Em Curso cumpriu-se. O máximo de cartões em Em Curso foi 3. Na medida do trabalho em curso contámos também os cartões em Em revisão, e o máximo foi igualmente 3.
 
-O que vamos mudar na Sprint 5: Por preencher.
+O que vamos mudar na Sprint 5:
+1. Abrir o PR como rascunho (Draft) no dia em que o trabalho começa, para cumprirmos a regra do PR no próprio dia.
+2. Fechar até ao segundo dia da sprint as issues de que as outras dependem, e dizer no Planeamento quais são.
+3. Cada endereço novo da API chama o Sessao.exigir desde o primeiro commit, com o perfil certo.
+4. Limpar a indentação e as linhas em branco dos controllers antes da entrega. Responsável: Por preencher.
+5. Só o Paulo regista as reuniões diárias e controla as alterações aos ficheiros das sprints. O Dário e o Noélio mandam-lhe as linhas e orientam o que ele escreve. Escrevemos isto no processo.md.
 
 ## Uso da IA na Sprint 4
 
 - Dário, 15/12: Usei o Claude para me ajudar com os comandos que criam as tabelas, com os tipos de dados do MySQL e com a forma de correr o ficheiro. Li as explicações, corri o schema.sql duas vezes no MySQL e confirmei as tabelas com SHOW TABLES e DESCRIBE.
 - Paulo, 15/12: Usei a ferramenta de design do Claude para criar os esboços do protótipo e o Claude para me guiar nos comandos de Git e nos PRs. Revi o PDF e confirmei que cada ecrã tem os campos com etiqueta, os botões e uma mensagem de erro.
+- Noélio, 15/12: Usei o Claude para escrever o rascunho do planeamento e do ficheiro sprint-4.md, para dividir as tarefas entre os três e para escrever os textos das issues e as mensagens para o Dário e o Paulo. Pedi-lhe também que explicasse as regras do quadro, a protecção do ramo main e os comandos do Git para ver versões antigas. Li os textos e pedi correcções quando faltava algo, como a tarefa da reunião diária.
 - Dário, 16/12: Usei a IA para me ajudar a escrever a primeira versão do Hash.java, porque eu não sabia como ia funcionar. Ela corrigiu alguns erros, gerou os dados fictícios do seed.sql e organizou o texto do modelo-de-dados.md. Pedi-lhe as principais ideias sobre o sal e o hash e porque se usam. Li os textos, compilei o código e corri os scripts no MySQL.
 - Paulo, 16/12: Usei o Claude para escrever a primeira versão das páginas (HTML, CSS e JavaScript) a partir do protótipo e para me guiar nos comandos de Git e nos PRs. Li o código, corri o servidor e testei as páginas com as três contas de teste.
-- Noélio: Por preencher.
+- Noélio, 16/12: Usei o Claude para escrever a primeira versão do código da ligação ao MySQL (Conexao.java e config.exemplo.properties) e do backend de turmas e alunos (os modelos, os DAOs e os controladores). Pedi-lhe também os textos do README, dos PRs e das linhas da reunião diária. O Claude leu os ficheiros do projecto na minha pasta para ver o estado do código. Li o código, compilei, corri o servidor e testei os endereços da API. O Claude não abriu issues nem PRs.
+- Dário, 17/12: Usei o Claude para me explicar para que servem as pastas controller, dao, model e util, e para escrever a primeira versão do UtilizadorDao, da Sessao e do EntrarController, sempre com a ideia primeiro e o código depois. Usei-o também para escrever as linhas que verificam o perfil no TurmasController e no AlunosController, para preparar o VS Code para o Java e para organizar o texto do README. Li as explicações, compilei o código e testei a entrada com as três contas, no navegador e no PowerShell.
+- Paulo, 17/12: Usei o Claude para me ajudar a rever o PR #52 do Dário (#16): ele compilou o código, correu o servidor com as três contas de teste e verificou as permissões de cada perfil, o sair e o cookie da sessão. Pedi-lhe também um guia para repetir esses testes na consola do navegador e usei-o para aplicar no sprint-4.md o rascunho de fecho da Sprint 4, sem mudar a estrutura do ficheiro. Por preencher: o que li, corri e testei eu.
+- Noélio, 17/12: Usei o Claude para escrever a primeira versão do código do #18 (as tabelas ocorrencia e ocorrencia_aluno, o modelo, o DAO com transacção e o controlador, ligado ao Sessao do Dário) e para actualizar o modelo-de-dados.md e o README. Pedi-lhe também os comandos curl para testar e ajuda com os erros que apareceram, como o import em falta no Ocorrencia.java. O Claude leu o código do #16 para ligar o controlador à verificação de perfil. Li o código, corri o schema.sql, compilei, arranquei o servidor e testei o endereço com a conta do coordenador.
