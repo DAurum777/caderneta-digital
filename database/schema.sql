@@ -1,7 +1,9 @@
 -- Tabelas da Sprint 4
 SET NAMES utf8mb4;
 
--- O aluno apaga-se primeiro porque aponta para a turma
+-- As tabelas que apontam para outras apagam-se primeiro
+DROP TABLE IF EXISTS ocorrencia_aluno;
+DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
 DROP TABLE IF EXISTS turma;
 DROP TABLE IF EXISTS utilizador;
@@ -28,4 +30,22 @@ CREATE TABLE aluno (
     nome VARCHAR(100) NOT NULL,
     turma_id INT NOT NULL,
     FOREIGN KEY (turma_id) REFERENCES turma(id)
+) DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE ocorrencia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    data DATE NOT NULL,
+    hora TIME NOT NULL,
+    descricao TEXT NOT NULL,
+    coordenador_id INT NOT NULL,
+    FOREIGN KEY (coordenador_id) REFERENCES utilizador(id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- A chave primária junta os dois campos, por isso o mesmo aluno não entra duas vezes na mesma ocorrência
+CREATE TABLE ocorrencia_aluno (
+    ocorrencia_id INT NOT NULL,
+    aluno_id INT NOT NULL,
+    PRIMARY KEY (ocorrencia_id, aluno_id),
+    FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id),
+    FOREIGN KEY (aluno_id) REFERENCES aluno(id)
 ) DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,73 @@
+package ao.isptec.caderneta.dao;
+
+import ao.isptec.caderneta.model.Ocorrencia;
+import ao.isptec.caderneta.util.Conexao;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Collections;
+import java.util.List;
+
+// Todas as consultas às tabelas ocorrencia e ocorrencia_aluno
+public class OcorrenciaDao {
+
+    // Diz quantos dos ids existem na tabela aluno
+    public int contarAlunos(List<Integer> ids) throws SQLException {
+        // Só juntamos ao SQL as marcas ?, nunca valores. Os valores entram com setInt
+        String marcas = String.join(", ", Collections.nCopies(ids.size(), "?"));
+        String sql = "SELECT COUNT(*) FROM aluno WHERE id IN (" + marcas + ")";
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            for (int i = 0; i < ids.size(); i++) {
+                pedido.setInt(i + 1, ids.get(i));
+            }
+            try (ResultSet linhas = pedido.executeQuery()) {
+                linhas.next();
+                return linhas.getInt(1);
+            }
+        }
+    }
+
+    // Grava a ocorrência e os alunos dela. Ou grava tudo, ou não grava nada
+    public Ocorrencia criar(int coordenadorId, LocalDate data, LocalTime hora, String descricao, List<Integer> alunoIds)
+            throws SQLException {
+        try (Connection ligacao = Conexao.abrir()) {
+            ligacao.setAutoCommit(false); // começa uma transacção: nada fica gravado até ao commit
+            try {
+                int id;
+                String sqlOcorrencia = "INSERT INTO ocorrencia (data, hora, descricao, coordenador_id) VALUES (?, ?, ?, ?)";
+                try (PreparedStatement pedido = ligacao.prepareStatement(sqlOcorrencia, Statement.RETURN_GENERATED_KEYS)) {
+                    pedido.setObject(1, data);
+                    pedido.setObject(2, hora);
+                    pedido.setString(3, descricao);
+                    pedido.setInt(4, coordenadorId);
+                    pedido.executeUpdate();
+                    try (ResultSet chaves = pedido.getGeneratedKeys()) {
+                        chaves.next();
+                        id = chaves.getInt(1);
+                    }
+                }
+
+                String sqlAlunos = "INSERT INTO ocorrencia_aluno (ocorrencia_id, aluno_id) VALUES (?, ?)";
+                try (PreparedStatement pedido = ligacao.prepareStatement(sqlAlunos)) {
+                    for (int alunoId : alunoIds) {
+                        pedido.setInt(1, id);
+                        pedido.setInt(2, alunoId);
+                        pedido.addBatch(); // junta este aluno ao lote
+                    }
+                    pedido.executeBatch(); // envia o lote todo
+                }
+
+                ligacao.commit(); // só aqui fica tudo gravado
+                return new Ocorrencia(id, data.toString(), hora.toString(), descricao, alunoIds);
+            } catch (SQLException e) {
+                ligacao.rollback(); // desfaz o que já foi feito nesta transacção
+                throw e;
+            }
+        }
+    }
+}

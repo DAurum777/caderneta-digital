@@ -100,13 +100,18 @@ Turmas e alunos:
 - `GET /api/alunos?turma=ID`: lista os alunos de uma turma. Com `&nome=texto`, mostra só os alunos cujo nome contém o texto.
 - `POST /api/alunos`: regista um aluno. O corpo tem `numeroProcesso`, `nome` e `turmaId`.
 
+Ocorrências:
+
+- `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
+
 Quem tem acesso a cada endereço:
 
-- Sem entrar, os endereços de turmas e alunos respondem 401.
+- Sem entrar, os endereços de turmas, alunos e ocorrências respondem 401.
 - Com um perfil sem acesso, respondem 403.
 - Ver turmas e alunos: o Administrador, o Coordenador de turno e a Direcção.
 - Criar e editar turmas: só o Administrador.
 - Registar alunos: só o Coordenador de turno.
+- Registar ocorrências: só o Coordenador de turno.
 
 ### Contas de teste
 

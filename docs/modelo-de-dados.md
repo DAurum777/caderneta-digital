@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As tabelas utilizador, turma e aluno existem desde a Sprint 4, no ficheiro database/schema.sql. As tabelas ocorrencia, ocorrencia_aluno e medida ainda não existem. Aqui ficam como proposta, e confirmamos os tipos quando a issue de cada uma começar.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As tabelas utilizador, turma, aluno, ocorrencia e ocorrencia_aluno existem no ficheiro database/schema.sql. A tabela medida ainda não existe. Aqui fica como proposta, e confirmamos os tipos quando a issue dela começar.
 
 ## Os cinco módulos e as tabelas
 
@@ -8,7 +8,7 @@ Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As ta
 |---|---|---|
 | Entrar com palavra-passe e perfil | utilizador | Criada |
 | Turmas e alunos | turma, aluno | Criadas |
-| Ocorrências com vários alunos | ocorrencia, ocorrencia_aluno | Proposta |
+| Ocorrências com vários alunos | ocorrencia, ocorrencia_aluno | Criadas |
 | Medidas | medida | Proposta |
 | Histórico do aluno | Sem tabela própria | Consulta sobre as outras tabelas |
 
@@ -51,20 +51,17 @@ Guarda os alunos. Só guardamos os dados mínimos. Não há morada nem telefone.
 | nome | VARCHAR(100) | | Nome completo |
 | turma_id | INT | Chave estrangeira para turma(id) | Turma do aluno |
 
-## Tabelas propostas
-
-Os tipos destas tabelas são uma proposta.
-
 ### ocorrencia
 
-Guarda cada ocorrência que o coordenador regista.
+Guarda cada ocorrência que o coordenador regista. O protótipo pede o dia e a hora, por isso a tabela tem os dois campos.
 
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | id | INT | Chave primária | Número automático |
 | data | DATE | | Dia da ocorrência |
+| hora | TIME | | Hora da ocorrência |
 | descricao | TEXT | | O que aconteceu |
-| coordenador_id | INT | Chave estrangeira para utilizador(id) | Coordenador que registou |
+| coordenador_id | INT | Chave estrangeira para utilizador(id) | Coordenador que registou. O servidor tira-o da sessão |
 
 ### ocorrencia_aluno
 
@@ -76,6 +73,10 @@ Liga as ocorrências aos alunos. Uma ocorrência tem vários alunos, e um aluno 
 | aluno_id | INT | Chave estrangeira para aluno(id) | Aluno que esteve na ocorrência |
 
 A chave primária junta os dois campos. Assim, o mesmo aluno não entra duas vezes na mesma ocorrência.
+
+## Tabelas propostas
+
+O tipo dos campos desta tabela é uma proposta.
 
 ### medida
 
