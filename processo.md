@@ -23,7 +23,7 @@ Fonte: Manifesto Ágil e os doze princípios, agilemanifesto.org.
 |---|---|---|
 | Noélio | Product Owner e Developer | Define o Objectivo do Produto. Escreve e ordena a lista do produto. Fala com o coordenador de turno. Confirma se cada issue cumpre os critérios de aceitação. Programa e revê código. |
 | Dário | Scrum Master e Developer | Monta e mantém o quadro. Garante que cada evento fica registado no próprio dia. Ajuda a remover impedimentos. Vigia o limite da coluna «Em Curso». Programa e revê código. |
-| Paulo | Developer | Desenvolve as issues da sprint. Testa o código. Revê os pedidos de integração dos colegas. Regista as reuniões diárias. |
+| Paulo | Developer | Desenvolve as issues da sprint. Testa o código. Revê os pedidos de integração dos colegas. Regista as reuniões diárias e controla as alterações aos ficheiros das sprints. |
 
 O Scrum Guide 2020 fala em responsabilidades (accountabilities) e não em papéis. Um papel faz pensar num cargo, com uma lista fixa de tarefas. Uma responsabilidade diz quem responde pelo resultado, e quem responde pelo resultado nem sempre faz o trabalho todo. O Guia diz que o Product Owner dá parte do trabalho da lista do produto a outras pessoas, mas continua a responder por ela. No nosso caso, o Noélio responde pela lista do produto e decide a ordem dos itens, porque o Guia diz que o Product Owner é uma pessoa e não um comité. Os três somos Developers e respondemos juntos pelo plano da sprint e pela qualidade do que entregamos. O Dário, como Scrum Master, responde pelo Scrum e pela eficácia da equipa. Ele não manda em ninguém. Ajuda-nos a melhorar o trabalho e a resolver impedimentos.
 
@@ -51,9 +51,9 @@ Porque escolhemos estas durações:
 
 O que adaptámos:
 
-- Reunião diária escrita. Cada um escreve no ficheiro da sprint três linhas: o que fiz, o que vou fazer e que impedimentos tenho. Fazemo-lo num pedido de integração, no próprio dia. Não trabalhamos todos à mesma hora, e a data do pedido prova o dia da reunião.
+- Reunião diária escrita. Cada um escreve três linhas: o que fiz, o que vou fazer e que impedimentos tenho. Manda-as ao Paulo no próprio dia. O Paulo regista as linhas dos três no ficheiro da sprint, num pedido de integração. Não trabalhamos todos à mesma hora, e a data do pedido prova o dia da reunião.
 - Revisão à distância. O Noélio envia ao coordenador de turno imagens ou um vídeo de 1 a 2 minutos pelo WhatsApp. Se não houver resposta, o Noélio representa o coordenador e escrevemos isso no ficheiro.
-- Registo no dia. Cada evento fica em sprints/sprint-N.md no dia em que acontece.
+- Registo no dia. Cada evento fica em sprints/sprint-N.md no dia em que acontece. Só o Paulo escreve nos ficheiros das sprints e controla as alterações. O Dário e o Noélio mandam-lhe as linhas e orientam o que ele escreve. O Dário revê esses pedidos de integração, como Scrum Master.
 
 Fonte: The Scrum Guide 2020, secção «Scrum Events».
 
@@ -136,6 +136,8 @@ O desafio que esperamos enfrentar é cumprir o limite de trabalho em curso. O Gi
 - O Dário olha para a coluna «Em Curso» todos os dias.
 - Só puxamos uma issue nova quando a coluna tem menos de 3 cartões.
 - Na retrospectiva, olhamos para o máximo de trabalho em curso que atingimos e escrevemos se cumprimos o limite.
+
+Revisão do desafio. Na Sprint 3 nunca tivemos mais de 3 cartões em Em Curso ao mesmo tempo. A medida do trabalho em curso deu 4, porque contámos também os cartões em Em revisão. Na Sprint 4 o máximo de cartões em Em Curso foi 3, e o limite de 3 cumpriu-se. A medida do trabalho em curso deu 3, contando também os cartões em Em revisão.
 
 Revemos esta secção em todas as retrospectivas.
 
