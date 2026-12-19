@@ -2,6 +2,8 @@
 
 Nota: fizemos a Planning e a reunião diária a 14/12/2026 e registámo-las no repositório a 15/12/2026, depois da meia-noite. A hora do registo é a do merge deste PR no GitHub.
 
+Nota: a revisão, a retrospectiva e a reunião diária de 17/12/2026 foram registadas a 18/12/2026 às 00h07, depois da meia-noite. A hora do registo é a do merge do PR #54 no GitHub.
+
 ## Planeamento (14/12/2026)
 
 Objectivo da Sprint: ter uma versão da aplicação que corre localmente, com entrada por palavra-passe e acesso por perfil, e com o registo e a consulta de turmas e alunos a gravar na base de dados MySQL.
@@ -108,41 +110,44 @@ Concluímos estas issues:
 - #36 Páginas de entrar, turmas e alunos (PR #47)
 - #16 Entrar com palavra-passe e ver só o que o perfil permite (PR #52)
 - #17 Registar e consultar turmas e alunos (PR #50)
-- #18 Registar uma ocorrência com vários alunos (PR #53)
 - #34 Correcções do processo.md e do README (PRs #37 e #38)
 - #35 Protótipo da interface (PR #41)
 - #40 Registo da reunião diária de 15/12 (PR #43)
 - #44 Registo da reunião diária de 16/12 (PR #49)
-- #48 Revisão do quadro da Sprint 3 (PR: Por preencher)
-- #51 Registo da reunião diária, da revisão e da retrospectiva da Sprint 4 (PR: Por preencher)
 
-O #18 Registar uma ocorrência com vários alunos entrou em curso a 17/12 e fechou no mesmo dia. O plano dizia que ele só entrava se o #16 e o #17 estivessem em revisão até 16/12, e os dois só chegaram à revisão a 17/12.
+No fim da Sprint 4 ficaram três issues por concluir:
 
- Por preencher: o Noélio confirma como decidiu.
+- #18 Registar uma ocorrência com vários alunos (PR #53, juntado a 18/12/2026 às 09h50)
+- #48 Revisão do quadro da Sprint 3 (não estava em Concluído no quadro no fim da sprint)
+- #51 Registo da reunião diária, da revisão e da retrospectiva da Sprint 4 (PR #54, juntado a 18/12/2026 às 00h07)
+
+O #18 entrou em curso a 17/12 e estava em revisão no fim da sprint. O plano dizia que ele só entrava se o #16 e o #17 estivessem em revisão até 16/12, e os dois só chegaram à revisão a 17/12. Pela nossa Definição de Pronto, um item que não está pronto no fim da sprint não faz parte do Incremento. O Noélio decide na Planning da Sprint 5 como contamos o #18.
 
 O que foi demonstrado: a entrada com os três perfis, o menu de cada perfil, a consulta de turmas e de alunos e o registo de um aluno pelo Coordenador de turno.
 
-Demonstração enviada ao coordenador de turno: Por preencher.
+Demonstração enviada ao coordenador de turno: ainda não foi enviada no fim da Sprint 4. Passou para a Sprint 5. O Noélio grava o vídeo e envia-o ao coordenador de turno no WhatsApp.
 
-Retorno do coordenador de turno: Por preencher.
+Retorno do coordenador de turno: não houve retorno no fim da Sprint 4, porque a demonstração ainda não foi enviada. Passou para a Sprint 5. O Noélio regista aqui o retorno quando o receber. Se não houver retorno, representa o coordenador, como diz o plano.
 
-Quadro da Sprint 4:
+Quadro da Sprint 4, tirado antes de o PR #54 entrar no main:
 
-![Quadro da Sprint 4: issues concluídas](quadroSprint4-1.png)
+![Quadro da Sprint 4 no fim da sprint](../docs/quadros/quadroSprint4-1.png)
+
+No quadro, o #18 está em Em revisão e o #51 está em Em Curso. A #48 não está em Concluído. As outras 9 issues estão em Concluído.
 
 ## Medidas de fluxo da Sprint 4
 
 | Sprint | Trabalho em curso (máximo) | Débito | Idade do mais antigo em curso | Tempo de ciclo de 3 issues |
 |---|---|---|---|---|
-| 4 | 3 | 11 | Nenhum item em curso no fim da sprint | #16: 2 dias, #17: 2 dias, #36: 2 dias |
+| 4 | 3 | 9 | O #18 e o #51, com 1 dia cada | #16: 2 dias, #17: 2 dias, #36: 2 dias |
 
-Interpretação: Concluímos 11 issues em 4 dias, 4 delas no último dia. O trabalho em curso chegou a 3 cartões ao mesmo tempo, contando o que esperava revisão. Nos dias com mais cartões, um já estava concluído quando outro entrava em curso. Cada issue demorou 1 a 2 dias. O modelo de dados voltou uma vez de Em revisão para Em Curso, porque o primeiro PR só levava o schema.sql. Na Sprint 5 vamos abrir os PRs mais cedo e fechar até ao segundo dia as issues de que as outras dependem.
+Interpretação: Concluímos 9 issues em 4 dias. O trabalho em curso chegou a 3 cartões ao mesmo tempo, contando o que esperava revisão. Nos dias com mais cartões, um já estava concluído quando outro entrava em curso. As issues de que temos as datas demoraram 1 a 2 dias. O #48 não foi concluído, por isso não tem tempo de ciclo. Do #33 sabemos que o PR #46 abriu a 16/12 às 20h55 e foi juntado às 21h51 do mesmo dia. Não temos a data em que o cartão do #33 entrou em Em Curso, por isso o tempo de ciclo do #33 não está medido. O modelo de dados voltou uma vez de Em revisão para Em Curso, porque o primeiro PR só levava o schema.sql. No fim da sprint ficaram três itens por concluir: o #18 em revisão, o #51 em curso e o #48, que não estava em Concluído. O #51 fechou às 00h07 de 18/12 e o #18 às 09h50 de 18/12, já na Sprint 5. Na Sprint 5 vamos abrir os PRs mais cedo e fechar até ao segundo dia as issues de que as outras dependem.
 
 ## Retrospectiva da Sprint 4 (17/12/2026)
 
-O que correu bem: cumprimos o Objectivo da Sprint e fizemos ainda o #18, que só entrava se houvesse tempo. As três partes encaixaram-se à primeira. O Paulo escreveu as páginas contra os endereços da API que combinámos no Planeamento, e a entrada do Dário funcionou com elas sem mudar nenhum nome de campo. O main esteve protegido desde 14/12, e todo o trabalho entrou por PR.
+O que correu bem: cumprimos o Objectivo da Sprint. O Paulo escreveu as páginas contra os endereços da API que combinámos no Planeamento. O main esteve protegido desde 14/12, e todo o trabalho entrou por PR.
 
-O que correu mal: o #16 e o #17 dependiam do modelo de dados e da ligação ao MySQL, e a ligação só entrou no main a 16/12. O trabalho do #16 começou a 16/12 e o PR abriu a 17/12, o último dia. A regra pedia o PR no dia em que o trabalho começa. Por isso o #18 só começou no último dia. Os endereços de turmas e de alunos também ficaram abertos a quem não tinha entrado, até o #16 chegar ao main.
+O que correu mal: o #16 e o #17 dependiam do modelo de dados e da ligação ao MySQL, e a ligação só entrou no main a 16/12. O trabalho do #16 começou a 16/12 e o PR abriu a 17/12, o último dia. A regra pedia o PR no dia em que o trabalho começa. Por isso o #18 só começou no último dia e ficou em revisão no fim da sprint. O registo do fecho da sprint também só entrou no main às 00h07 de 18/12, depois da meia-noite. O Dário fez as tarefas dele do fecho mais cedo e escreveu a revisão, a retrospectiva e as medidas de fluxo a 17/12, antes de as issues estarem concluídas. Assumiu que o #18 e o #51 terminavam nesse dia. Não terminaram. O texto e as medidas davam o #18 como concluído, e tivemos de os corrigir a 18/12. Os endereços de turmas e de alunos também ficaram abertos a quem não tinha entrado, até o #16 chegar ao main. Além disso, as páginas e o servidor usavam nomes de campos diferentes: as páginas usavam utilizador e palavra_passe, e o servidor usa nomeUtilizador e palavraPasse, porque os nomes dos campos não foram combinados no Planeamento. O Paulo troca os nomes na Sprint 5.
 
 Desafio a vigiar: o limite de 3 cartões em Em Curso cumpriu-se. O máximo de cartões em Em Curso foi 3. Na medida do trabalho em curso contámos também os cartões em Em revisão, e o máximo foi igualmente 3.
 
@@ -150,7 +155,7 @@ O que vamos mudar na Sprint 5:
 1. Abrir o PR como rascunho (Draft) no dia em que o trabalho começa, para cumprirmos a regra do PR no próprio dia.
 2. Fechar até ao segundo dia da sprint as issues de que as outras dependem, e dizer no Planeamento quais são.
 3. Cada endereço novo da API chama o Sessao.exigir desde o primeiro commit, com o perfil certo.
-4. Limpar a indentação e as linhas em branco dos controllers antes da entrega. Responsável: Por preencher.
+4. Limpar a indentação e as linhas em branco dos controllers antes da entrega. Responsável: o Dário, na Sprint 5.
 5. Só o Paulo regista as reuniões diárias e controla as alterações aos ficheiros das sprints. O Dário e o Noélio mandam-lhe as linhas e orientam o que ele escreve. Escrevemos isto no processo.md.
 
 ## Uso da IA na Sprint 4
@@ -162,5 +167,5 @@ O que vamos mudar na Sprint 5:
 - Paulo, 16/12: Usei o Claude para escrever a primeira versão das páginas (HTML, CSS e JavaScript) a partir do protótipo e para me guiar nos comandos de Git e nos PRs. Li o código, corri o servidor e testei as páginas com as três contas de teste.
 - Noélio, 16/12: Usei o Claude para escrever a primeira versão do código da ligação ao MySQL (Conexao.java e config.exemplo.properties) e do backend de turmas e alunos (os modelos, os DAOs e os controladores). Pedi-lhe também os textos do README, dos PRs e das linhas da reunião diária. O Claude leu os ficheiros do projecto na minha pasta para ver o estado do código. Li o código, compilei, corri o servidor e testei os endereços da API. O Claude não abriu issues nem PRs.
 - Dário, 17/12: Usei o Claude para me explicar para que servem as pastas controller, dao, model e util, e para escrever a primeira versão do UtilizadorDao, da Sessao e do EntrarController, sempre com a ideia primeiro e o código depois. Usei-o também para escrever as linhas que verificam o perfil no TurmasController e no AlunosController, para preparar o VS Code para o Java e para organizar o texto do README. Li as explicações, compilei o código e testei a entrada com as três contas, no navegador e no PowerShell.
-- Paulo, 17/12: Usei o Claude para me ajudar a rever o PR #52 do Dário (#16): ele compilou o código, correu o servidor com as três contas de teste e verificou as permissões de cada perfil, o sair e o cookie da sessão. Pedi-lhe também um guia para repetir esses testes na consola do navegador e usei-o para aplicar no sprint-4.md o rascunho de fecho da Sprint 4, sem mudar a estrutura do ficheiro. Por preencher: o que li, corri e testei eu.
+- Paulo, 17/12: Usei o Claude para me ajudar a rever o PR #52 do Dário (#16): ele compilou o código, correu o servidor com as três contas de teste e verificou as permissões de cada perfil, o sair e o cookie da sessão. Pedi-lhe também um guia para repetir esses testes na consola do navegador e usei-o para aplicar no sprint-4.md o rascunho de fecho da Sprint 4, sem mudar a estrutura do ficheiro. Testei a entrada com diferentes utilizadores, tentei aceder sem ter a sessão iniciada e tentei entrar com credenciais inválidas.
 - Noélio, 17/12: Usei o Claude para escrever a primeira versão do código do #18 (as tabelas ocorrencia e ocorrencia_aluno, o modelo, o DAO com transacção e o controlador, ligado ao Sessao do Dário) e para actualizar o modelo-de-dados.md e o README. Pedi-lhe também os comandos curl para testar e ajuda com os erros que apareceram, como o import em falta no Ocorrencia.java. O Claude leu o código do #16 para ligar o controlador à verificação de perfil. Li o código, corri o schema.sql, compilei, arranquei o servidor e testei o endereço com a conta do coordenador.
