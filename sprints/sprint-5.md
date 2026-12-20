@@ -78,6 +78,14 @@ Plano da revisão da sprint: a 21/12 mostramos o que corre localmente, com o reg
 - Dário: Fiz: Revi o PR #53 do Noélio e escrevi a lista de correcções do fecho da Sprint 4 para o Paulo. Escrevi o rascunho do planeamento da Sprint 5. Vou fazer: O #20, a começar pelas ocorrências, depois o #63, o #62 e o #64. Rever os PRs do Noélio e os PRs do Paulo com o registo das reuniões diárias. Impedimentos: O dia 18/12 passou sem planeamento nem reunião diária. As correcções do fecho da Sprint 4 e as mudanças ao processo.md ainda não estão feitas. O #20 depende do #19 para a parte das medidas.
 - Paulo: Fiz: Registei o fecho da Sprint 4 no sprint-4.md, e o PR #54 entrou no main às 00h07 de 18/12. Vou fazer: O #55, as correcções do fecho da Sprint 4, registar o planeamento e a reunião diária de hoje. Impedimentos: nenhum.
 
+## 20/12/2026
+
+Noélio: Fiz: Hoje não avancei nas issues da Sprint 5. Vou fazer: Decidir de manhã o que sai da sprint, porque só falta um dia. Começar o #19 a 21/12: decidir se a medida se liga ao aluno, escrever a tabela medida e abrir o PR como rascunho. Falar com o coordenador sobre a continuação do projecto. Rever os PRs do Paulo. Impedimentos: Não trabalhei no projecto hoje.
+
+Dário: Fiz: Fiz a Limpeza do repositório (#63): pus o .DS_Store e o Thumbs.db no .gitignore e limpei a indentação e as linhas em branco do Main, do Utilizador e dos controllers de turmas e alunos. Enviei o ramo para o GitHub e abri o PR para o Paulo rever. Vou fazer: O #20, a começar pelo endereço que lista as ocorrências de um aluno, e abrir o PR como rascunho no mesmo dia. Rever os PRs do Noélio. Impedimentos: Só falta um dia para o fim da sprint e o #20 ainda não começou.
+
+- Paulo: Fiz: Preparei a ligação das páginas de entrar, turmas e alunos à API real, no #56. Pus o SIMULAR em false e troquei os nomes dos campos para os do servidor: nomeUtilizador, palavraPasse, numeroProcesso e turmaId. Criei a base de dados caderneta no meu MySQL, com os dados de teste, e corri o servidor. O endereço /api/saude deu ok. Vou fazer: Abrir o PR do #56 com entrar, turmas e alunos, depois de testar as três contas no navegador. Acabar o #55, que falta mover a imagem do quadro da Sprint 4 e corrigir o link no sprint-4.md. Escrever a página das ocorrências (#57). Ligar as páginas das ocorrências, das medidas e do histórico à API real, quando o #19 e o #20 entrarem no main. Escrever o plano e o relatório de testes (#58). Fazer a captura do quadro e registar a revisão e a retrospectiva. Impedimentos: Perdi tempo a preparar o MySQL no meu computador. Ele escutava na porta 3305 e não tinha a base de dados do projecto. O config.exemplo.properties traz o url partido em duas linhas. A ligação das páginas das ocorrências, das medidas e do histórico depende do #19, do #20, do #57, do #59 e do #62, e nenhum está no main.
+
 ## Contribuições e revisões da Sprint 5
 
 Plano de 19/12/2026. A 21/12 confirmamos o que cada um fez e corrigimos o que mudou.
@@ -123,3 +131,9 @@ O que vamos mudar depois da Sprint 5: Por preencher.
 - Noélio, 19/12: Usei o Claude para escrever a primeira versão dos textos das issues novas da Sprint 5, com a descrição, os critérios de aceitação e as dependências de cada uma. Assim que apareceu que a Página das medidas precisa de uma lista de ocorrências, que ainda não existe. Li revi e editei cada texto dos critérios, como Product Owner.
 
 - Paulo, 19/12: Usei o Claude nas correcções do fecho da Sprint 4 (#55) e para preparar o sprint-5.md a partir do planeamento que o Noélio mandou. Li o ficheiro e comparei-o com as instruções do Noélio.
+
+-Dário, 20/12: Usei a claude para rever texto apenas.
+
+-Noélio,20/12: não fiz o uso de IA durante a realização das tarefas 
+
+-Paulo, 20/12: Usei o Claude para escrever a ligação das páginas de entrar, turmas e alunos à API real (#56) e para me guiar a criar a base de dados no meu computador. O Claude compilou o servidor do main com uma base de dados falsa e correu as páginas num navegador. Eu corri o servidor com o meu MySQL e o /api/saude deu ok.
