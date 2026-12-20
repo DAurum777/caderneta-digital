@@ -39,7 +39,7 @@ async function mostrarAlunos() {
     vazio.hidden = alunos.length > 0;
     alunos.forEach((a) => {
       const linha = criar('tr');
-      const processoCelula = criar('th', a.numero_processo);
+      const processoCelula = criar('th', a.numeroProcesso);
       processoCelula.scope = 'row';
       linha.append(processoCelula, criar('td', a.nome));
       corpoTabela.append(linha);
@@ -75,9 +75,9 @@ formulario.addEventListener('submit', async (evento) => {
   botao.disabled = true;
   try {
     await Api.criarAluno({
-      numero_processo: processo.value.trim(),
+      numeroProcesso: processo.value.trim(),
       nome: nome.value.trim(),
-      turma_id: Number(turmaForm.value)
+      turmaId: Number(turmaForm.value)
     });
     const turmaGravada = turmaForm.value;
     formulario.reset();
