@@ -1,8 +1,8 @@
 // Fala com a API do servidor. Todas as páginas usam este ficheiro.
 //
 // SIMULAR = true  : usa respostas de teste guardadas no navegador (não precisa de servidor nem de MySQL).
-// SIMULAR = false : chama a API real. Mudar quando o #16 (entrar) e o #17 (turmas e alunos) estiverem no main.
-export const SIMULAR = true;
+// SIMULAR = false : chama a API real. Está em false desde o #56, porque o #16 (entrar) e o #17 (turmas e alunos) já estão no main.
+export const SIMULAR = false;
 
 // Formato combinado na Sprint 4: respostas em JSON, erros como {"erro": "texto"} com 400, 401 ou 403.
 export class ErroApi extends Error {
@@ -47,10 +47,10 @@ async function chamar(metodo, endereco, corpo) {
 }
 
 // Endereços combinados com o Dário e o Noélio.
-// Campos assumidos (confirmar com eles): entrar {utilizador, palavra_passe}; eu {nome, perfil};
-// turma {id, nome, turno, curso, classe}; aluno {id, numero_processo, nome, turma_id}.
+// Campos que o servidor usa: entrar {nomeUtilizador, palavraPasse}; eu {nome, perfil};
+// turma {id, nome, turno, curso, classe}; aluno {id, numeroProcesso, nome, turmaId}.
 export const Api = {
-  entrar: (utilizador, palavraPasse) => pedir('POST', '/api/entrar', { utilizador, palavra_passe: palavraPasse }),
+  entrar: (utilizador, palavraPasse) => pedir('POST', '/api/entrar', { nomeUtilizador: utilizador, palavraPasse }),
   eu: () => pedir('GET', '/api/eu'),
   sair: () => pedir('POST', '/api/sair'),
   turmas: () => pedir('GET', '/api/turmas'),
@@ -80,11 +80,11 @@ function estadoInicial() {
       { id: 3, nome: '11A', turno: 'Manhã', curso: 'Electricidade', classe: '11.ª' }
     ],
     alunos: [
-      { id: 1, numero_processo: '2026010', nome: 'Carlos Domingos', turma_id: 1 },
-      { id: 2, numero_processo: '2026011', nome: 'João Pedro Manuel', turma_id: 1 },
-      { id: 3, numero_processo: '2026012', nome: 'Helder Sousa', turma_id: 1 },
-      { id: 4, numero_processo: '2026013', nome: 'Maria Fernandes', turma_id: 2 },
-      { id: 5, numero_processo: '2026014', nome: 'Teresa Gomes', turma_id: 1 }
+      { id: 1, numeroProcesso: '2026010', nome: 'Carlos Domingos', turmaId: 1 },
+      { id: 2, numeroProcesso: '2026011', nome: 'João Pedro Manuel', turmaId: 1 },
+      { id: 3, numeroProcesso: '2026012', nome: 'Helder Sousa', turmaId: 1 },
+      { id: 4, numeroProcesso: '2026013', nome: 'Maria Fernandes', turmaId: 2 },
+      { id: 5, numeroProcesso: '2026014', nome: 'Teresa Gomes', turmaId: 1 }
     ]
   };
 }
@@ -112,8 +112,8 @@ async function simular(metodo, endereco, corpo) {
   const pedido = metodo + ' ' + caminho;
 
   if (pedido === 'POST /api/entrar') {
-    const nome = String((corpo && corpo.utilizador) || '').trim();
-    const senha = String((corpo && corpo.palavra_passe) || '');
+    const nome = String((corpo && corpo.nomeUtilizador) || '').trim();
+    const senha = String((corpo && corpo.palavraPasse) || '');
     if (!nome || !senha) return erro(400, 'Escreve o utilizador e a palavra-passe.');
     const conta = CONTAS[nome];
     if (!conta || conta.palavra !== senha) {
@@ -148,17 +148,17 @@ async function simular(metodo, endereco, corpo) {
 
   if (pedido === 'GET /api/alunos') {
     const id = Number(new URLSearchParams(consulta || '').get('turma'));
-    return resp(200, estado.alunos.filter((a) => a.turma_id === id));
+    return resp(200, estado.alunos.filter((a) => a.turmaId === id));
   }
 
   if (pedido === 'POST /api/alunos') {
     if (conta.perfil !== 'Coordenador de turno') return erro(403, 'Só o coordenador de turno pode registar alunos.');
     const a = corpo || {};
-    if (!a.nome || !a.numero_processo || !a.turma_id) return erro(400, 'Preenche o nome, o número de processo e a turma.');
-    if (estado.alunos.some((x) => x.numero_processo === a.numero_processo)) {
+    if (!a.nome || !a.numeroProcesso || !a.turmaId) return erro(400, 'Preenche o nome, o número de processo e a turma.');
+    if (estado.alunos.some((x) => x.numeroProcesso === a.numeroProcesso)) {
       return erro(400, 'Este número de processo já existe. Confirma o número ou procura o aluno em Alunos.');
     }
-    const aluno = { id: estado.proximo++, numero_processo: a.numero_processo, nome: a.nome, turma_id: Number(a.turma_id) };
+    const aluno = { id: estado.proximo++, numeroProcesso: a.numeroProcesso, nome: a.nome, turmaId: Number(a.turmaId) };
     estado.alunos.push(aluno);
     guardar(estado);
     return resp(201, aluno);
