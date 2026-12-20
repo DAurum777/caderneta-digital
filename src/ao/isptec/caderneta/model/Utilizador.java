@@ -1,6 +1,5 @@
 package ao.isptec.caderneta.model;
 
-
 public class Utilizador {
 
     private final int id;

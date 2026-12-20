@@ -47,13 +47,13 @@ public class AlunosController implements HttpHandler {
     }
 
     private void listar(HttpExchange troca) throws IOException, SQLException {
-        
+
         if (Sessao.exigir(troca) == null) {
             return;
         }
-        
+
         Map<String, String> parametros = lerParametros(troca.getRequestURI().getRawQuery());
-         
+
         int turmaId;
         try {
             turmaId = Integer.parseInt(parametros.get("turma"));
@@ -69,13 +69,11 @@ public class AlunosController implements HttpHandler {
     }
 
     private void criar(HttpExchange troca) throws IOException, SQLException {
-        
-        
+
         if (Sessao.exigir(troca, "Coordenador de turno") == null) {
             return;
         }
-       
-       
+
         Aluno pedido = Json.ler(troca, Aluno.class);
         if (pedido == null) {
             Json.erro(troca, 400, "Não percebi os dados enviados. Envia um JSON com numeroProcesso, nome e turmaId.");
