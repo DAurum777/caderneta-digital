@@ -25,17 +25,16 @@ public class Main {
         HttpServer servidor = HttpServer.create(new InetSocketAddress(PORTA), 0);
 
         // API. O servidor escolhe sempre o endereço mais específico.
-         // Entrar, saber quem entrou e sair
+        // Entrar, saber quem entrou e sair
         EntrarController entrar = new EntrarController();
         servidor.createContext("/api/entrar", entrar);
         servidor.createContext("/api/eu", entrar);
         servidor.createContext("/api/sair", entrar);
-        
+
         servidor.createContext("/api/ocorrencias", new OcorrenciasController());
         servidor.createContext("/api/saude", new SaudeController());
         servidor.createContext("/api/turmas", new TurmasController());
         servidor.createContext("/api/alunos", new AlunosController());
-
 
         // Frontend: qualquer outro endereço vai buscar um ficheiro à pasta frontend.
         servidor.createContext("/", new Estaticos("frontend"));
