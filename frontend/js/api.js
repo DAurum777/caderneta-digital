@@ -48,7 +48,8 @@ async function chamar(metodo, endereco, corpo) {
 
 // Endereços combinados com o Dário e o Noélio.
 // Campos que o servidor usa: entrar {nomeUtilizador, palavraPasse}; eu {nome, perfil};
-// turma {id, nome, turno, curso, classe}; aluno {id, numeroProcesso, nome, turmaId}.
+// turma {id, nome, turno, curso, classe}; aluno {id, numeroProcesso, nome, turmaId};
+// ocorrência {data, hora, descricao, alunoIds}, com data 2026-12-15 e hora 10:30.
 export const Api = {
   entrar: (utilizador, palavraPasse) => pedir('POST', '/api/entrar', { nomeUtilizador: utilizador, palavraPasse }),
   eu: () => pedir('GET', '/api/eu'),
@@ -56,7 +57,8 @@ export const Api = {
   turmas: () => pedir('GET', '/api/turmas'),
   criarTurma: (turma) => pedir('POST', '/api/turmas', turma),
   alunos: (turmaId) => pedir('GET', '/api/alunos?turma=' + encodeURIComponent(turmaId)),
-  criarAluno: (aluno) => pedir('POST', '/api/alunos', aluno)
+  criarAluno: (aluno) => pedir('POST', '/api/alunos', aluno),
+  criarOcorrencia: (ocorrencia) => pedir('POST', '/api/ocorrencias', ocorrencia)
 };
 
 /* ------------------------------------------------------------------
@@ -162,6 +164,19 @@ async function simular(metodo, endereco, corpo) {
     estado.alunos.push(aluno);
     guardar(estado);
     return resp(201, aluno);
+  }
+
+  if (pedido === 'POST /api/ocorrencias') {
+    if (conta.perfil !== 'Coordenador de turno') return erro(403, 'Só o coordenador de turno pode registar ocorrências.');
+    const o = corpo || {};
+    if (!o.data || !o.hora) return erro(400, 'A data e a hora são obrigatórias.');
+    const texto = String(o.descricao || '').trim();
+    if (texto.length < 10 || texto.length > 2000) return erro(400, 'A descrição é obrigatória. Escreve pelo menos uma frase, com 10 a 2000 caracteres.');
+    if (!Array.isArray(o.alunoIds) || o.alunoIds.length === 0) return erro(400, 'Escolhe pelo menos um aluno.');
+    const ocorrencia = { id: estado.proximo++, data: o.data, hora: o.hora, descricao: texto, alunoIds: [...new Set(o.alunoIds)] };
+    estado.ocorrencias = (estado.ocorrencias || []).concat(ocorrencia);
+    guardar(estado);
+    return resp(201, ocorrencia);
   }
 
   return erro(404, MENSAGENS[404]);
