@@ -1,5 +1,6 @@
 package ao.isptec.caderneta;
 
+import ao.isptec.caderneta.controller.MedidasController;
 import ao.isptec.caderneta.controller.AlunosController;
 import ao.isptec.caderneta.controller.HistoricoController;
 import ao.isptec.caderneta.controller.OcorrenciasController;
@@ -37,6 +38,7 @@ public class Main {
         servidor.createContext("/api/turmas", new TurmasController());
         servidor.createContext("/api/alunos", new AlunosController());
         servidor.createContext("/api/historico", new HistoricoController());
+        servidor.createContext("/api/medidas", new MedidasController());
 
         // Frontend: qualquer outro endereço vai buscar um ficheiro à pasta frontend.
         servidor.createContext("/", new Estaticos("frontend"));
