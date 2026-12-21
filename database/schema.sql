@@ -2,8 +2,8 @@
 SET NAMES utf8mb4;
 
 -- As tabelas que apontam para outras apagam-se primeiro
-DROP TABLE IF EXISTS ocorrencia_aluno;
 DROP TABLE IF EXISTS medida;
+DROP TABLE IF EXISTS ocorrencia_aluno;
 DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
 DROP TABLE IF EXISTS turma;
