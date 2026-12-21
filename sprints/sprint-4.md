@@ -125,9 +125,10 @@ O #18 entrou em curso a 17/12 e estava em revisão no fim da sprint. O plano diz
 
 O que foi demonstrado: a entrada com os três perfis, o menu de cada perfil, a consulta de turmas e de alunos e o registo de um aluno pelo Coordenador de turno.
 
-Demonstração enviada ao coordenador de turno: ainda não foi enviada no fim da Sprint 4. Passou para a Sprint 5. O Noélio grava o vídeo e envia-o ao coordenador de turno no WhatsApp.
+Demonstração enviada ao coordenador de turno: Demonstração enviada ao coordenador de turno: enviada a 21/12/2026 às 23:18 no WhatsApp, já na Sprint 5. O vídeo tem menos de 2 minutos. Mostra a entrada com os três perfis, o que cada perfil vê, a consulta de turmas e de alunos e o registo de um aluno pelo coordenador de turno.
 
-Retorno do coordenador de turno: não houve retorno no fim da Sprint 4, porque a demonstração ainda não foi enviada. Passou para a Sprint 5. O Noélio regista aqui o retorno quando o receber. Se não houver retorno, representa o coordenador, como diz o plano.
+Retorno do coordenador de turno: até ao fecho da Sprint 5, a 21/12/2026, não chegou resposta. O Noélio representou o coordenador. O que está bom: A entrada dá uma mensagem clara quando os dados estão errados, e cada perfil só vê e altera o que lhe cabe. O que pode  mudar é que: A página das turmas só cria turmas e não as edita. A página dos alunos só filtra por turma e não por nome.
+
 
 Quadro da Sprint 4, tirado antes de o PR #54 entrar no main:
 
