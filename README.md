@@ -103,15 +103,17 @@ Turmas e alunos:
 Ocorrências:
 
 - `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
+- `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora` e `descricao`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir. Por agora o histórico só tem as ocorrências. As medidas aplicadas entram quando existir o registo das medidas.
 
 Quem tem acesso a cada endereço:
 
-- Sem entrar, os endereços de turmas, alunos e ocorrências respondem 401.
+-- Sem entrar, os endereços de turmas, alunos, ocorrências e histórico respondem 401.
 - Com um perfil sem acesso, respondem 403.
 - Ver turmas e alunos: o Administrador, o Coordenador de turno e a Direcção.
 - Criar e editar turmas: só o Administrador.
 - Registar alunos: só o Coordenador de turno.
 - Registar ocorrências: só o Coordenador de turno.
+- Ver o histórico de um aluno: o Administrador, o Coordenador de turno e a Direcção.
 
 ### Contas de teste
 
