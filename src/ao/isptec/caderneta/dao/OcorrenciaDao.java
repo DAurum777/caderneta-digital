@@ -1,6 +1,7 @@
 package ao.isptec.caderneta.dao;
 
 import ao.isptec.caderneta.model.Ocorrencia;
+import ao.isptec.caderneta.model.OcorrenciaDoAluno;
 import ao.isptec.caderneta.util.Conexao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,6 +10,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -30,6 +32,28 @@ public class OcorrenciaDao {
                 return linhas.getInt(1);
             }
         }
+    }
+
+    // Lista as ocorrências de um aluno, da mais recente para a mais antiga
+    public List<OcorrenciaDoAluno> listarPorAluno(int alunoId) throws SQLException {
+        String sql = "SELECT o.id, o.data, o.hora, o.descricao "
+                + "FROM ocorrencia o JOIN ocorrencia_aluno oa ON oa.ocorrencia_id = o.id "
+                + "WHERE oa.aluno_id = ? "
+                + "ORDER BY o.data DESC, o.hora DESC, o.id DESC";
+        List<OcorrenciaDoAluno> ocorrencias = new ArrayList<>();
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, alunoId);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                while (linhas.next()) {
+                    LocalDate data = linhas.getObject("data", LocalDate.class);
+                    LocalTime hora = linhas.getObject("hora", LocalTime.class);
+                    ocorrencias.add(new OcorrenciaDoAluno(linhas.getInt("id"), data.toString(), hora.toString(),
+                            linhas.getString("descricao")));
+                }
+            }
+        }
+        return ocorrencias;
     }
 
     // Grava a ocorrência e os alunos dela. Ou grava tudo, ou não grava nada

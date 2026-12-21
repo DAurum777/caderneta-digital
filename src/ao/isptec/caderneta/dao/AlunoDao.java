@@ -39,6 +39,22 @@ public class AlunoDao {
         return alunos;
     }
 
+    // Procura um aluno pelo id. Devolve o aluno, ou null se não existir
+    public Aluno buscar(int id) throws SQLException {
+        String sql = "SELECT id, numero_processo, nome, turma_id FROM aluno WHERE id = ?";
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, id);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                if (linhas.next()) {
+                    return new Aluno(linhas.getInt("id"), linhas.getString("numero_processo"),
+                            linhas.getString("nome"), linhas.getInt("turma_id"));
+                }
+                return null;
+            }
+        }
+    }
+
     public boolean existeNumeroProcesso(String numeroProcesso) throws SQLException {
         String sql = "SELECT 1 FROM aluno WHERE numero_processo = ?";
         try (Connection ligacao = Conexao.abrir();
