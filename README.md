@@ -104,14 +104,20 @@ Ocorrências:
 
 - `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
 
+Medidas:
+
+- `POST /api/medidas`: regista uma medida para um aluno de uma ocorrência. O corpo tem `ocorrenciaId`, `alunoId` e `descricao`. A medida começa com o estado Pendente e o servidor guarda o dia de hoje. O aluno tem de ter estado nessa ocorrência.
+- `PUT /api/medidas/ID`: muda o estado de uma medida. O corpo tem `estado`, que é Pendente ou Cumprida.
+
 Quem tem acesso a cada endereço:
 
-- Sem entrar, os endereços de turmas, alunos e ocorrências respondem 401.
+- Sem entrar, os endereços de turmas, alunos, ocorrências e medidas respondem 401.
 - Com um perfil sem acesso, respondem 403.
 - Ver turmas e alunos: o Administrador, o Coordenador de turno e a Direcção.
 - Criar e editar turmas: só o Administrador.
 - Registar alunos: só o Coordenador de turno.
 - Registar ocorrências: só o Coordenador de turno.
+- Registar medidas e mudar o estado delas: só o Coordenador de turno.
 
 ### Contas de teste
 

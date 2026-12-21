@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As tabelas utilizador, turma, aluno, ocorrencia e ocorrencia_aluno existem no ficheiro database/schema.sql. A tabela medida ainda não existe. Aqui fica como proposta, e confirmamos os tipos quando a issue dela começar.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As tabelas utilizador, turma, aluno, ocorrencia, ocorrencia_aluno e medida existem no ficheiro database/schema.sql.
 
 ## Os cinco módulos e as tabelas
 
@@ -9,7 +9,7 @@ Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As ta
 | Entrar com palavra-passe e perfil | utilizador | Criada |
 | Turmas e alunos | turma, aluno | Criadas |
 | Ocorrências com vários alunos | ocorrencia, ocorrencia_aluno | Criadas |
-| Medidas | medida | Proposta |
+| Medidas | medida | Criada |
 | Histórico do aluno | Sem tabela própria | Consulta sobre as outras tabelas |
 
 ## Tabelas criadas
@@ -74,9 +74,6 @@ Liga as ocorrências aos alunos. Uma ocorrência tem vários alunos, e um aluno 
 
 A chave primária junta os dois campos. Assim, o mesmo aluno não entra duas vezes na mesma ocorrência.
 
-## Tabelas propostas
-
-O tipo dos campos desta tabela é uma proposta.
 
 ### medida
 
@@ -85,9 +82,10 @@ Guarda as medidas que o coordenador aplica a uma ocorrência.
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | id | INT | Chave primária | Número automático |
-| ocorrencia_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência a que a medida responde |
+| ocorrencia_id | INT | Chave estrangeira, junto com aluno_id, para ocorrencia_aluno| Ocorrência a que a medida responde |
+| aluno_id | INT | Chave estrangeira, junto com ocorrencia_id, para ocorrencia_aluno | Aluno a quem a medida se aplica |
 | descricao | TEXT | | Medida aplicada |
-| estado | ENUM | | Por preencher |
+| estado | ENUM | | Pendente e Cumprida|
 | data | DATE | | Dia da medida |
 
 Os valores do campo estado estão por preencher.
@@ -103,7 +101,7 @@ O histórico não tem tabela própria. É uma consulta que junta, para um aluno,
 | Uma turma tem muitos alunos | aluno.turma_id aponta para turma.id |
 | Um coordenador regista muitas ocorrências | ocorrencia.coordenador_id aponta para utilizador.id |
 | Uma ocorrência tem vários alunos e um aluno tem várias ocorrências | A tabela ocorrencia_aluno liga as duas |
-| Uma ocorrência tem várias medidas ou nenhuma | medida.ocorrencia_id aponta para ocorrencia.id |
+| Uma ocorrência tem várias medidas ou nenhuma, cada uma para um aluno dessa ocorrência | O par medida.ocorrencia_id e medida.aluno_id aponta para o par da tabela ocorrencia_aluno |
 
 ## Dados de teste
 
