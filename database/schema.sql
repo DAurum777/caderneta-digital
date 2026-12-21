@@ -1,8 +1,9 @@
--- Tabelas da Sprint 4
+-- Tabelas das Sprint 4 e 5
 SET NAMES utf8mb4;
 
 -- As tabelas que apontam para outras apagam-se primeiro
 DROP TABLE IF EXISTS ocorrencia_aluno;
+DROP TABLE IF EXISTS medida;
 DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
 DROP TABLE IF EXISTS turma;
@@ -15,6 +16,7 @@ CREATE TABLE utilizador (
     palavra_passe_hash VARCHAR(100) NOT NULL,
     perfil ENUM('Administrador', 'Coordenador de turno', 'Direcção') NOT NULL
 ) DEFAULT CHARSET=utf8mb4;
+
 
 CREATE TABLE turma (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -32,6 +34,7 @@ CREATE TABLE aluno (
     FOREIGN KEY (turma_id) REFERENCES turma(id)
 ) DEFAULT CHARSET=utf8mb4;
 
+
 CREATE TABLE ocorrencia (
     id INT AUTO_INCREMENT PRIMARY KEY,
     data DATE NOT NULL,
@@ -48,4 +51,17 @@ CREATE TABLE ocorrencia_aluno (
     PRIMARY KEY (ocorrencia_id, aluno_id),
     FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id),
     FOREIGN KEY (aluno_id) REFERENCES aluno(id)
+) DEFAULT CHARSET=utf8mb4;
+
+
+-- Uma medida responde a um aluno numa ocorrência. A chave estrangeira junta os dois campos,
+-- por isso o MySQL só aceita um aluno que esteve nessa ocorrência
+CREATE TABLE medida (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    aluno_id INT NOT NULL,
+    descricao TEXT NOT NULL,
+    estado ENUM('Pendente', 'Cumprida') NOT NULL DEFAULT 'Pendente',
+    data DATE NOT NULL,
+    FOREIGN KEY (ocorrencia_id, aluno_id) REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id)
 ) DEFAULT CHARSET=utf8mb4;
