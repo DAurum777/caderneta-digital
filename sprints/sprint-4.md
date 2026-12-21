@@ -131,7 +131,7 @@ Retorno do coordenador de turno: não houve retorno no fim da Sprint 4, porque a
 
 Quadro da Sprint 4, tirado antes de o PR #54 entrar no main:
 
-![Quadro da Sprint 4 no fim da sprint](../docs/quadros/quadroSprint4-1.png)
+![Quadro da Sprint 4 no fim da sprint](../docs/quadros/Sprint4.png)
 
 No quadro, o #18 está em Em revisão e o #51 está em Em Curso. A #48 não está em Concluído. As outras 9 issues estão em Concluído.
 
