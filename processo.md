@@ -33,7 +33,7 @@ Fonte: The Scrum Guide 2020, secção «Scrum Team».
 
 Cada sprint dura 4 dias reais, que valem 2 semanas simuladas. O Scrum Guide 2020 dá o tempo máximo de cada evento para uma sprint de um mês. A nossa sprint tem metade desse tempo e nós trabalhamos 3h a 4h por dia, em média. Há dias em que trabalhamos mais e dias em que trabalhamos menos. Por isso escolhemos durações muito mais curtas. O Guia diz que, nas sprints mais curtas, os eventos costumam ser mais curtos.
 
-As cinco sprints são: Sprint 1 de 2 a 5 de Dezembro, Sprint 2 de 6 a 9, Sprint 3 de 10 a 13, Sprint 4 de 14 a 17 e Sprint 5 de 18 a 21. Os dias 22 e 23 ficam para o relatório e o envio.
+As seis sprints são: Sprint 1 de 2 a 5 de Dezembro, Sprint 2 de 6 a 9, Sprint 3 de 10 a 13, Sprint 4 de 14 a 17, Sprint 5 de 18 a 21 e Sprint 6 de 27 a 30. Os dias 22 e 23 ficaram para o relatório e o envio. O professor deu um novo período de trabalho, de 20/12/2026 a 10/01/2027. A Sprint 6 cabe nesse período e serve para fechar o que ficou por fazer.
 
 | Evento | Propósito | Quem participa | Máximo no Guia (sprint de 1 mês) | A nossa duração | O que sai do evento |
 |---|---|---|---|---|---|
@@ -200,7 +200,7 @@ Fonte: o enunciado do Lab #02, secção «Fontes de consulta e uso da inteligên
 
 ### Pergunta à IA (Actividade 8)
 
-Ferramenta: Gemini .
+Ferramenta: Gemini.
 
 Data: 13/12/2026.
 
