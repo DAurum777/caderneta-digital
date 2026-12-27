@@ -87,6 +87,10 @@ public class TurmasController implements HttpHandler {
         if (vazio(t.nome()) || t.nome().trim().length() > 50) {
             return "O nome da turma é obrigatório e tem no máximo 50 caracteres. Escreve, por exemplo, 10A.";
         }
+        // O turno em falta tem de ser visto antes do contains, porque List.of não aceita perguntas sobre null
+        if (vazio(t.turno())) {
+            return "O turno é obrigatório. Escolhe Manhã, Tarde ou Noite.";
+        }
         if (!TURNOS.contains(t.turno())) {
             return "O turno tem de ser Manhã, Tarde ou Noite. Escreve um destes três, tal como está aqui.";
         }
