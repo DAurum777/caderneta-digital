@@ -4,7 +4,7 @@ Projecto do Lab #02 de Engenharia de Software I, ISPTEC, 2026/2027.
 Aplicação web para o coordenador de turno gerir turmas, alunos, ocorrências, medidas e o histórico de cada aluno.
 
 - Turma: M1
-- Grupo: GX
+- Grupo: G5
 - Docente: Judson Paiva
 
 ## Membros
