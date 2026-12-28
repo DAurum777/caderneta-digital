@@ -20,6 +20,7 @@
           <li><a href="turmas.html" aria-current="page">Turmas</a></li>
           <li><a href="alunos.html">Alunos</a></li>
           <li><a href="ocorrencias.html">Ocorrências</a></li>
+          <li><a href="historico.html">Hist&oacute;rico</a></li>
         </ul>
       </nav>
       <div class="lateral-utilizador">
@@ -40,14 +41,14 @@
         <table class="tabela-larga">
           <caption>Turmas registadas</caption>
           <thead>
-            <tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Curso</th><th scope="col">Classe</th><th scope="col">Alunos</th></tr>
+            <tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Curso</th><th scope="col">Classe</th><th scope="col">Alunos</th><th scope="col" id="cab-editar" hidden>Editar</th></tr>
           </thead>
           <tbody id="corpo-turmas"></tbody>
         </table>
       </div>
       <p class="vazio" id="sem-turmas" hidden>Ainda não há turmas. O administrador pode criar a primeira no formulário desta página.</p>
 
-      <p class="vazio" id="nota-perfil" hidden>O teu perfil só pode consultar as turmas. Quem cria turmas é o administrador.</p>
+      <p class="vazio" id="nota-perfil" hidden>O teu perfil só pode consultar as turmas. Quem cria e edita turmas é o administrador.</p>
 
       <section class="cartao bloco-formulario" id="bloco-turma" aria-labelledby="titulo-turma" hidden>
         <h2 id="titulo-turma">Criar turma</h2>
