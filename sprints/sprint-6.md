@@ -83,6 +83,9 @@ Fecho da sprint, 30/12: o Noélio põe a tag sprint-6. O Dário escreve a revis�
 
 ### 28/12/2026
 
+- Noélio: Fiz: Revi o PR do Paulo. Não fiz as minhas issues por motivos pessoais. Vou fazer: Acabar as minhas issues, o #59, a página das medidas, e o #60, o manual do utilizador. Impedimentos: Nenhum.
+- Dário: Fiz: Juntei as medidas ao histórico do aluno (#20) e criei a página do histórico (#62). Os dois já estão no main. Fiz o limite de tentativas de entrada e a expiração das sessões (#85) e abri o PR. Vou fazer: O #64, confirmar a acessibilidade e o uso no telemóvel. Rever os PRs do Noélio e do Paulo. Impedimentos: Nenhum. O PR do #85 já está no main.
+- Paulo: Fiz: Acabei as correcções pequenas do código e dos ficheiros (#82). O PR já está no main. Fiz a edição de turmas na página (#84) e abri o PR #98. O Noélio reviu o PR e ele já está no main. Revi os PRs do Dário, o #20, o #62 e o das sessões (#85). Vou fazer: O #56, as chamadas das medidas no api.js. O filtro de alunos por nome na página. O plano de testes (#58). Impedimentos: O #58 depende da página das medidas (#59), que ainda não está no main.
 - Noélio: Por preencher.
 - Dário: Por preencher.
 - Paulo: Por preencher.
@@ -136,3 +139,6 @@ O que vamos mudar depois da Sprint 6: Por preencher.
 - Noélio, 27/12: Usei o Claude para escrever a primeira versão dos textos das issues novas da Sprint 6. Li e ajustei os critérios como Product Owner.
 - Dário, 27/12: Usei o Claude para organizar o planeamento de hoje e decidir como íamos fazer os ajustes finais ao projecto, após terminar a primeira parte.
 - Paulo, 27/12: Usei o Claude para rever o processo.md do PR #81 e para os comandos do Git que resolvem os conflitos desse PR, para preparar o PDF com a proposta da Sprint 6 e para encontrar o erro e escrever as correcções pequenas do código (#82).
+- Noélio, 28/12: Não usei IA hoje.
+- Dário, 28/12: Usei o Claude para propor o código, explicar a lógica e rever o código. No frontend havia coisas que eu não conhecia bem, por isso pedi explicações até as perceber e depois testei o código. Usei também para organizar textos, criar testes que mostram os pontos fracos, corrigir erros e comentar as explicações.
+- Paulo, 28/12: Usei o Claude para escrever e testar a edição de turmas na página (#84), para os passos do Git e do PR, para ver de que depende o #58 e para escrever o registo da reunião diária.
