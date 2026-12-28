@@ -86,6 +86,9 @@ Fecho da sprint, 30/12: o Noélio põe a tag sprint-6. O Dário escreve a revis�
 - Noélio: Fiz: Revi o PR do Paulo. Não fiz as minhas issues por motivos pessoais. Vou fazer: Acabar as minhas issues, o #59, a página das medidas, e o #60, o manual do utilizador. Impedimentos: Nenhum.
 - Dário: Fiz: Juntei as medidas ao histórico do aluno (#20) e criei a página do histórico (#62). Os dois já estão no main. Fiz o limite de tentativas de entrada e a expiração das sessões (#85) e abri o PR. Vou fazer: O #64, confirmar a acessibilidade e o uso no telemóvel. Rever os PRs do Noélio e do Paulo. Impedimentos: Nenhum. O PR do #85 já está no main.
 - Paulo: Fiz: Acabei as correcções pequenas do código e dos ficheiros (#82). O PR já está no main. Fiz a edição de turmas na página (#84) e abri o PR #98. O Noélio reviu o PR e ele já está no main. Revi os PRs do Dário, o #20, o #62 e o das sessões (#85). Vou fazer: O #56, as chamadas das medidas no api.js. O filtro de alunos por nome na página. O plano de testes (#58). Impedimentos: O #58 depende da página das medidas (#59), que ainda não está no main.
+- Noélio: Por preencher.
+- Dário: Por preencher.
+- Paulo: Por preencher.
 
 ### 29/12/2026
 

@@ -4,7 +4,7 @@ Projecto do Lab #02 de Engenharia de Software I, ISPTEC, 2026/2027.
 Aplicação web para o coordenador de turno gerir turmas, alunos, ocorrências, medidas e o histórico de cada aluno.
 
 - Turma: M1
-- Grupo: GX
+- Grupo: G5
 - Docente: Judson Paiva
 
 ## Membros
@@ -103,7 +103,7 @@ Turmas e alunos:
 Ocorrências:
 
 - `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
-- `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora` e `descricao`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir. Por agora o histórico só tem as ocorrências. As medidas aplicadas entram quando existir o registo das medidas.
+- `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora`, `descricao` e `medidas`. Cada medida tem `id`, `ocorrenciaId`, `alunoId`, `descricao`, `estado` e `data`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir.
 
 Medidas:
 
@@ -131,15 +131,20 @@ O `seed.sql` cria três contas fictícias, cada uma com um perfil. Os utilizador
 
 ### Como funciona a entrada
 
-A base de dados não guarda a palavra-passe em texto. Guarda só um resumo dela (hash PBKDF2 com sal aleatório). Quando alguém entra, o servidor cria um código aleatório e guarda-o na memória. O navegador recebe esse código num cookie chamado `sessao`. O JavaScript das páginas não lê o cookie (HttpOnly) e o navegador só o envia em pedidos do mesmo sítio (SameSite=Strict). Quando a pessoa sai, o servidor apaga a sessão.
+A base de dados não guarda a palavra-passe em texto. Guarda só um resumo dela (hash PBKDF2 com sal aleatório). Quando alguém entra, o servidor cria um código aleatório e guarda-o na base de dados. O navegador recebe esse código num cookie chamado `sessao`. O JavaScript das páginas não lê o cookie (HttpOnly) e o navegador só o envia em pedidos do mesmo sítio (SameSite=Strict). Quando a pessoa sai, o servidor apaga a sessão.
 
 Se os dados estão errados, a mensagem não diz se o erro está no utilizador ou na palavra-passe.
 
+Há duas regras para proteger as contas:
+
+- Depois de 5 entradas falhadas com o mesmo nome de utilizador, o servidor responde 429 durante 5 minutos, mesmo com a palavra-passe certa.
+- A sessão expira depois de 30 minutos sem uso. Depois disso, a pessoa entra outra vez.
+
+Quem já tinha a base de dados criada corre outra vez o `schema.sql` e o `seed.sql`. Este passo apaga os dados de teste.
+
 ### Limitações da entrada
 
-- As sessões ficam na memória do servidor. Quando reiniciamos o servidor, todos têm de entrar outra vez.
-- As sessões não expiram sozinhas. Acabam quando a pessoa sai ou quando o servidor reinicia.
-- Não limitamos as tentativas de entrada. Quem erra a palavra-passe tenta outra vez sem espera.
+- Quem souber um nome de utilizador consegue bloquear essa conta durante 5 minutos, ao falhar de propósito.
 - O servidor responde mais depressa quando o utilizador não existe. Em teoria, quem mede o tempo de resposta consegue saber se um nome de utilizador existe.
 - Todos os coordenadores de turno vêem todas as turmas. Ainda não ligamos cada coordenador às suas turmas.
 ## Manual do utilizador

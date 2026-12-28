@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórico | Caderneta Digital</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/historico.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral-marca">
+        <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6"/></svg></div>
+        <div><strong>Caderneta Digital</strong><small id="perfil-texto"></small></div>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="turmas.html">Turmas</a></li>
+          <li><a href="alunos.html">Alunos</a></li>
+          <li><a href="ocorrencias.html">Ocorrências</a></li>
+          <li><a href="historico.html" aria-current="page">Histórico</a></li>
+        </ul>
+      </nav>
+      <div class="lateral-utilizador">
+        <span class="avatar" id="iniciais" aria-hidden="true"></span>
+        <span class="nome" id="nome-utilizador"></span>
+        <button type="button" id="sair">Sair</button>
+      </div>
+    </aside>
+    <main class="conteudo" id="conteudo">
+      <header>
+        <h1>Histórico</h1>
+        <p>Vê as ocorrências e as medidas de um aluno.</p>
+      </header>
+
+      <div id="erro-pagina" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
+      <p class="vazio" id="sem-turmas" hidden>Ainda não há turmas.</p>
+
+      <section class="cartao bloco-formulario" id="bloco-escolha" aria-label="Escolher o aluno" hidden>
+        <div class="campo">
+          <label for="turma-historico">Turma</label>
+          <select id="turma-historico"></select>
+        </div>
+        <div class="campo">
+          <label for="aluno-historico">Aluno</label>
+          <select id="aluno-historico"></select>
+        </div>
+        <p class="vazio" id="sem-alunos" hidden>Esta turma ainda não tem alunos.</p>
+      </section>
+
+      <div id="zona-historico" aria-live="polite"></div>
+    </main>
+  </div>
+</body>
+</html>

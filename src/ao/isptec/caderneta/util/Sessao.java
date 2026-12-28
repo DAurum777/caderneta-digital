@@ -1,50 +1,39 @@
 package ao.isptec.caderneta.util;
 
+import ao.isptec.caderneta.dao.SessaoDao;
 import ao.isptec.caderneta.model.Utilizador;
 import com.sun.net.httpserver.HttpExchange;
 import java.io.IOException;
 import java.security.SecureRandom;
+import java.sql.SQLException;
 import java.util.Base64;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 // Guarda quem entrou. Cada sessao e um codigo aleatorio ligado a um utilizador.
-// A lista vive so na memoria do servidor: ao reiniciar, todos tem de entrar outra vez
+// As sessoes ficam na base de dados e expiram ao fim de um tempo sem uso
 public class Sessao {
 
     private static final String COOKIE = "sessao";
-    private static final Map<String, Utilizador> SESSOES = new ConcurrentHashMap<>();
+    private static final SessaoDao DAO = new SessaoDao();
     private static final SecureRandom ALEATORIO = new SecureRandom();
 
     // Cria a sessao: gera o codigo, guarda o utilizador e manda o cookie ao browser
-    public static void criar(HttpExchange troca, Utilizador utilizador) {
+    public static void criar(HttpExchange troca, Utilizador utilizador) throws SQLException {
         byte[] bytes = new byte[32];
         ALEATORIO.nextBytes(bytes);
         String codigo = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
 
-        // Guardamos uma copia sem o hash da palavra-passe, porque a sessao nao precisa dele
-        SESSOES.put(codigo, new Utilizador(utilizador.getId(), utilizador.getNomeUtilizador(),
-                utilizador.getNome(), null, utilizador.getPerfil()));
+        DAO.criar(codigo, utilizador.getId());
 
         troca.getResponseHeaders().add("Set-Cookie",
                 COOKIE + "=" + codigo + "; HttpOnly; Path=/; SameSite=Strict");
     }
 
-    // Devolve o utilizador da sessao deste pedido, ou null se nao houver sessao
-    public static Utilizador obter(HttpExchange troca) {
-        String codigo = lerCodigo(troca);
-        if (codigo == null) {
-            return null;
-        }
-        return SESSOES.get(codigo);
-    }
-
     // Termina a sessao: apaga o codigo da lista e manda o browser esquecer o cookie
-    public static void terminar(HttpExchange troca) {
+    public static void terminar(HttpExchange troca) throws SQLException {
         String codigo = lerCodigo(troca);
         if (codigo != null) {
-            SESSOES.remove(codigo);
+            DAO.apagar(codigo);
         }
         troca.getResponseHeaders().add("Set-Cookie",
                 COOKIE + "=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0");
@@ -52,9 +41,19 @@ public class Sessao {
 
     // Garante que ha sessao e que o perfil tem acesso.
     // Sem perfis na chamada, qualquer utilizador que entrou serve.
-    // Se falhar, responde 401 ou 403 e devolve null: quem chama so tem de fazer return
+    // Se falhar, responde 401, 403 ou 500 e devolve null: quem chama so tem de fazer return
     public static Utilizador exigir(HttpExchange troca, String... perfis) throws IOException {
-        Utilizador utilizador = obter(troca);
+        Utilizador utilizador = null;
+        String codigo = lerCodigo(troca);
+        if (codigo != null) {
+            try {
+                utilizador = DAO.procurar(codigo);
+            } catch (SQLException e) {
+                System.out.println("Erro na base de dados: " + e.getMessage());
+                Json.erro(troca, 500, "Não foi possível falar com a base de dados. Tenta outra vez.");
+                return null;
+            }
+        }
         if (utilizador == null) {
             Json.erro(troca, 401, "Ainda não entraste. Entra com o teu utilizador e a tua palavra-passe.");
             return null;

@@ -263,3 +263,5 @@ fieldset > .ajuda { margin-bottom: 0.6rem; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+#zona-historico { display: flex; flex-direction: column; gap: 1rem; }
