@@ -1,9 +1,11 @@
 package ao.isptec.caderneta.controller;
 
 import ao.isptec.caderneta.dao.AlunoDao;
+import ao.isptec.caderneta.dao.MedidaDao;
 import ao.isptec.caderneta.dao.OcorrenciaDao;
 import ao.isptec.caderneta.model.Aluno;
 import ao.isptec.caderneta.model.Historico;
+import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.util.Json;
 import ao.isptec.caderneta.util.Sessao;
 import com.sun.net.httpserver.HttpExchange;
@@ -12,6 +14,7 @@ import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
+import java.util.List;
 
 /**
  * GET /api/historico?aluno=ID   devolve o aluno e as ocorrências em que ele entrou,
@@ -21,6 +24,7 @@ public class HistoricoController implements HttpHandler {
 
     private final AlunoDao alunoDao = new AlunoDao();
     private final OcorrenciaDao ocorrenciaDao = new OcorrenciaDao();
+    private final MedidaDao medidaDao = new MedidaDao();
 
     @Override
     public void handle(HttpExchange troca) throws IOException {
@@ -60,7 +64,8 @@ public class HistoricoController implements HttpHandler {
             Json.erro(troca, 404, "Este aluno não existe. Escolhe um aluno da lista.");
             return;
         }
-        Json.enviar(troca, 200, new Historico(aluno, ocorrenciaDao.listarPorAluno(alunoId)));
+        List<Medida> medidas = medidaDao.listarPorAluno(alunoId);
+        Json.enviar(troca, 200, new Historico(aluno, ocorrenciaDao.listarPorAluno(alunoId, medidas)));
     }
 
     // Procura o valor de "aluno" em "aluno=3". Devolve null se não vier
