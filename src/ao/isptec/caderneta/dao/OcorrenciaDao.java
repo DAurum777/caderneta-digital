@@ -1,5 +1,6 @@
 package ao.isptec.caderneta.dao;
 
+import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.model.Ocorrencia;
 import ao.isptec.caderneta.model.OcorrenciaDoAluno;
 import ao.isptec.caderneta.util.Conexao;
@@ -35,11 +36,10 @@ public class OcorrenciaDao {
     }
 
     // Lista as ocorrências de um aluno, da mais recente para a mais antiga
-    public List<OcorrenciaDoAluno> listarPorAluno(int alunoId) throws SQLException {
-        String sql = "SELECT o.id, o.data, o.hora, o.descricao "
-                + "FROM ocorrencia o JOIN ocorrencia_aluno oa ON oa.ocorrencia_id = o.id "
-                + "WHERE oa.aluno_id = ? "
-                + "ORDER BY o.data DESC, o.hora DESC, o.id DESC";
+    public List<OcorrenciaDoAluno> listarPorAluno(int alunoId, List<Medida> medidas) throws SQLException {
+        String sql = "SELECT o.id, o.data, o.hora, o.descricao FROM ocorrencia o "
+                + "JOIN ocorrencia_aluno oa ON oa.ocorrencia_id = o.id "
+                + "WHERE oa.aluno_id = ? ORDER BY o.data DESC, o.hora DESC, o.id DESC";
         List<OcorrenciaDoAluno> ocorrencias = new ArrayList<>();
         try (Connection ligacao = Conexao.abrir();
              PreparedStatement pedido = ligacao.prepareStatement(sql)) {
@@ -48,8 +48,16 @@ public class OcorrenciaDao {
                 while (linhas.next()) {
                     LocalDate data = linhas.getObject("data", LocalDate.class);
                     LocalTime hora = linhas.getObject("hora", LocalTime.class);
-                    ocorrencias.add(new OcorrenciaDoAluno(linhas.getInt("id"), data.toString(), hora.toString(),
-                            linhas.getString("descricao")));
+                    int id = linhas.getInt("id");
+                    // Ficam só as medidas desta ocorrência
+                    List<Medida> desta = new ArrayList<>();
+                    for (Medida medida : medidas) {
+                        if (medida.ocorrenciaId() == id) {
+                            desta.add(medida);
+                        }
+                    }
+                    ocorrencias.add(new OcorrenciaDoAluno(id, data.toString(), hora.toString(),
+                            linhas.getString("descricao"), desta));
                 }
             }
         }

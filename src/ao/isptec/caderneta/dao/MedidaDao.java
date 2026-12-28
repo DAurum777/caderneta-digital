@@ -8,6 +8,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 // Todas as consultas à tabela medida
 public class MedidaDao {
@@ -57,6 +59,25 @@ public class MedidaDao {
                         linhas.getObject("data", LocalDate.class).toString());
             }
         }
+    }
+
+    // Todas as medidas de um aluno, da mais antiga para a mais recente
+    public List<Medida> listarPorAluno(int alunoId) throws SQLException {
+        String sql = "SELECT id, ocorrencia_id, aluno_id, descricao, estado, data FROM medida "
+                + "WHERE aluno_id = ? ORDER BY data, id";
+        List<Medida> medidas = new ArrayList<>();
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, alunoId);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                while (linhas.next()) {
+                    medidas.add(new Medida(linhas.getInt("id"), linhas.getInt("ocorrencia_id"), linhas.getInt("aluno_id"),
+                            linhas.getString("descricao"), linhas.getString("estado"),
+                            linhas.getObject("data", LocalDate.class).toString()));
+                }
+            }
+        }
+        return medidas;
     }
 
     // Troca o estado da medida. O controlador já confirmou que a medida existe
