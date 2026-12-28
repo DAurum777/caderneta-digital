@@ -56,6 +56,7 @@ export const Api = {
   sair: () => pedir('POST', '/api/sair'),
   turmas: () => pedir('GET', '/api/turmas'),
   criarTurma: (turma) => pedir('POST', '/api/turmas', turma),
+  editarTurma: (id, turma) => pedir('PUT', '/api/turmas/' + encodeURIComponent(id), turma),
   alunos: (turmaId) => pedir('GET', '/api/alunos?turma=' + encodeURIComponent(turmaId)),
   criarAluno: (aluno) => pedir('POST', '/api/alunos', aluno),
   criarOcorrencia: (ocorrencia) => pedir('POST', '/api/ocorrencias', ocorrencia),
