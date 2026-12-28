@@ -7,6 +7,8 @@ DROP TABLE IF EXISTS ocorrencia_aluno;
 DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
 DROP TABLE IF EXISTS turma;
+DROP TABLE IF EXISTS sessao;
+DROP TABLE IF EXISTS tentativa;
 DROP TABLE IF EXISTS utilizador;
 
 CREATE TABLE utilizador (
@@ -64,4 +66,19 @@ CREATE TABLE medida (
     estado ENUM('Pendente', 'Cumprida') NOT NULL DEFAULT 'Pendente',
     data DATE NOT NULL,
     FOREIGN KEY (ocorrencia_id, aluno_id) REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- Quem entrou. O código vai no cookie. A comparação distingue maiúsculas de minúsculas
+CREATE TABLE sessao (
+    codigo CHAR(43) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    utilizador_id INT NOT NULL,
+    ultimo_uso DATETIME NOT NULL,
+    FOREIGN KEY (utilizador_id) REFERENCES utilizador(id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- Entradas falhadas por nome de utilizador
+CREATE TABLE tentativa (
+    nome_utilizador VARCHAR(50) PRIMARY KEY,
+    falhas INT NOT NULL DEFAULT 0,
+    bloqueado_ate DATETIME NULL
 ) DEFAULT CHARSET=utf8mb4;

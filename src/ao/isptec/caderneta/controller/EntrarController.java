@@ -1,5 +1,6 @@
 package ao.isptec.caderneta.controller;
 
+import ao.isptec.caderneta.dao.TentativaDao;
 import ao.isptec.caderneta.dao.UtilizadorDao;
 import ao.isptec.caderneta.model.Utilizador;
 import ao.isptec.caderneta.util.Hash;
@@ -27,6 +28,7 @@ public class EntrarController implements HttpHandler {
     }
 
     private final UtilizadorDao dao = new UtilizadorDao();
+    private final TentativaDao tentativas = new TentativaDao();
 
     @Override
     public void handle(HttpExchange troca) throws IOException {
@@ -70,13 +72,29 @@ public class EntrarController implements HttpHandler {
             return;
         }
 
-        Utilizador utilizador = dao.procurarPorNome(pedido.nomeUtilizador().trim());
+        String nome = pedido.nomeUtilizador().trim();
+        // Um nome maior do que a coluna da base de dados nunca existe
+        if (nome.length() > 50) {
+            Json.erro(troca, 401, "Utilizador ou palavra-passe errados. Confirma os dados e tenta outra vez.");
+            return;
+        }
+        // Com o nome bloqueado, nem sequer conferimos a palavra-passe
+        int espera = tentativas.segundosDeEspera(nome);
+        if (espera > 0) {
+            int minutos = (espera + 59) / 60;
+            Json.erro(troca, 429, "Falhaste 5 vezes. Espera " + minutos + " min e tenta outra vez.");
+            return;
+        }
+
+        Utilizador utilizador = dao.procurarPorNome(nome);
         // A mesma mensagem para utilizador inexistente e palavra-passe errada: nao dizemos qual dos dois falhou
         if (utilizador == null || !palavraCerta(pedido.palavraPasse(), utilizador.getPalavraPasseHash())) {
+            tentativas.registarFalha(nome);
             Json.erro(troca, 401, "Utilizador ou palavra-passe errados. Confirma os dados e tenta outra vez.");
             return;
         }
 
+        tentativas.limpar(nome);
         Sessao.criar(troca, utilizador);
         Json.enviar(troca, 200, new Eu(utilizador.getNome(), utilizador.getPerfil()));
     }
@@ -89,7 +107,7 @@ public class EntrarController implements HttpHandler {
         Json.enviar(troca, 200, new Eu(utilizador.getNome(), utilizador.getPerfil()));
     }
 
-    private void sair(HttpExchange troca) throws IOException {
+    private void sair(HttpExchange troca) throws IOException, SQLException {
         Sessao.terminar(troca);
         Json.enviar(troca, 200, Map.of("mensagem", "Saíste da aplicação."));
     }
