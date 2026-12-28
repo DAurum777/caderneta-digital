@@ -131,15 +131,20 @@ O `seed.sql` cria três contas fictícias, cada uma com um perfil. Os utilizador
 
 ### Como funciona a entrada
 
-A base de dados não guarda a palavra-passe em texto. Guarda só um resumo dela (hash PBKDF2 com sal aleatório). Quando alguém entra, o servidor cria um código aleatório e guarda-o na memória. O navegador recebe esse código num cookie chamado `sessao`. O JavaScript das páginas não lê o cookie (HttpOnly) e o navegador só o envia em pedidos do mesmo sítio (SameSite=Strict). Quando a pessoa sai, o servidor apaga a sessão.
+A base de dados não guarda a palavra-passe em texto. Guarda só um resumo dela (hash PBKDF2 com sal aleatório). Quando alguém entra, o servidor cria um código aleatório e guarda-o na base de dados. O navegador recebe esse código num cookie chamado `sessao`. O JavaScript das páginas não lê o cookie (HttpOnly) e o navegador só o envia em pedidos do mesmo sítio (SameSite=Strict). Quando a pessoa sai, o servidor apaga a sessão.
 
 Se os dados estão errados, a mensagem não diz se o erro está no utilizador ou na palavra-passe.
 
+Há duas regras para proteger as contas:
+
+- Depois de 5 entradas falhadas com o mesmo nome de utilizador, o servidor responde 429 durante 5 minutos, mesmo com a palavra-passe certa.
+- A sessão expira depois de 30 minutos sem uso. Depois disso, a pessoa entra outra vez.
+
+Quem já tinha a base de dados criada corre outra vez o `schema.sql` e o `seed.sql`. Este passo apaga os dados de teste.
+
 ### Limitações da entrada
 
-- As sessões ficam na memória do servidor. Quando reiniciamos o servidor, todos têm de entrar outra vez.
-- As sessões não expiram sozinhas. Acabam quando a pessoa sai ou quando o servidor reinicia.
-- Não limitamos as tentativas de entrada. Quem erra a palavra-passe tenta outra vez sem espera.
+- Quem souber um nome de utilizador consegue bloquear essa conta durante 5 minutos, ao falhar de propósito.
 - O servidor responde mais depressa quando o utilizador não existe. Em teoria, quem mede o tempo de resposta consegue saber se um nome de utilizador existe.
 - Todos os coordenadores de turno vêem todas as turmas. Ainda não ligamos cada coordenador às suas turmas.
 ## Manual do utilizador
