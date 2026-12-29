@@ -269,3 +269,9 @@ fieldset > .ajuda { margin-bottom: 0.6rem; }
 #zona-medidas li { margin-bottom: 0.6rem; }
 /* Com cinco ligações, o menu passa para duas linhas no telemóvel */
 @media (max-width: 52rem) { .lateral nav ul { flex-wrap: wrap; } }
+
+/* A data e a hora passam a mostrar o foco do teclado */
+input[type="date"]:focus-within, input[type="time"]:focus-within { outline: 3px solid var(--acao); outline-offset: 2px; }
+
+/* Ao deslizar a tabela, o nome da turma fica sempre visivel */
+.tabela-larga tr > :first-child { position: sticky; left: 0; background: var(--cartao); }
