@@ -86,15 +86,12 @@ Fecho da sprint, 30/12: o Noélio põe a tag sprint-6. O Dário escreve a revis�
 - Noélio: Fiz: Revi o PR do Paulo. Não fiz as minhas issues por motivos pessoais. Vou fazer: Acabar as minhas issues, o #59, a página das medidas, e o #60, o manual do utilizador. Impedimentos: Nenhum.
 - Dário: Fiz: Juntei as medidas ao histórico do aluno (#20) e criei a página do histórico (#62). Os dois já estão no main. Fiz o limite de tentativas de entrada e a expiração das sessões (#85) e abri o PR. Vou fazer: O #64, confirmar a acessibilidade e o uso no telemóvel. Rever os PRs do Noélio e do Paulo. Impedimentos: Nenhum. O PR do #85 já está no main.
 - Paulo: Fiz: Acabei as correcções pequenas do código e dos ficheiros (#82). O PR já está no main. Fiz a edição de turmas na página (#84) e abri o PR #98. O Noélio reviu o PR e ele já está no main. Revi os PRs do Dário, o #20, o #62 e o das sessões (#85). Vou fazer: O #56, as chamadas das medidas no api.js. O filtro de alunos por nome na página. O plano de testes (#58). Impedimentos: O #58 depende da página das medidas (#59), que ainda não está no main.
-- Noélio: Por preencher.
-- Dário: Por preencher.
-- Paulo: Por preencher.
 
 ### 29/12/2026
 
-- Noélio: Por preencher.
-- Dário: Por preencher.
-- Paulo: Por preencher.
+- Noélio: Fiz: Criei a página das medidas (#59) e escrevi o manual do utilizador (#60). Os dois já estão no main. Revi os PRs do Paulo (#56 e #87). Publiquei a aplicação online (#86). Vou fazer: Juntar o endereço da aplicação ao README e pôr a tag sprint-6. Impedimentos: Nenhum.
+- Dário: Fiz: Juntei ao main os PRs do #59 e do #60 do Noélio. Verifiquei a acessibilidade e o telemóvel (#64), que já está no main. Fiz o resumo das ocorrências por turma (#22) e abri o PR. Vou fazer: O #24, contactos, se o #23 ficar pronto. No fecho, escrever a revisão, a retrospectiva e as medidas de fluxo. Impedimentos: Nenhum.
+- Paulo: Fiz: Tirei a simulação das páginas e liguei-as à API real (#56). Actualizei o modelo de dados e os requisitos (#87). O Noélio reviu os dois PRs, o #102 e o #103. Os dois já estão no main. Testei as páginas no meu computador, com o servidor e a base de dados. Vou fazer: O plano e o relatório de testes (#58). O filtro de alunos por nome na página. Rever o PR do #24 do Dário quando o abrir. No fecho, a captura do quadro e o registo. Impedimentos: Nenhum. A página das medidas (#59) já está no main, por isso o #58 avança.
 
 ### 30/12/2026
 
@@ -142,3 +139,6 @@ O que vamos mudar depois da Sprint 6: Por preencher.
 - Noélio, 28/12: Não usei IA hoje.
 - Dário, 28/12: Usei o Claude para propor o código, explicar a lógica e rever o código. No frontend havia coisas que eu não conhecia bem, por isso pedi explicações até as perceber e depois testei o código. Usei também para organizar textos, criar testes que mostram os pontos fracos, corrigir erros e comentar as explicações.
 - Paulo, 28/12: Usei o Claude para escrever e testar a edição de turmas na página (#84), para os passos do Git e do PR, para ver de que depende o #58 e para escrever o registo da reunião diária.
+- Noélio, 29/12: Usei o Claude para desenvolver o código do #59 e o texto do manual, e para me explicar a lógica.
+- Dário, 29/12: Usei o Claude para fazer a verificação automática do #64 e para propor e rever código. Testei tudo no meu computador.
+- Paulo, 29/12: Usei o Claude para escrever e testar o código do #56, que tira a simulação das páginas, e para me explicar o comum.js. Usei-o também para comparar o schema.sql e o código com os documentos e escrever os textos do #87, para os passos do Git e dos PRs e para escrever o registo da reunião diária. Testei o código no meu computador.
