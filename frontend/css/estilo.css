@@ -265,3 +265,7 @@ fieldset > .ajuda { margin-bottom: 0.6rem; }
 }
 
 #zona-historico { display: flex; flex-direction: column; gap: 1rem; }
+#zona-medidas { display: flex; flex-direction: column; gap: 1rem; }
+#zona-medidas li { margin-bottom: 0.6rem; }
+/* Com cinco ligações, o menu passa para duas linhas no telemóvel */
+@media (max-width: 52rem) { .lateral nav ul { flex-wrap: wrap; } }

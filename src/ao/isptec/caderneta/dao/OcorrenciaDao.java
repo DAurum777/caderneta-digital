@@ -1,5 +1,6 @@
 package ao.isptec.caderneta.dao;
 
+import ao.isptec.caderneta.model.Aluno;
 import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.model.Ocorrencia;
 import ao.isptec.caderneta.model.OcorrenciaDoAluno;
@@ -57,11 +58,29 @@ public class OcorrenciaDao {
                         }
                     }
                     ocorrencias.add(new OcorrenciaDoAluno(id, data.toString(), hora.toString(),
-                            linhas.getString("descricao"), desta));
+                            linhas.getString("descricao"), desta, listarAlunos(ligacao, id)));
                 }
             }
         }
         return ocorrencias;
+    }
+
+    // Os alunos que estiveram numa ocorrência, por ordem de nome
+    private List<Aluno> listarAlunos(Connection ligacao, int ocorrenciaId) throws SQLException {
+        String sql = "SELECT a.id, a.numero_processo, a.nome, a.turma_id FROM aluno a "
+                + "JOIN ocorrencia_aluno oa ON oa.aluno_id = a.id "
+                + "WHERE oa.ocorrencia_id = ? ORDER BY a.nome, a.id";
+        List<Aluno> alunos = new ArrayList<>();
+        try (PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, ocorrenciaId);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                while (linhas.next()) {
+                    alunos.add(new Aluno(linhas.getInt("id"), linhas.getString("numero_processo"),
+                            linhas.getString("nome"), linhas.getInt("turma_id")));
+                }
+            }
+        }
+        return alunos;
     }
 
     // Grava a ocorrência e os alunos dela. Ou grava tudo, ou não grava nada
