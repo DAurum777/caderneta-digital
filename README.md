@@ -102,8 +102,10 @@ Turmas e alunos:
 
 Ocorrências:
 
-- `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
-- `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora`, `descricao`, `medidas` e `alunos` (todos os que estiveram nela). Cada medida tem `id`, `ocorrenciaId`, `alunoId`, `descricao`, `estado` e `data`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir.
+- `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). A lista `pessoas` é opcional e guarda as testemunhas e os intervenientes, cada um com `nome`, `funcao` (Aluno, Professor ou Funcionário) e `tipo` (Testemunha ou Interveniente). O servidor guarda também o coordenador que a registou, tirado da sessão.
+- `GET /api/encarregados`: lista os encarregados, cada um com `id`, `nome`, `contacto` e `alunoIds`. Os três perfis consultam.
+- `POST /api/encarregados`: regista um encarregado e associa alunos. O corpo tem `nome`, `contacto` e `alunoIds`. Para um encarregado que já existe, envia `id` e `alunoIds`. Só o Coordenador de turno.
+- `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora`, `descricao`, `medidas`, `alunos` (todos os que estiveram nela) e `pessoas` (testemunhas e intervenientes). Cada medida tem `id`, `ocorrenciaId`, `alunoId`, `descricao`, `estado` e `data`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir.
 - `GET /api/resumo?de=2026-12-01&ate=2026-12-31`: devolve, para cada turma, o número de ocorrências e de alunos envolvidos no período. Os três perfis consultam. Responde 400 se faltar uma data ou se o início ficar depois do fim.
 
 Medidas:
@@ -206,6 +208,14 @@ Para registar um aluno (Coordenador de turno):
 
 Cada número de processo só existe uma vez.
 
+Para registar o encarregado de educação:
+
+1. Escolhe a turma. A tabela mostra o encarregado de cada aluno.
+2. Em Encarregado de educação, escreve o nome e o contacto, ou escolhe um encarregado que já existe.
+3. Marca os alunos a seu cargo e carrega em Guardar encarregado.
+
+Cada aluno tem um encarregado. Se escolheres outro, o novo substitui o anterior.
+
 ### Ocorrências
 
 Só o Coordenador de turno regista ocorrências.
@@ -213,7 +223,8 @@ Só o Coordenador de turno regista ocorrências.
 1. Escolhe a turma e marca os alunos envolvidos. Se mudares de turma, os alunos já marcados continuam escolhidos.
 2. Confirma a data e a hora. A página preenche o momento actual. A data e a hora não ficam no futuro.
 3. Em "O que aconteceu", escreve pelo menos uma frase, com 10 a 2000 caracteres.
-4. Carrega em Registar ocorrência.
+4. Se houver testemunhas ou intervenientes, escreve o nome, escolhe a função e o tipo e carrega em Acrescentar pessoa.
+5. Carrega em Registar ocorrência.
 
 Depois de registada, a ocorrência não se edita nem se apaga. Lê o texto antes de gravar.
 
@@ -228,7 +239,7 @@ A medida começa como Pendente. Quando o aluno a cumprir, carrega em Marcar como
 
 ### Histórico
 
-Escolhe a turma e o aluno. Aparecem as ocorrências em que ele entrou, da mais recente para a mais antiga, com as medidas e o estado de cada uma.
+Escolhe a turma e o aluno. Aparecem as ocorrências em que ele entrou, da mais recente para a mais antiga, com as testemunhas, os intervenientes, as medidas e o estado de cada uma.
 
 ### Resumo
 

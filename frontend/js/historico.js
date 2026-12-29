@@ -19,11 +19,26 @@ function opcao(texto, valor) {
   return o;
 }
 
-// Uma caixa por ocorrência, com as suas medidas dentro
+// Um título e a lista de nomes. Sem ninguém, diz que não há
+function juntarPessoas(cartao, titulo, pessoas) {
+  cartao.append(criar('h3', titulo));
+  if (pessoas.length === 0) {
+    cartao.append(criar('p', 'Nenhum registo.', 'ajuda'));
+    return;
+  }
+  const lista = criar('ul');
+  pessoas.forEach((p) => lista.append(criar('li', p.nome + ' (' + p.funcao + ')')));
+  cartao.append(lista);
+}
+
+// Uma caixa por ocorrência, com as pessoas e as medidas dentro
 function cartaoDaOcorrencia(o) {
   const cartao = criar('article', undefined, 'cartao');
   cartao.append(criar('h2', dataLegivel(o.data) + ' às ' + o.hora));
   cartao.append(criar('p', o.descricao));
+  juntarPessoas(cartao, 'Testemunhas', o.pessoas.filter((p) => p.tipo === 'Testemunha'));
+  juntarPessoas(cartao, 'Intervenientes', o.pessoas.filter((p) => p.tipo === 'Interveniente'));
+  cartao.append(criar('h3', 'Medidas'));
   if (o.medidas.length === 0) {
     cartao.append(criar('p', 'Sem medidas aplicadas.', 'ajuda'));
     return cartao;

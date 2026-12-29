@@ -51,7 +51,7 @@
           <table>
             <caption id="legenda">Alunos da turma</caption>
             <thead>
-              <tr><th scope="col">Número de processo</th><th scope="col">Nome</th></tr>
+              <tr><th scope="col">Número de processo</th><th scope="col">Nome</th><th scope="col">Encarregado</th></tr>
             </thead>
             <tbody id="corpo-alunos"></tbody>
           </table>
@@ -82,6 +82,37 @@
           <div class="acoes">
             <button type="submit" class="botao botao-principal">Registar aluno</button>
             <button type="reset" class="botao botao-secundario">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cartao bloco-formulario" id="bloco-encarregado" aria-labelledby="titulo-encarregado" hidden>
+        <h2 id="titulo-encarregado">Encarregado de educação</h2>
+        <p>Regista um encarregado novo ou escolhe um que já existe. Depois marca os alunos a seu cargo.</p>
+        <form id="form-encarregado" novalidate>
+          <div class="campo">
+            <label for="encarregado">Encarregado</label>
+            <select id="encarregado" aria-describedby="erro-encarregado"></select>
+          </div>
+          <div id="campos-novo">
+            <div class="campo">
+              <label for="encarregado-nome">Nome do encarregado</label>
+              <input id="encarregado-nome" type="text" maxlength="100" autocomplete="off" aria-describedby="erro-encarregado">
+            </div>
+            <div class="campo">
+              <label for="encarregado-contacto">Contacto (telefone)</label>
+              <input id="encarregado-contacto" type="tel" maxlength="20" autocomplete="off" aria-describedby="erro-encarregado">
+            </div>
+          </div>
+          <fieldset aria-describedby="ajuda-educandos">
+            <legend>Alunos a cargo</legend>
+            <p class="ajuda" id="ajuda-educandos">Aparecem os alunos da turma escolhida no topo. Para irmãos noutra turma, muda a turma e escolhe o mesmo encarregado.</p>
+            <div class="escolha-alunos" id="lista-educandos"></div>
+          </fieldset>
+          <div id="erro-encarregado" class="erro" role="alert" hidden><span class="erro-texto"></span></div>
+          <p id="sucesso-encarregado" class="sucesso" role="status" hidden></p>
+          <div class="acoes">
+            <button type="submit" class="botao botao-principal">Guardar encarregado</button>
           </div>
         </form>
       </section>

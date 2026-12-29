@@ -2,7 +2,10 @@
 SET NAMES utf8mb4;
 
 -- As tabelas que apontam para outras apagam-se primeiro
+DROP TABLE IF EXISTS aluno_encarregado;
+DROP TABLE IF EXISTS encarregado;
 DROP TABLE IF EXISTS medida;
+DROP TABLE IF EXISTS pessoa_ocorrencia;
 DROP TABLE IF EXISTS ocorrencia_aluno;
 DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
@@ -37,6 +40,22 @@ CREATE TABLE aluno (
 ) DEFAULT CHARSET=utf8mb4;
 
 
+-- Encarregados de educação
+CREATE TABLE encarregado (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    contacto VARCHAR(20) NOT NULL
+) DEFAULT CHARSET=utf8mb4;
+
+-- Que encarregado tem cada aluno. O aluno é a chave primária, por isso só tem um.
+-- O mesmo encarregado pode aparecer em várias linhas, uma por aluno
+CREATE TABLE aluno_encarregado (
+    aluno_id INT PRIMARY KEY,
+    encarregado_id INT NOT NULL,
+    FOREIGN KEY (aluno_id) REFERENCES aluno(id),
+    FOREIGN KEY (encarregado_id) REFERENCES encarregado(id)
+) DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE ocorrencia (
     id INT AUTO_INCREMENT PRIMARY KEY,
     data DATE NOT NULL,
@@ -55,6 +74,17 @@ CREATE TABLE ocorrencia_aluno (
     FOREIGN KEY (aluno_id) REFERENCES aluno(id)
 ) DEFAULT CHARSET=utf8mb4;
 
+
+-- Testemunhas e intervenientes de uma ocorrência. O nome é escrito à mão,
+-- porque a pessoa pode ser um professor ou um funcionário
+CREATE TABLE pessoa_ocorrencia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    funcao ENUM('Aluno', 'Professor', 'Funcionário') NOT NULL,
+    tipo ENUM('Testemunha', 'Interveniente') NOT NULL,
+    FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id)
+) DEFAULT CHARSET=utf8mb4;
 
 -- Uma medida responde a um aluno numa ocorrência. A chave estrangeira junta os dois campos,
 -- por isso o MySQL só aceita um aluno que esteve nessa ocorrência

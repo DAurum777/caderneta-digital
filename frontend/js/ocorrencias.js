@@ -16,7 +16,17 @@ const descricao = document.getElementById('descricao');
 const erroForm = document.getElementById('erro-ocorrencia');
 const sucesso = document.getElementById('sucesso-ocorrencia');
 
+const pessoaNome = document.getElementById('pessoa-nome');
+const pessoaFuncao = document.getElementById('pessoa-funcao');
+const pessoaTipo = document.getElementById('pessoa-tipo');
+const botaoPessoa = document.getElementById('acrescentar-pessoa');
+const listaPessoas = document.getElementById('lista-pessoas');
+const erroPessoa = document.getElementById('erro-pessoa');
+
 let turmas = [];
+
+// Testemunhas e intervenientes que vão com a ocorrência
+let pessoas = [];
 
 // Os alunos escolhidos ficam guardados aqui, mesmo que o coordenador mude de turma.
 // A chave é o número do aluno (id). O valor tem o nome, para o resumo.
@@ -53,6 +63,48 @@ function mostrarResumo() {
   const nomes = [...escolhidos.values()].map((a) => a.nome).join(', ');
   resumo.textContent = 'Alunos escolhidos (' + escolhidos.size + '): ' + nomes + '.';
 }
+
+// Uma linha por pessoa, com um botão para a tirar da lista
+function mostrarPessoas() {
+  listaPessoas.replaceChildren();
+  pessoas.forEach((p, posicao) => {
+    const tirar = criar('button', 'Tirar', 'botao botao-secundario');
+    tirar.type = 'button';
+    tirar.setAttribute('aria-label', 'Tirar ' + p.nome);
+    tirar.addEventListener('click', () => {
+      pessoas.splice(posicao, 1);
+      mostrarPessoas();
+      pessoaNome.focus();
+    });
+    const linha = criar('li', p.tipo + ': ' + p.nome + ' (' + p.funcao + ') ');
+    linha.append(tirar);
+    listaPessoas.append(linha);
+  });
+}
+
+function acrescentarPessoa() {
+  esconder(erroPessoa);
+  const nome = pessoaNome.value.trim();
+  if (nome.length < 2) {
+    mostrarErro(erroPessoa, 'Escreve o nome da pessoa.');
+    pessoaNome.focus();
+    return;
+  }
+  pessoas.push({ nome, funcao: pessoaFuncao.value, tipo: pessoaTipo.value });
+  pessoaNome.value = '';
+  mostrarPessoas();
+  pessoaNome.focus();
+}
+
+botaoPessoa.addEventListener('click', acrescentarPessoa);
+
+// Enter no nome acrescenta a pessoa, em vez de registar a ocorrência
+pessoaNome.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter') {
+    evento.preventDefault();
+    acrescentarPessoa();
+  }
+});
 
 function preencherTurmas() {
   turmaForm.replaceChildren();
@@ -135,11 +187,14 @@ formulario.addEventListener('submit', async (evento) => {
     invalidos.push(descricao);
     mensagens.push('Descreve o que aconteceu, com 10 a 2000 caracteres.');
   }
+  if (pessoaNome.value.trim()) {
+    mensagens.push('Escreveste um nome mas não o acrescentaste. Carrega em Acrescentar pessoa ou apaga o nome.');
+  }
   if (mensagens.length > 0) {
     marcarInvalidos(invalidos, true);
     mostrarErro(erroForm, mensagens.join(' '));
     const primeiraCaixa = listaAlunos.querySelector('input');
-    (escolhidos.size === 0 ? (primeiraCaixa || turmaForm) : invalidos[0]).focus();
+    (escolhidos.size === 0 ? (primeiraCaixa || turmaForm) : (invalidos[0] || pessoaNome)).focus();
     return;
   }
 
@@ -151,9 +206,12 @@ formulario.addEventListener('submit', async (evento) => {
       data: data.value,
       hora: hora.value,
       descricao: texto,
-      alunoIds: [...escolhidos.keys()]
+      alunoIds: [...escolhidos.keys()],
+      pessoas
     });
     escolhidos.clear();
+    pessoas = [];
+    mostrarPessoas();
     descricao.value = '';
     preencherDataEHora();
     mostrarResumo();
@@ -170,6 +228,9 @@ formulario.addEventListener('submit', async (evento) => {
 // Cancelar limpa tudo. O navegador volta a pôr a primeira turma, por isso a lista refaz-se depois.
 formulario.addEventListener('reset', () => {
   escolhidos.clear();
+  pessoas = [];
+  mostrarPessoas();
+  esconder(erroPessoa);
   mostrarResumo();
   esconder(erroForm);
   esconder(sucesso);

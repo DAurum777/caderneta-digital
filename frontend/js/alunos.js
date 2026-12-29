@@ -16,7 +16,18 @@ const nome = document.getElementById('nome');
 const processo = document.getElementById('numero-processo');
 const turmaForm = document.getElementById('turma-aluno');
 
+const blocoEncarregado = document.getElementById('bloco-encarregado');
+const formEncarregado = document.getElementById('form-encarregado');
+const encarregadoEscolha = document.getElementById('encarregado');
+const camposNovo = document.getElementById('campos-novo');
+const encarregadoNome = document.getElementById('encarregado-nome');
+const encarregadoContacto = document.getElementById('encarregado-contacto');
+const listaEducandos = document.getElementById('lista-educandos');
+const erroEncarregado = document.getElementById('erro-encarregado');
+const sucessoEncarregado = document.getElementById('sucesso-encarregado');
+
 let turmas = [];
+let podeRegistar = false;
 
 function preencherTurmas(select) {
   select.replaceChildren();
@@ -32,8 +43,13 @@ async function mostrarAlunos() {
   if (!filtro.value) return;
   const turma = turmas.find((t) => String(t.id) === filtro.value);
   legenda.textContent = 'Alunos da turma ' + turma.nome;
+  const pedida = filtro.value;
   try {
-    const alunos = await Api.alunos(filtro.value);
+    const alunos = await Api.alunos(pedida);
+    const encarregados = await Api.encarregados();
+    // Se a turma mudou enquanto esperava, esta resposta já não serve
+    if (pedida !== filtro.value) return;
+    mostrarEncarregados(alunos, encarregados);
     corpoTabela.replaceChildren();
     caixaTabela.hidden = alunos.length === 0;
     vazio.hidden = alunos.length > 0;
@@ -41,13 +57,82 @@ async function mostrarAlunos() {
       const linha = criar('tr');
       const processoCelula = criar('th', a.numeroProcesso);
       processoCelula.scope = 'row';
-      linha.append(processoCelula, criar('td', a.nome));
+      const seu = encarregados.find((e) => e.alunoIds.includes(a.id));
+      linha.append(processoCelula, criar('td', a.nome), criar('td', seu ? seu.nome + ' (' + seu.contacto + ')' : 'Por registar'));
       corpoTabela.append(linha);
     });
   } catch (e) {
     mostrarErro(erroLista, mensagemDe(e));
   }
 }
+
+// Preenche a lista de encarregados e as caixas dos alunos da turma
+function mostrarEncarregados(alunos, encarregados) {
+  blocoEncarregado.hidden = !podeRegistar || alunos.length === 0;
+  const escolhido = encarregadoEscolha.value;
+  const novo = criar('option', 'Novo encarregado');
+  novo.value = '';
+  encarregadoEscolha.replaceChildren(novo);
+  encarregados.forEach((e) => {
+    const opcao = criar('option', e.nome + ' (' + e.contacto + ')');
+    opcao.value = String(e.id);
+    encarregadoEscolha.append(opcao);
+  });
+  encarregadoEscolha.value = escolhido;
+  camposNovo.hidden = encarregadoEscolha.value !== '';
+
+  listaEducandos.replaceChildren();
+  alunos.forEach((a) => {
+    const caixa = criar('input');
+    caixa.type = 'checkbox';
+    caixa.value = String(a.id);
+    const texto = criar('span', a.nome);
+    texto.append(criar('small', 'Processo ' + a.numeroProcesso));
+    const etiqueta = criar('label', undefined, 'escolha');
+    etiqueta.append(caixa, texto);
+    listaEducandos.append(etiqueta);
+  });
+}
+
+// Os campos do nome e do contacto só aparecem para um encarregado novo
+encarregadoEscolha.addEventListener('change', () => {
+  camposNovo.hidden = encarregadoEscolha.value !== '';
+});
+
+formEncarregado.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  esconder(erroEncarregado);
+  esconder(sucessoEncarregado);
+  marcarInvalidos([encarregadoNome, encarregadoContacto], false);
+  const id = encarregadoEscolha.value ? Number(encarregadoEscolha.value) : null;
+  const alunoIds = [...listaEducandos.querySelectorAll('input:checked')].map((c) => Number(c.value));
+
+  const vazios = id ? [] : [encarregadoNome, encarregadoContacto].filter((c) => !c.value.trim());
+  if (vazios.length > 0 || alunoIds.length === 0) {
+    marcarInvalidos(vazios, true);
+    mostrarErro(erroEncarregado, vazios.length > 0 ? 'Escreve o nome e o contacto.' : 'Marca pelo menos um aluno.');
+    return;
+  }
+
+  const botao = formEncarregado.querySelector('button[type="submit"]');
+  botao.disabled = true;
+  try {
+    await Api.guardarEncarregado({
+      id,
+      nome: encarregadoNome.value.trim(),
+      contacto: encarregadoContacto.value.trim(),
+      alunoIds
+    });
+    formEncarregado.reset();
+    encarregadoEscolha.value = '';
+    await mostrarAlunos();
+    mostrarSucesso(sucessoEncarregado, 'Encarregado guardado.');
+  } catch (e) {
+    mostrarErro(erroEncarregado, mensagemDe(e));
+  } finally {
+    botao.disabled = false;
+  }
+});
 
 filtro.addEventListener('change', () => {
   const endereco = new URL(window.location.href);
@@ -106,7 +191,7 @@ if (eu) {
   } catch (e) {
     mostrarErro(erroLista, mensagemDe(e));
   }
-  const podeRegistar = eu.perfil === PERFIL_COORDENADOR;
+  podeRegistar = eu.perfil === PERFIL_COORDENADOR;
   blocoForm.hidden = !podeRegistar;
   notaPerfil.hidden = podeRegistar;
 

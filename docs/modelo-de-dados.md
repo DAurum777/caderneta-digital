@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as oito tabelas: utilizador, turma, aluno, ocorrencia, ocorrencia_aluno, medida, sessao e tentativa.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as onze tabelas: utilizador, turma, aluno, encarregado, aluno_encarregado, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, sessao e tentativa.
 
 ## Os cinco módulos e as tabelas
 
@@ -51,6 +51,25 @@ Guarda os alunos. Só guardamos os dados mínimos. Não há morada nem telefone.
 | nome | VARCHAR(100) | | Nome completo |
 | turma_id | INT | Chave estrangeira para turma(id) | Turma do aluno |
 
+### encarregado
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| id | INT | Chave primária | Número do encarregado |
+| nome | VARCHAR(100) | | Nome |
+| contacto | VARCHAR(20) | | Telefone |
+
+### aluno_encarregado
+
+Liga cada aluno ao seu encarregado.
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| aluno_id | INT | Chave primária e estrangeira para aluno(id) | Aluno |
+| encarregado_id | INT | Chave estrangeira para encarregado(id) | Encarregado |
+
+Cada aluno tem um encarregado. Um encarregado tem um ou mais alunos.
+
 ### ocorrencia
 
 Guarda cada ocorrência que o coordenador regista. O protótipo pede o dia e a hora, por isso a tabela tem os dois campos.
@@ -74,6 +93,18 @@ Liga as ocorrências aos alunos. Uma ocorrência tem vários alunos, e um aluno 
 
 A chave primária junta os dois campos. Assim, o mesmo aluno não entra duas vezes na mesma ocorrência.
 
+
+### pessoa_ocorrencia
+
+Guarda as testemunhas e os intervenientes de uma ocorrência.
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| id | INT | Chave primária | Número da linha |
+| ocorrencia_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência |
+| nome | VARCHAR(100) | | Nome da pessoa |
+| funcao | ENUM | Aluno, Professor ou Funcionário | Função da pessoa |
+| tipo | ENUM | Testemunha ou Interveniente | O que a pessoa fez na ocorrência |
 
 ### medida
 
