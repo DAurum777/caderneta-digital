@@ -57,13 +57,44 @@ async function mostrarAlunos() {
       const linha = criar('tr');
       const processoCelula = criar('th', a.numeroProcesso);
       processoCelula.scope = 'row';
-      const seu = encarregados.find((e) => e.alunoIds.includes(a.id));
-      linha.append(processoCelula, criar('td', a.nome), criar('td', seu ? seu.nome + ' (' + seu.contacto + ')' : 'Por registar'));
+      linha.append(processoCelula, criar('td', a.nome), celulaDosEncarregados(a, encarregados));
       corpoTabela.append(linha);
     });
   } catch (e) {
     mostrarErro(erroLista, mensagemDe(e));
   }
+}
+
+// Os encarregados de um aluno. O coordenador tem um botão para retirar cada um
+function celulaDosEncarregados(aluno, encarregados) {
+  const celula = criar('td');
+  const seus = encarregados.filter((e) => e.alunoIds.includes(aluno.id));
+  if (seus.length === 0) {
+    celula.textContent = 'Por registar';
+    return celula;
+  }
+  seus.forEach((e) => {
+    const linha = criar('div', e.nome + ' (' + e.contacto + ') ');
+    if (podeRegistar) {
+      const botao = criar('button', 'Retirar', 'botao botao-secundario');
+      botao.type = 'button';
+      botao.setAttribute('aria-label', 'Retirar ' + e.nome + ' de ' + aluno.nome);
+      botao.addEventListener('click', async () => {
+        esconder(erroLista);
+        botao.disabled = true;
+        try {
+          await Api.retirarEncarregado(e.id, aluno.id);
+          await mostrarAlunos();
+        } catch (erro) {
+          mostrarErro(erroLista, mensagemDe(erro));
+          botao.disabled = false;
+        }
+      });
+      linha.append(botao);
+    }
+    celula.append(linha);
+  });
+  return celula;
 }
 
 // Preenche a lista de encarregados e as caixas dos alunos da turma

@@ -48,11 +48,12 @@ CREATE TABLE encarregado (
     contacto VARCHAR(20) NOT NULL
 ) DEFAULT CHARSET=utf8mb4;
 
--- Que encarregado tem cada aluno. O aluno é a chave primária, por isso só tem um.
--- O mesmo encarregado pode aparecer em várias linhas, uma por aluno
+-- Os encarregados de cada aluno (até dois, o servidor confirma).
+-- A chave junta os dois campos, por isso o mesmo par não se repete
 CREATE TABLE aluno_encarregado (
-    aluno_id INT PRIMARY KEY,
+    aluno_id INT NOT NULL,
     encarregado_id INT NOT NULL,
+    PRIMARY KEY (aluno_id, encarregado_id),
     FOREIGN KEY (aluno_id) REFERENCES aluno(id),
     FOREIGN KEY (encarregado_id) REFERENCES encarregado(id)
 ) DEFAULT CHARSET=utf8mb4;

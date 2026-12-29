@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * POST /api/contactos   regista um contacto com o encarregado (só o Coordenador de turno)
- * Corpo: {"ocorrenciaId":3,"alunoId":1,"data":"2026-12-29","modo":"Telefone","resumo":"..."}
+ * Corpo: {"ocorrenciaId":3,"alunoId":1,"encarregadoId":2,"data":"2026-12-29","modo":"Telefone","resumo":"..."}
  * Os contactos consultam-se no histórico do aluno.
  */
 public class ContactosController implements HttpHandler {
@@ -55,9 +55,9 @@ public class ContactosController implements HttpHandler {
             Json.erro(troca, 400, "Este aluno não esteve nesta ocorrência.");
             return;
         }
-        Integer encarregadoId = dao.encarregadoDoAluno(pedido.alunoId());
-        if (encarregadoId == null) {
-            Json.erro(troca, 400, "Este aluno ainda não tem encarregado. Regista-o primeiro na página Alunos.");
+        Integer encarregadoId = pedido.encarregadoId();
+        if (encarregadoId == null || !dao.eEncarregado(pedido.alunoId(), encarregadoId)) {
+            Json.erro(troca, 400, "Escolhe quem foi contactado. Tem de ser um encarregado deste aluno, registado na página Alunos.");
             return;
         }
         LocalDate data = lerData(pedido.data());
@@ -77,7 +77,7 @@ public class ContactosController implements HttpHandler {
         }
         int id = dao.criar(pedido.ocorrenciaId(), pedido.alunoId(), encarregadoId, data, pedido.modo(), resumo);
         Json.enviar(troca, 201, new Contacto(id, pedido.ocorrenciaId(), pedido.alunoId(), data.toString(),
-                pedido.modo(), resumo, null));
+                pedido.modo(), resumo, null, encarregadoId));
     }
 
     // Devolve a data, ou null se o texto estiver vazio ou mal escrito

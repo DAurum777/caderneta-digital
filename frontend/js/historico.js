@@ -9,8 +9,8 @@ const semAlunos = document.getElementById('sem-alunos');
 const zona = document.getElementById('zona-historico');
 
 let podeRegistar = false;
-// O encarregado do aluno escolhido, se já tiver um
-let encarregado;
+// Os encarregados do aluno escolhido (nenhum, um ou dois)
+let seus = [];
 
 // A data chega como 2026-12-28 e mostra-se como 28/12/2026
 function dataLegivel(data) {
@@ -63,6 +63,13 @@ function formularioDeContacto(o) {
   data.max = dataDeHoje();
   data.value = dataDeHoje();
 
+  const quem = criar('select');
+  seus.forEach((e) => {
+    const escolha = criar('option', e.nome + ' (' + e.contacto + ')');
+    escolha.value = String(e.id);
+    quem.append(escolha);
+  });
+
   const modo = criar('select');
   ['Telefone', 'Mensagem', 'Reunião'].forEach((m) => modo.append(criar('option', m)));
 
@@ -79,6 +86,7 @@ function formularioDeContacto(o) {
   botao.type = 'submit';
 
   formulario.append(
+    campo('Quem foi contactado', quem, 'quem-' + o.id),
     campo('Data do contacto', data, 'data-' + o.id),
     campo('Modo', modo, 'modo-' + o.id),
     campo('Resumo da conversa', resumo, 'resumo-' + o.id),
@@ -98,6 +106,7 @@ function formularioDeContacto(o) {
       await Api.criarContacto({
         ocorrenciaId: o.id,
         alunoId: Number(alunoEscolha.value),
+        encarregadoId: Number(quem.value),
         data: data.value,
         modo: modo.value,
         resumo: resumo.value.trim()
@@ -123,11 +132,10 @@ function juntarContactos(cartao, o) {
     cartao.append(lista);
   }
   if (!podeRegistar) return;
-  if (!encarregado) {
+  if (seus.length === 0) {
     cartao.append(criar('p', 'Para registar um contacto, regista primeiro o encarregado na página Alunos.', 'ajuda'));
     return;
   }
-  cartao.append(criar('p', 'Encarregado: ' + encarregado.nome + ' (' + encarregado.contacto + ')', 'ajuda'));
   cartao.append(formularioDeContacto(o));
 }
 
@@ -162,7 +170,7 @@ async function mostrarHistorico() {
     const encarregados = await Api.encarregados();
     // Se o utilizador mudou de aluno enquanto esperava, esta resposta já não serve
     if (pedido !== alunoEscolha.value) return;
-    encarregado = encarregados.find((e) => e.alunoIds.includes(Number(pedido)));
+    seus = encarregados.filter((e) => e.alunoIds.includes(Number(pedido)));
     if (historico.ocorrencias.length === 0) {
       zona.replaceChildren(criar('p', 'Este aluno não tem ocorrências registadas.', 'vazio'));
       return;

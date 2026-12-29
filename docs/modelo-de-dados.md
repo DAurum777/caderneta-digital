@@ -61,14 +61,14 @@ Guarda os alunos. Só guardamos os dados mínimos. Não há morada nem telefone.
 
 ### aluno_encarregado
 
-Liga cada aluno ao seu encarregado.
+Liga cada aluno aos seus encarregados.
 
 | Campo | Tipo | Regra | O que guarda |
 | --- | --- | --- | --- |
-| aluno_id | INT | Chave primária e estrangeira para aluno(id) | Aluno |
-| encarregado_id | INT | Chave estrangeira para encarregado(id) | Encarregado |
+| aluno_id | INT | Chave primária com encarregado_id, estrangeira para aluno(id) | Aluno |
+| encarregado_id | INT | Chave primária com aluno_id, estrangeira para encarregado(id) | Encarregado |
 
-Cada aluno tem um encarregado. Um encarregado tem um ou mais alunos.
+Cada aluno tem no máximo dois encarregados. Um encarregado tem um ou mais alunos.
 
 ### ocorrencia
 

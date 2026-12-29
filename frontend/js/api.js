@@ -62,6 +62,7 @@ export const Api = {
   criarAluno: (aluno) => pedir('POST', '/api/alunos', aluno),
   encarregados: () => pedir('GET', '/api/encarregados'),
   guardarEncarregado: (encarregado) => pedir('POST', '/api/encarregados', encarregado),
+  retirarEncarregado: (encarregadoId, alunoId) => pedir('DELETE', '/api/encarregados?encarregado=' + encarregadoId + '&aluno=' + alunoId),
   criarOcorrencia: (ocorrencia) => pedir('POST', '/api/ocorrencias', ocorrencia),
   criarContacto: (contacto) => pedir('POST', '/api/contactos', contacto),
   historico: (alunoId) => pedir('GET', '/api/historico?aluno=' + encodeURIComponent(alunoId)),

@@ -27,7 +27,7 @@ public class ContactoDao {
                 while (linhas.next()) {
                     contactos.add(new Contacto(linhas.getInt("id"), linhas.getInt("ocorrencia_id"),
                             linhas.getInt("aluno_id"), linhas.getObject("data", LocalDate.class).toString(),
-                            linhas.getString("modo"), linhas.getString("resumo"), linhas.getString("nome")));
+                            linhas.getString("modo"), linhas.getString("resumo"), linhas.getString("nome"), null));
                 }
             }
         }
@@ -48,14 +48,15 @@ public class ContactoDao {
         }
     }
 
-    // O número do encarregado do aluno, ou null se ainda não tiver nenhum
-    public Integer encarregadoDoAluno(int alunoId) throws SQLException {
-        String sql = "SELECT encarregado_id FROM aluno_encarregado WHERE aluno_id = ?";
+    // Diz se esta pessoa é encarregado deste aluno
+    public boolean eEncarregado(int alunoId, int encarregadoId) throws SQLException {
+        String sql = "SELECT 1 FROM aluno_encarregado WHERE aluno_id = ? AND encarregado_id = ?";
         try (Connection ligacao = Conexao.abrir();
              PreparedStatement pedido = ligacao.prepareStatement(sql)) {
             pedido.setInt(1, alunoId);
+            pedido.setInt(2, encarregadoId);
             try (ResultSet linhas = pedido.executeQuery()) {
-                return linhas.next() ? linhas.getInt("encarregado_id") : null;
+                return linhas.next();
             }
         }
     }
