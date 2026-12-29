@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as oito tabelas: utilizador, turma, aluno, ocorrencia, ocorrencia_aluno, medida, sessao e tentativa.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as nove tabelas: utilizador, turma, aluno, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, sessao e tentativa.
 
 ## Os cinco módulos e as tabelas
 
@@ -74,6 +74,18 @@ Liga as ocorrências aos alunos. Uma ocorrência tem vários alunos, e um aluno 
 
 A chave primária junta os dois campos. Assim, o mesmo aluno não entra duas vezes na mesma ocorrência.
 
+
+### pessoa_ocorrencia
+
+Guarda as testemunhas e os intervenientes de uma ocorrência.
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| id | INT | Chave primária | Número da linha |
+| ocorrencia_id | INT | Chave estrangeira para ocorrencia(id) | Ocorrência |
+| nome | VARCHAR(100) | | Nome da pessoa |
+| funcao | ENUM | Aluno, Professor ou Funcionário | Função da pessoa |
+| tipo | ENUM | Testemunha ou Interveniente | O que a pessoa fez na ocorrência |
 
 ### medida
 

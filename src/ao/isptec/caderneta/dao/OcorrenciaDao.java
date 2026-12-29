@@ -4,6 +4,7 @@ import ao.isptec.caderneta.model.Aluno;
 import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.model.Ocorrencia;
 import ao.isptec.caderneta.model.OcorrenciaDoAluno;
+import ao.isptec.caderneta.model.Pessoa;
 import ao.isptec.caderneta.util.Conexao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Todas as consultas às tabelas ocorrencia e ocorrencia_aluno
+// Todas as consultas às tabelas ocorrencia, ocorrencia_aluno e pessoa_ocorrencia
 public class OcorrenciaDao {
 
     // Diz quantos dos ids existem na tabela aluno
@@ -58,7 +59,8 @@ public class OcorrenciaDao {
                         }
                     }
                     ocorrencias.add(new OcorrenciaDoAluno(id, data.toString(), hora.toString(),
-                            linhas.getString("descricao"), desta, listarAlunos(ligacao, id)));
+                            linhas.getString("descricao"), desta, listarAlunos(ligacao, id),
+                            listarPessoas(ligacao, id)));
                 }
             }
         }
@@ -83,9 +85,25 @@ public class OcorrenciaDao {
         return alunos;
     }
 
-    // Grava a ocorrência e os alunos dela. Ou grava tudo, ou não grava nada
-    public Ocorrencia criar(int coordenadorId, LocalDate data, LocalTime hora, String descricao, List<Integer> alunoIds)
-            throws SQLException {
+    // As testemunhas e os intervenientes de uma ocorrência, pela ordem em que foram escritos
+    private List<Pessoa> listarPessoas(Connection ligacao, int ocorrenciaId) throws SQLException {
+        String sql = "SELECT nome, funcao, tipo FROM pessoa_ocorrencia WHERE ocorrencia_id = ? ORDER BY id";
+        List<Pessoa> pessoas = new ArrayList<>();
+        try (PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, ocorrenciaId);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                while (linhas.next()) {
+                    pessoas.add(new Pessoa(linhas.getString("nome"), linhas.getString("funcao"),
+                            linhas.getString("tipo")));
+                }
+            }
+        }
+        return pessoas;
+    }
+
+    // Grava a ocorrência, os alunos e as pessoas dela. Ou grava tudo, ou não grava nada
+    public Ocorrencia criar(int coordenadorId, LocalDate data, LocalTime hora, String descricao, List<Integer> alunoIds,
+            List<Pessoa> pessoas) throws SQLException {
         try (Connection ligacao = Conexao.abrir()) {
             ligacao.setAutoCommit(false); // começa uma transacção: nada fica gravado até ao commit
             try {
@@ -113,8 +131,19 @@ public class OcorrenciaDao {
                     pedido.executeBatch(); // envia o lote todo
                 }
 
+                String sqlPessoas = "INSERT INTO pessoa_ocorrencia (ocorrencia_id, nome, funcao, tipo) VALUES (?, ?, ?, ?)";
+                try (PreparedStatement pedido = ligacao.prepareStatement(sqlPessoas)) {
+                    for (Pessoa pessoa : pessoas) {
+                        pedido.setInt(1, id);
+                        pedido.setString(2, pessoa.nome());
+                        pedido.setString(3, pessoa.funcao());
+                        pedido.setString(4, pessoa.tipo());
+                        pedido.executeUpdate();
+                    }
+                }
+
                 ligacao.commit(); // só aqui fica tudo gravado
-                return new Ocorrencia(id, data.toString(), hora.toString(), descricao, alunoIds);
+                return new Ocorrencia(id, data.toString(), hora.toString(), descricao, alunoIds, pessoas);
             } catch (SQLException e) {
                 ligacao.rollback(); // desfaz o que já foi feito nesta transacção
                 throw e;

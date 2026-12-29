@@ -3,6 +3,7 @@ SET NAMES utf8mb4;
 
 -- As tabelas que apontam para outras apagam-se primeiro
 DROP TABLE IF EXISTS medida;
+DROP TABLE IF EXISTS pessoa_ocorrencia;
 DROP TABLE IF EXISTS ocorrencia_aluno;
 DROP TABLE IF EXISTS ocorrencia;
 DROP TABLE IF EXISTS aluno;
@@ -55,6 +56,17 @@ CREATE TABLE ocorrencia_aluno (
     FOREIGN KEY (aluno_id) REFERENCES aluno(id)
 ) DEFAULT CHARSET=utf8mb4;
 
+
+-- Testemunhas e intervenientes de uma ocorrência. O nome é escrito à mão,
+-- porque a pessoa pode ser um professor ou um funcionário
+CREATE TABLE pessoa_ocorrencia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    funcao ENUM('Aluno', 'Professor', 'Funcionário') NOT NULL,
+    tipo ENUM('Testemunha', 'Interveniente') NOT NULL,
+    FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id)
+) DEFAULT CHARSET=utf8mb4;
 
 -- Uma medida responde a um aluno numa ocorrência. A chave estrangeira junta os dois campos,
 -- por isso o MySQL só aceita um aluno que esteve nessa ocorrência
