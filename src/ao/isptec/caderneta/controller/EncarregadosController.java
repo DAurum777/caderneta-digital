@@ -16,6 +16,8 @@ import java.util.List;
  * POST /api/encarregados   regista um encarregado e associa alunos (só o Coordenador de turno)
  * Corpo: {"nome":"...","contacto":"923000000","alunoIds":[1,2]}
  * Para associar um encarregado que já existe: {"id":3,"alunoIds":[4]}
+ * DELETE /api/encarregados?encarregado=3&aluno=4   retira o encarregado desse aluno (só o Coordenador de turno)
+ * Cada aluno tem no máximo dois encarregados.
  */
 public class EncarregadosController implements HttpHandler {
 
@@ -34,8 +36,10 @@ public class EncarregadosController implements HttpHandler {
                 }
             } else if (metodo.equals("POST")) {
                 guardar(troca);
+            } else if (metodo.equals("DELETE")) {
+                retirar(troca);
             } else {
-                Json.erro(troca, 405, "Pedido não aceite. Usa GET ou POST em /api/encarregados.");
+                Json.erro(troca, 405, "Pedido não aceite. Usa GET, POST ou DELETE em /api/encarregados.");
             }
         } catch (SQLException e) {
             System.out.println("Erro na base de dados: " + e.getMessage());
@@ -43,6 +47,24 @@ public class EncarregadosController implements HttpHandler {
         } finally {
             troca.close();
         }
+    }
+
+    private void retirar(HttpExchange troca) throws IOException, SQLException {
+        if (Sessao.exigir(troca, "Coordenador de turno") == null) {
+            return;
+        }
+        String consulta = troca.getRequestURI().getRawQuery();
+        // A consulta tem a forma encarregado=3&aluno=4
+        if (consulta == null || !consulta.matches("encarregado=\\d{1,9}&aluno=\\d{1,9}")) {
+            Json.erro(troca, 400, "Indica o encarregado e o aluno. Exemplo: /api/encarregados?encarregado=3&aluno=4.");
+            return;
+        }
+        String[] partes = consulta.split("[=&]");
+        if (!dao.retirar(Integer.parseInt(partes[1]), Integer.parseInt(partes[3]))) {
+            Json.erro(troca, 404, "Este aluno não tem esse encarregado.");
+            return;
+        }
+        Json.enviar(troca, 200, java.util.Map.of("ok", true));
     }
 
     private void guardar(HttpExchange troca) throws IOException, SQLException {
@@ -77,9 +99,15 @@ public class EncarregadosController implements HttpHandler {
                 Json.erro(troca, 400, "O nome do encarregado é obrigatório, com 2 a 100 caracteres.");
                 return;
             }
-            // Algarismos e espaços, com + no início se for preciso
-            if (!contacto.matches("\\+?[0-9 ]{9,19}")) {
-                Json.erro(troca, 400, "O contacto é obrigatório. Escreve o número de telefone, com pelo menos 9 algarismos.");
+            // Tiramos os espaços e contamos: 9 algarismos, com +244 à frente se quiserem
+            if (contacto.length() > 20 || !contacto.replace(" ", "").matches("(\\+244)?[0-9]{9}")) {
+                Json.erro(troca, 400, "O contacto tem de ter 9 algarismos. Exemplo: 923 000 000 ou +244 923 000 000.");
+                return;
+            }
+        }
+        for (int alunoId : alunos) {
+            if (dao.contarOutros(alunoId, pedido.id()) >= 2) {
+                Json.erro(troca, 400, "Um dos alunos marcados já tem dois encarregados. Retira um antes de juntar outro.");
                 return;
             }
         }

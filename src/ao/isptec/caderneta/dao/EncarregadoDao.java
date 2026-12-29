@@ -52,6 +52,33 @@ public class EncarregadoDao {
         }
     }
 
+    // Quantos encarregados o aluno já tem, sem contar com o indicado
+    public int contarOutros(int alunoId, Integer encarregadoId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM aluno_encarregado WHERE aluno_id = ? AND encarregado_id <> ?";
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, alunoId);
+            // Um encarregado novo ainda não tem id. O 0 não existe na tabela
+            pedido.setInt(2, encarregadoId == null ? 0 : encarregadoId);
+            try (ResultSet linhas = pedido.executeQuery()) {
+                linhas.next();
+                return linhas.getInt(1);
+            }
+        }
+    }
+
+    // Retira o encarregado de um aluno. O encarregado e os contactos já feitos ficam guardados.
+    // Devolve false se não havia essa ligação
+    public boolean retirar(int encarregadoId, int alunoId) throws SQLException {
+        String sql = "DELETE FROM aluno_encarregado WHERE encarregado_id = ? AND aluno_id = ?";
+        try (Connection ligacao = Conexao.abrir();
+             PreparedStatement pedido = ligacao.prepareStatement(sql)) {
+            pedido.setInt(1, encarregadoId);
+            pedido.setInt(2, alunoId);
+            return pedido.executeUpdate() > 0;
+        }
+    }
+
     // Se o id vier a null, cria o encarregado. Depois associa os alunos.
     // Ou grava tudo, ou não grava nada. Devolve o id do encarregado
     public int guardar(Integer id, String nome, String contacto, List<Integer> alunoIds) throws SQLException {
@@ -70,14 +97,13 @@ public class EncarregadoDao {
                         }
                     }
                 }
-                // Se o aluno já tinha encarregado, fica com o novo
+                // Se a ligação já existe, o ON DUPLICATE KEY deixa-a como está
                 String sql = "INSERT INTO aluno_encarregado (aluno_id, encarregado_id) VALUES (?, ?) "
-                        + "ON DUPLICATE KEY UPDATE encarregado_id = ?";
+                        + "ON DUPLICATE KEY UPDATE encarregado_id = encarregado_id";
                 try (PreparedStatement pedido = ligacao.prepareStatement(sql)) {
                     for (int alunoId : alunoIds) {
                         pedido.setInt(1, alunoId);
                         pedido.setInt(2, id);
-                        pedido.setInt(3, id);
                         pedido.executeUpdate();
                     }
                 }

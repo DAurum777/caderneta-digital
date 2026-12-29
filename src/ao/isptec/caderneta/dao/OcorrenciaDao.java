@@ -1,6 +1,7 @@
 package ao.isptec.caderneta.dao;
 
 import ao.isptec.caderneta.model.Aluno;
+import ao.isptec.caderneta.model.Contacto;
 import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.model.Ocorrencia;
 import ao.isptec.caderneta.model.OcorrenciaDoAluno;
@@ -38,7 +39,8 @@ public class OcorrenciaDao {
     }
 
     // Lista as ocorrências de um aluno, da mais recente para a mais antiga
-    public List<OcorrenciaDoAluno> listarPorAluno(int alunoId, List<Medida> medidas) throws SQLException {
+    public List<OcorrenciaDoAluno> listarPorAluno(int alunoId, List<Medida> medidas,
+            List<Contacto> contactos) throws SQLException {
         String sql = "SELECT o.id, o.data, o.hora, o.descricao FROM ocorrencia o "
                 + "JOIN ocorrencia_aluno oa ON oa.ocorrencia_id = o.id "
                 + "WHERE oa.aluno_id = ? ORDER BY o.data DESC, o.hora DESC, o.id DESC";
@@ -58,9 +60,16 @@ public class OcorrenciaDao {
                             desta.add(medida);
                         }
                     }
+                    // E os contactos feitos por causa desta ocorrência
+                    List<Contacto> feitos = new ArrayList<>();
+                    for (Contacto contacto : contactos) {
+                        if (contacto.ocorrenciaId() == id) {
+                            feitos.add(contacto);
+                        }
+                    }
                     ocorrencias.add(new OcorrenciaDoAluno(id, data.toString(), hora.toString(),
                             linhas.getString("descricao"), desta, listarAlunos(ligacao, id),
-                            listarPessoas(ligacao, id)));
+                            listarPessoas(ligacao, id), feitos));
                 }
             }
         }
