@@ -10,7 +10,7 @@
 
 ### Requisitos funcionais
 
-Os RF01 a RF15 vêm dos pedidos do coordenador de turno. O RF16 vem do produto mínimo obrigatório.
+Os RF01 a RF15 vêm dos pedidos do coordenador de turno. O RF16 vem do produto mínimo obrigatório. A secção O que a aplicação faz hoje, a seguir à tabela, diz o estado de cada um.
 
 | ID | Requisito | Produto mínimo | Módulo |
 |---|---|---|---|
@@ -30,6 +30,29 @@ Os RF01 a RF15 vêm dos pedidos do coordenador de turno. O RF16 vem do produto m
 | RF14 | Consultar o histórico individual dos alunos | Sim | Histórico |
 | RF15 | Gerar relatórios e indicadores | Não | Posterior |
 | RF16 | Autenticação por palavra-passe, com acesso por perfil | Sim | Autenticação |
+
+### O que a aplicação faz hoje
+
+Estado a 29/12/2026, depois do PR #101. Feito quer dizer que o requisito funciona no navegador. Por fazer quer dizer que a issue ainda não está no main. O manual do utilizador, no README, explica cada página.
+
+| ID | Estado | O que a aplicação faz |
+|---|---|---|
+| RF01 | Feito em versão simples | Há três perfis fixos, que vêm do seed.sql. O servidor confere o perfil em cada pedido. Não há página para criar ou apagar utilizadores. |
+| RF02 | Feito | O Administrador cria e edita turmas na página Turmas. O turno, o curso e a classe são campos da turma, por isso não há páginas separadas para os gerir. Os três perfis consultam as turmas. |
+| RF03 | Feito em parte | O Coordenador de turno regista alunos na página Alunos, com nome, número de processo e turma. Os três perfis consultam os alunos de cada turma. O servidor já filtra os alunos por nome, mas a página ainda não tem esse campo. |
+| RF04 | Por fazer | Issue #23. |
+| RF05 | Feito | O Coordenador de turno regista ocorrências na página Ocorrências, com data e hora. A data e a hora não ficam no futuro. Depois de registada, a ocorrência não se edita nem se apaga. |
+| RF06 | Feito | Uma ocorrência leva de 1 a 100 alunos, mesmo de turmas diferentes. |
+| RF07 | Feito | O campo O que aconteceu guarda a descrição, com 10 a 2000 caracteres. |
+| RF08 | Por fazer | Issue #21. |
+| RF09 | Feito | O Coordenador de turno regista a medida na página Medidas, com 5 a 2000 caracteres. A medida liga-se a um aluno que esteve na ocorrência. Ao marcar vários alunos, cada um fica com a sua medida. |
+| RF10 | Feito | A medida começa como Pendente. O Coordenador marca-a como Cumprida e, se se enganar, volta a marcá-la como Pendente. |
+| RF11 | Por fazer | Issue #24. |
+| RF12 | Rejeitado | Ver a secção Pedidos acrescentados ou rejeitados. |
+| RF13 | Rejeitado | Ver a secção Pedidos acrescentados ou rejeitados. |
+| RF14 | Feito | Na página Histórico, os três perfis escolhem a turma e o aluno. Aparecem as ocorrências dele, da mais recente para a mais antiga, com as medidas e o estado de cada uma. |
+| RF15 | Por fazer | Issue #22, o resumo das ocorrências por turma. |
+| RF16 | Feito | A pessoa entra com o nome de utilizador e a palavra-passe. O servidor guarda só o hash da palavra-passe. A sessão acaba ao fim de 30 minutos sem uso. Depois de 5 entradas falhadas com o mesmo nome, o nome fica bloqueado 5 minutos. Cada perfil só chega ao que lhe cabe. |
 
 ### Requisitos não funcionais
 
