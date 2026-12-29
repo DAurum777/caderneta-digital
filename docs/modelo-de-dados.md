@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as nove tabelas: utilizador, turma, aluno, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, sessao e tentativa.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as onze tabelas: utilizador, turma, aluno, encarregado, aluno_encarregado, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, sessao e tentativa.
 
 ## Os cinco módulos e as tabelas
 
@@ -50,6 +50,25 @@ Guarda os alunos. Só guardamos os dados mínimos. Não há morada nem telefone.
 | numero_processo | VARCHAR(20) | Único | Número de processo do aluno |
 | nome | VARCHAR(100) | | Nome completo |
 | turma_id | INT | Chave estrangeira para turma(id) | Turma do aluno |
+
+### encarregado
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| id | INT | Chave primária | Número do encarregado |
+| nome | VARCHAR(100) | | Nome |
+| contacto | VARCHAR(20) | | Telefone |
+
+### aluno_encarregado
+
+Liga cada aluno ao seu encarregado.
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| aluno_id | INT | Chave primária e estrangeira para aluno(id) | Aluno |
+| encarregado_id | INT | Chave estrangeira para encarregado(id) | Encarregado |
+
+Cada aluno tem um encarregado. Um encarregado tem um ou mais alunos.
 
 ### ocorrencia
 
