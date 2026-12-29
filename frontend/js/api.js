@@ -60,7 +60,9 @@ export const Api = {
   alunos: (turmaId) => pedir('GET', '/api/alunos?turma=' + encodeURIComponent(turmaId)),
   criarAluno: (aluno) => pedir('POST', '/api/alunos', aluno),
   criarOcorrencia: (ocorrencia) => pedir('POST', '/api/ocorrencias', ocorrencia),
-  historico: (alunoId) => pedir('GET', '/api/historico?aluno=' + encodeURIComponent(alunoId))
+  historico: (alunoId) => pedir('GET', '/api/historico?aluno=' + encodeURIComponent(alunoId)),
+  criarMedida: (medida) => pedir('POST', '/api/medidas', medida),
+  mudarMedida: (id, estado) => pedir('PUT', '/api/medidas/' + encodeURIComponent(id), { estado })
 };
 
 /* ------------------------------------------------------------------
