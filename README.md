@@ -147,9 +147,97 @@ Quem já tinha a base de dados criada corre outra vez o `schema.sql` e o `seed.s
 - Quem souber um nome de utilizador consegue bloquear essa conta durante 5 minutos, ao falhar de propósito.
 - O servidor responde mais depressa quando o utilizador não existe. Em teoria, quem mede o tempo de resposta consegue saber se um nome de utilizador existe.
 - Todos os coordenadores de turno vêem todas as turmas. Ainda não ligamos cada coordenador às suas turmas.
+
 ## Manual do utilizador
 
-Por fazer.
+Este manual explica como usar a aplicação. A aplicação abre no navegador, no computador ou no telemóvel.
+
+### Perfis
+
+Cada conta tem um perfil. O perfil decide o que aparece no ecrã.
+
+| Tarefa | Administrador | Coordenador de turno | Direcção |
+|---|---|---|---|
+| Ver turmas, alunos, medidas e histórico | Sim | Sim | Sim |
+| Criar e editar turmas | Sim | Não | Não |
+| Registar alunos | Não | Sim | Não |
+| Registar ocorrências | Não | Sim | Não |
+| Registar medidas e mudar o estado delas | Não | Sim | Não |
+
+### Entrar e sair
+
+1. Abre o endereço da aplicação no navegador.
+2. Escreve o utilizador e a palavra-passe. O botão "Mostrar" deixa ver o que escreveste.
+3. Carrega em Entrar. Aparece a página Turmas.
+
+Para sair, carrega em Sair, no menu.
+
+Atenção porque depois de 30 minutos sem uso, a aplicação pede para entrares outra vez. Depois de 5 entradas falhadas, esperas 5 minutos.
+
+### Menu
+
+O menu tem cinco páginas: Turmas, Alunos, Ocorrências, Medidas e Histórico.
+
+### Turmas
+
+A página mostra o nome, o turno, o curso e a classe de cada turma. Ver alunos abre a lista dos alunos dessa turma.
+
+Para criar uma turma (Administrador):
+
+1. Em Criar turma, escreve o nome, escolhe o turno e escreve o curso e a classe.
+2. Carrega em Criar turma.
+
+Para editar uma turma (Administrador):
+
+1. Na linha da turma, carrega em Editar.
+2. Muda os campos.
+3. Carrega em Guardar alterações. Para desistir, carrega em Cancelar.
+
+### Alunos
+
+Escolhe a turma para ver os alunos dela.
+
+Para registar um aluno (Coordenador de turno):
+
+1. Em Registar aluno, escreve o nome completo e o número de processo.
+2. Escolhe a turma.
+3. Carrega em Registar aluno.
+
+Cada número de processo só existe uma vez.
+
+### Ocorrências
+
+Só o Coordenador de turno regista ocorrências.
+
+1. Escolhe a turma e marca os alunos envolvidos. Se mudares de turma, os alunos já marcados continuam escolhidos.
+2. Confirma a data e a hora. A página preenche o momento actual. A data e a hora não ficam no futuro.
+3. Em "O que aconteceu", escreve pelo menos uma frase, com 10 a 2000 caracteres.
+4. Carrega em Registar ocorrência.
+
+Depois de registada, a ocorrência não se edita nem se apaga. Lê o texto antes de gravar.
+
+### Medidas
+
+1. Escolhe a turma e o aluno. Aparecem as ocorrências dele.
+2. Na ocorrência certa, escreve a medida em Nova medida, com pelo menos 5 caracteres.
+3. Para aplicar a mesma medida a outros alunos dessa ocorrência, marca os nomes deles.
+4. Carrega em Registar medida.
+
+A medida começa como Pendente. Quando o aluno a cumprir, carrega em Marcar como cumprida. Se te enganaste, carrega em Marcar como pendente. Cada aluno tem a sua medida, por isso o estado muda um de cada vez.
+
+### Histórico
+
+Escolhe a turma e o aluno. Aparecem as ocorrências em que ele entrou, da mais recente para a mais antiga, com as medidas e o estado de cada uma.
+
+### Quando algo corre mal
+
+| Mensagem ou problema | O que fazer |
+|---|---|
+| Utilizador ou palavra-passe errados | Confirma os dados. A palavra-passe distingue maiúsculas de minúsculas. |
+| Falhaste 5 vezes | Espera o tempo indicado e tenta outra vez. |
+| A página volta ao ecrã de entrar | A sessão terminou. Entra outra vez. |
+| Este aluno não tem ocorrências | Regista primeiro a ocorrência, na página Ocorrências. |
+| Não foi possível ligar ao servidor | Confirma a ligação e avisa quem gere o servidor. |
 
 ## Relatório de testes
 
