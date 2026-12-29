@@ -104,6 +104,7 @@ Ocorrências:
 
 - `POST /api/ocorrencias`: regista uma ocorrência com um ou mais alunos. O corpo tem `data` (por exemplo 2026-12-15), `hora` (por exemplo 10:30), `descricao` e `alunoIds` (a lista com os números dos alunos). O servidor guarda também o coordenador que a registou, tirado da sessão.
 - `GET /api/historico?aluno=ID`: mostra o histórico de um aluno. A resposta tem o `aluno` e as `ocorrencias` em que ele entrou, da mais recente para a mais antiga. Cada ocorrência tem `id`, `data`, `hora`, `descricao`, `medidas` e `alunos` (todos os que estiveram nela). Cada medida tem `id`, `ocorrenciaId`, `alunoId`, `descricao`, `estado` e `data`. Se o aluno não tiver ocorrências, a lista vem vazia. Responde 400 se faltar o número do aluno e 404 se o aluno não existir.
+- `GET /api/resumo?de=2026-12-01&ate=2026-12-31`: devolve, para cada turma, o número de ocorrências e de alunos envolvidos no período. Os três perfis consultam. Responde 400 se faltar uma data ou se o início ficar depois do fim.
 
 Medidas:
 
@@ -176,7 +177,7 @@ Atenção porque depois de 30 minutos sem uso, a aplicação pede para entrares 
 
 ### Menu
 
-O menu tem cinco páginas: Turmas, Alunos, Ocorrências, Medidas e Histórico.
+O menu tem seis páginas: Turmas, Alunos, Ocorrências, Medidas, Histórico e Resumo.
 
 ### Turmas
 
@@ -228,6 +229,10 @@ A medida começa como Pendente. Quando o aluno a cumprir, carrega em Marcar como
 ### Histórico
 
 Escolhe a turma e o aluno. Aparecem as ocorrências em que ele entrou, da mais recente para a mais antiga, com as medidas e o estado de cada uma.
+
+### Resumo
+
+A página mostra, para cada turma, quantas ocorrências houve e quantos alunos entraram nelas. Começa com o mês actual. Para ver outro período, escolhe as duas datas e carrega em Ver resumo. Uma ocorrência com alunos de duas turmas conta nas duas.
 
 ### Quando algo corre mal
 
