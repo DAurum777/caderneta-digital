@@ -1,12 +1,12 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. As tabelas utilizador, turma, aluno, ocorrencia, ocorrencia_aluno e medida existem no ficheiro database/schema.sql.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as oito tabelas: utilizador, turma, aluno, ocorrencia, ocorrencia_aluno, medida, sessao e tentativa.
 
 ## Os cinco módulos e as tabelas
 
 | Módulo | Tabelas | Estado |
 |---|---|---|
-| Entrar com palavra-passe e perfil | utilizador | Criada |
+| Entrar com palavra-passe e perfil | utilizador, sessao, tentativa | Criadas |
 | Turmas e alunos | turma, aluno | Criadas |
 | Ocorrências com vários alunos | ocorrencia, ocorrencia_aluno | Criadas |
 | Medidas | medida | Criada |
@@ -82,13 +82,39 @@ Guarda as medidas que o coordenador aplica a uma ocorrência.
 | Campo | Tipo | Chave | Descrição |
 |---|---|---|---|
 | id | INT | Chave primária | Número automático |
-| ocorrencia_id | INT | Chave estrangeira, junto com aluno_id, para ocorrencia_aluno| Ocorrência a que a medida responde |
+| ocorrencia_id | INT | Chave estrangeira, junto com aluno_id, para ocorrencia_aluno | Ocorrência a que a medida responde |
 | aluno_id | INT | Chave estrangeira, junto com ocorrencia_id, para ocorrencia_aluno | Aluno a quem a medida se aplica |
 | descricao | TEXT | | Medida aplicada |
-| estado | ENUM | | Pendente e Cumprida|
+| estado | ENUM | | Pendente ou Cumprida. Começa como Pendente |
 | data | DATE | | Dia da medida |
 
-Os valores do campo estado estão por preencher.
+Uma medida responde a um aluno numa ocorrência. A chave estrangeira junta os dois campos. Por isso o MySQL só aceita um aluno que esteve nessa ocorrência.
+
+Uma medida começa como Pendente. O coordenador marca-a como Cumprida quando o aluno a cumpre. Se se enganar, volta a marcá-la como Pendente.
+
+### sessao
+
+Guarda quem tem a sessão aberta. Quando a pessoa entra, o servidor cria uma linha e põe o código da sessão num cookie do navegador. O cookie é HttpOnly, por isso o JavaScript da página não o lê.
+
+| Campo | Tipo | Chave | Descrição |
+|---|---|---|---|
+| codigo | CHAR(43) | Chave primária | Código da sessão. O servidor gera 32 bytes aleatórios e escreve-os em Base64. A comparação distingue maiúsculas de minúsculas |
+| utilizador_id | INT | Chave estrangeira para utilizador(id) | Quem entrou |
+| ultimo_uso | DATETIME | | Momento do último pedido da pessoa |
+
+Cada pedido com sessão põe o ultimo_uso na hora actual. Depois de 30 minutos sem uso, a sessão deixa de valer e a pessoa entra outra vez. Quando a pessoa carrega em Sair, o servidor apaga a linha.
+
+### tentativa
+
+Conta as entradas falhadas de cada nome de utilizador. Serve para travar quem tenta adivinhar uma palavra-passe.
+
+| Campo | Tipo | Chave | Descrição |
+|---|---|---|---|
+| nome_utilizador | VARCHAR(50) | Chave primária | Nome que a pessoa escreveu na entrada. Não tem chave estrangeira, porque o nome escrito nem sempre existe |
+| falhas | INT | | Entradas falhadas seguidas. Começa em 0 |
+| bloqueado_ate | DATETIME | | Até quando o nome fica bloqueado. Fica vazio enquanto não há bloqueio |
+
+À quinta falha, o servidor bloqueia o nome durante 5 minutos e põe as falhas a zero. Com o nome bloqueado, o servidor nem confere a palavra-passe e responde 429. Uma entrada certa apaga a linha.
 
 ## Histórico do aluno
 
@@ -102,10 +128,12 @@ O histórico não tem tabela própria. É uma consulta que junta, para um aluno,
 | Um coordenador regista muitas ocorrências | ocorrencia.coordenador_id aponta para utilizador.id |
 | Uma ocorrência tem vários alunos e um aluno tem várias ocorrências | A tabela ocorrencia_aluno liga as duas |
 | Uma ocorrência tem várias medidas ou nenhuma, cada uma para um aluno dessa ocorrência | O par medida.ocorrencia_id e medida.aluno_id aponta para o par da tabela ocorrencia_aluno |
+| Um utilizador tem várias sessões | sessao.utilizador_id aponta para utilizador.id |
+| As entradas falhadas guardam-se pelo nome que a pessoa escreveu | tentativa.nome_utilizador não aponta para nenhuma tabela, porque o nome escrito nem sempre existe |
 
 ## Dados de teste
 
-O ficheiro database/seed.sql enche as tabelas utilizador, turma e aluno com dados fictícios. Tem 3 utilizadores, um por perfil, 3 turmas e 10 alunos. O schema.sql apaga as tabelas e cria-as de novo, por isso apaga também os dados. Corremos primeiro o schema.sql e depois o seed.sql.
+O ficheiro database/seed.sql enche as tabelas utilizador, turma e aluno com dados fictícios. Tem 3 utilizadores, um por perfil, 3 turmas e 10 alunos. As outras cinco tabelas começam vazias e a aplicação enche-as. O schema.sql apaga as tabelas e cria-as de novo, por isso apaga também os dados. Corremos primeiro o schema.sql e depois o seed.sql.
 
 Só corremos o schema.sql na primeira vez ou quando queremos recomeçar do zero, porque ele apaga os dados que a aplicação guardou.
 
