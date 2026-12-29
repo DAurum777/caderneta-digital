@@ -1,6 +1,6 @@
 # Modelo de dados
 
-Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as onze tabelas: utilizador, turma, aluno, encarregado, aluno_encarregado, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, sessao e tentativa.
+Este documento descreve as tabelas da base de dados caderneta, em MySQL 8. O ficheiro database/schema.sql cria as doze tabelas: utilizador, turma, aluno, encarregado, aluno_encarregado, ocorrencia, ocorrencia_aluno, pessoa_ocorrencia, medida, contacto, sessao e tentativa.
 
 ## Os cinco módulos e as tabelas
 
@@ -105,6 +105,20 @@ Guarda as testemunhas e os intervenientes de uma ocorrência.
 | nome | VARCHAR(100) | | Nome da pessoa |
 | funcao | ENUM | Aluno, Professor ou Funcionário | Função da pessoa |
 | tipo | ENUM | Testemunha ou Interveniente | O que a pessoa fez na ocorrência |
+
+### contacto
+
+Guarda cada contacto com um encarregado, por causa de um aluno numa ocorrência.
+
+| Campo | Tipo | Regra | O que guarda |
+| --- | --- | --- | --- |
+| id | INT | Chave primária | Número do contacto |
+| ocorrencia_id | INT | Chave estrangeira, junto com aluno_id, para ocorrencia_aluno | Ocorrência |
+| aluno_id | INT | Chave estrangeira, junto com ocorrencia_id, para ocorrencia_aluno | Aluno |
+| encarregado_id | INT | Chave estrangeira para encarregado(id) | Quem foi contactado |
+| data | DATE | | Dia do contacto |
+| modo | ENUM | Telefone, Mensagem ou Reunião | Como foi |
+| resumo | TEXT | | O que se disse |
 
 ### medida
 

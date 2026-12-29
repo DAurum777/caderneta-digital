@@ -77,9 +77,9 @@ public class EncarregadosController implements HttpHandler {
                 Json.erro(troca, 400, "O nome do encarregado é obrigatório, com 2 a 100 caracteres.");
                 return;
             }
-            // Algarismos e espaços, com + no início se for preciso
-            if (!contacto.matches("\\+?[0-9 ]{9,19}")) {
-                Json.erro(troca, 400, "O contacto é obrigatório. Escreve o número de telefone, com pelo menos 9 algarismos.");
+            // Tiramos os espaços e contamos: 9 algarismos, com +244 à frente se quiserem
+            if (contacto.length() > 20 || !contacto.replace(" ", "").matches("(\\+244)?[0-9]{9}")) {
+                Json.erro(troca, 400, "O contacto tem de ter 9 algarismos. Exemplo: 923 000 000 ou +244 923 000 000.");
                 return;
             }
         }

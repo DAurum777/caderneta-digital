@@ -2,6 +2,7 @@
 SET NAMES utf8mb4;
 
 -- As tabelas que apontam para outras apagam-se primeiro
+DROP TABLE IF EXISTS contacto;
 DROP TABLE IF EXISTS aluno_encarregado;
 DROP TABLE IF EXISTS encarregado;
 DROP TABLE IF EXISTS medida;
@@ -84,6 +85,20 @@ CREATE TABLE pessoa_ocorrencia (
     funcao ENUM('Aluno', 'Professor', 'Funcionário') NOT NULL,
     tipo ENUM('Testemunha', 'Interveniente') NOT NULL,
     FOREIGN KEY (ocorrencia_id) REFERENCES ocorrencia(id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- Contactos com os encarregados. Cada contacto é sobre um aluno numa ocorrência,
+-- por isso a ocorrência sabe se o encarregado já foi contactado
+CREATE TABLE contacto (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ocorrencia_id INT NOT NULL,
+    aluno_id INT NOT NULL,
+    encarregado_id INT NOT NULL,
+    data DATE NOT NULL,
+    modo ENUM('Telefone', 'Mensagem', 'Reunião') NOT NULL,
+    resumo TEXT NOT NULL,
+    FOREIGN KEY (ocorrencia_id, aluno_id) REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id),
+    FOREIGN KEY (encarregado_id) REFERENCES encarregado(id)
 ) DEFAULT CHARSET=utf8mb4;
 
 -- Uma medida responde a um aluno numa ocorrência. A chave estrangeira junta os dois campos,

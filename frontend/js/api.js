@@ -63,6 +63,7 @@ export const Api = {
   encarregados: () => pedir('GET', '/api/encarregados'),
   guardarEncarregado: (encarregado) => pedir('POST', '/api/encarregados', encarregado),
   criarOcorrencia: (ocorrencia) => pedir('POST', '/api/ocorrencias', ocorrencia),
+  criarContacto: (contacto) => pedir('POST', '/api/contactos', contacto),
   historico: (alunoId) => pedir('GET', '/api/historico?aluno=' + encodeURIComponent(alunoId)),
   criarMedida: (medida) => pedir('POST', '/api/medidas', medida),
   mudarMedida: (id, estado) => pedir('PUT', '/api/medidas/' + encodeURIComponent(id), { estado })

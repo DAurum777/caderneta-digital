@@ -1,9 +1,11 @@
 package ao.isptec.caderneta.controller;
 
 import ao.isptec.caderneta.dao.AlunoDao;
+import ao.isptec.caderneta.dao.ContactoDao;
 import ao.isptec.caderneta.dao.MedidaDao;
 import ao.isptec.caderneta.dao.OcorrenciaDao;
 import ao.isptec.caderneta.model.Aluno;
+import ao.isptec.caderneta.model.Contacto;
 import ao.isptec.caderneta.model.Historico;
 import ao.isptec.caderneta.model.Medida;
 import ao.isptec.caderneta.util.Json;
@@ -25,6 +27,7 @@ public class HistoricoController implements HttpHandler {
     private final AlunoDao alunoDao = new AlunoDao();
     private final OcorrenciaDao ocorrenciaDao = new OcorrenciaDao();
     private final MedidaDao medidaDao = new MedidaDao();
+    private final ContactoDao contactoDao = new ContactoDao();
 
     @Override
     public void handle(HttpExchange troca) throws IOException {
@@ -65,7 +68,8 @@ public class HistoricoController implements HttpHandler {
             return;
         }
         List<Medida> medidas = medidaDao.listarPorAluno(alunoId);
-        Json.enviar(troca, 200, new Historico(aluno, ocorrenciaDao.listarPorAluno(alunoId, medidas)));
+        List<Contacto> contactos = contactoDao.listarPorAluno(alunoId);
+        Json.enviar(troca, 200, new Historico(aluno, ocorrenciaDao.listarPorAluno(alunoId, medidas, contactos)));
     }
 
     // Procura o valor de "aluno" em "aluno=3". Devolve null se não vier
