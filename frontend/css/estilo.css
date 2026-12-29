@@ -124,11 +124,6 @@ th { font-size: 0.9rem; color: var(--apoio); font-weight: 600; background: #fbf9
 tbody th { font-size: 1rem; color: var(--texto); background: transparent; }
 ::placeholder { color: var(--apoio); opacity: 1; }
 
-.aviso-teste {
-  margin: 0; padding: 0.5rem 1rem; text-align: center; font-size: 0.9rem;
-  color: var(--marca); background: var(--destaque);
-}
-
 /* ---------- Página de entrada ---------- */
 
 .entrada { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }

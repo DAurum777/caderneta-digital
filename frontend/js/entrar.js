@@ -1,5 +1,5 @@
-import { Api, ErroApi, SIMULAR } from './api.js';
-import { mostrarErro, esconder, marcarInvalidos, criar } from './comum.js';
+import { Api, ErroApi } from './api.js';
+import { mostrarErro, esconder, marcarInvalidos } from './comum.js';
 
 const formulario = document.getElementById('form-entrar');
 const utilizador = document.getElementById('utilizador');
@@ -7,12 +7,6 @@ const palavraPasse = document.getElementById('palavra-passe');
 const zonaErro = document.getElementById('erro');
 const botao = document.getElementById('botao-entrar');
 const mostrar = document.getElementById('mostrar');
-
-if (SIMULAR) {
-  const aviso = criar('p', 'Modo de teste: contas fictícias. Ver docs/modelo-de-dados.md.', 'aviso-teste');
-  aviso.setAttribute('role', 'note');
-  document.body.prepend(aviso);
-}
 
 // Quem já tem sessão vai direto para as turmas.
 Api.eu().then(() => window.location.replace('turmas.html')).catch(() => { /* sem sessão: fica aqui */ });
