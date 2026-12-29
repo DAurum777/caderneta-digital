@@ -1,6 +1,6 @@
 // Funções partilhadas pelas páginas. Todo o texto vem para a página com textContent,
 // nunca com innerHTML, para que um texto do servidor nunca seja lido como código HTML.
-import { Api, ErroApi, SIMULAR } from './api.js';
+import { Api, ErroApi } from './api.js';
 
 export const PERFIL_ADMIN = 'Administrador';
 export const PERFIL_COORDENADOR = 'Coordenador de turno';
@@ -41,18 +41,9 @@ export function mensagemDe(e) {
   return e instanceof ErroApi || (e && e.message) ? e.message : 'Algo correu mal. Tenta outra vez.';
 }
 
-// Aviso visível quando a página usa respostas de teste.
-function avisoDeTeste() {
-  if (!SIMULAR) return;
-  const aviso = criar('p', 'Modo de teste: os dados desta página são fictícios e ficam só neste navegador.', 'aviso-teste');
-  aviso.setAttribute('role', 'note');
-  document.body.prepend(aviso);
-}
-
 // Prepara uma página que precisa de sessão: confirma quem entrou, preenche o menu e liga o botão Sair.
 // Sem sessão (401), volta ao ecrã de entrar.
 export async function iniciarPagina() {
-  avisoDeTeste();
   let eu;
   try {
     eu = await Api.eu();
