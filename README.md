@@ -20,7 +20,7 @@ Aplicação web para o coordenador de turno gerir turmas, alunos, ocorrências, 
 - Quadro Kanban: https://github.com/users/DAurum777/projects/1/views/1
 - Processo do grupo: [processo.md](processo.md)
 - Registo das sprints: [sprints](sprints/)
-- Aplicação publicada: ainda não existe
+- Aplicação publicada: https://caderneta-digital-bfyy.onrender.com
 
 ## Documentação técnica
 
