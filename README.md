@@ -163,11 +163,13 @@ Cada conta tem um perfil. O perfil decide o que aparece no ecrã.
 
 | Tarefa | Administrador | Coordenador de turno | Direcção |
 |---|---|---|---|
-| Ver turmas, alunos, medidas e histórico | Sim | Sim | Sim |
+| Ver turmas, alunos, encarregados, medidas, histórico e resumo | Sim | Sim | Sim |
 | Criar e editar turmas | Sim | Não | Não |
 | Registar alunos | Não | Sim | Não |
 | Registar ocorrências | Não | Sim | Não |
 | Registar medidas e mudar o estado delas | Não | Sim | Não |
+| Registar e retirar encarregados | Não | Sim | Não |
+| Registar contactos com os encarregados | Não | Sim | Não |
 
 ### Entrar e sair
 
@@ -200,7 +202,7 @@ Para editar uma turma (Administrador):
 
 ### Alunos
 
-Escolhe a turma para ver os alunos dela.
+Escolhe a turma para ver os alunos dela. Para procurar um aluno, escreve o nome na caixa Procurar por nome.
 
 Para registar um aluno (Coordenador de turno):
 
@@ -210,10 +212,10 @@ Para registar um aluno (Coordenador de turno):
 
 Cada número de processo só existe uma vez.
 
-Para registar o encarregado de educação:
+Para registar o encarregado de educação (Coordenador de turno):
 
-1. Escolhe a turma. A tabela mostra o encarregado de cada aluno.
-2. Em Encarregado de educação, escreve o nome e o contacto, ou escolhe um encarregado que já existe.
+1. Escolhe a turma. A tabela mostra os encarregados de cada aluno.
+2. Em Encarregado de educação, escreve o nome e o contacto, ou escolhe um encarregado que já existe. O contacto tem 9 algarismos, com +244 à frente se quiseres.
 3. Marca os alunos a seu cargo e carrega em Guardar encarregado.
 
 Cada aluno tem no máximo dois encarregados. Para corrigir um engano, carrega em Retirar na tabela e regista de novo. Os contactos já feitos ficam guardados.
@@ -257,6 +259,9 @@ A página mostra, para cada turma, quantas ocorrências houve e quantos alunos e
 | Falhaste 5 vezes | Espera o tempo indicado e tenta outra vez. |
 | A página volta ao ecrã de entrar | A sessão terminou. Entra outra vez. |
 | Este aluno não tem ocorrências | Regista primeiro a ocorrência, na página Ocorrências. |
+| O contacto tem de ter 9 algarismos | Escreve o número completo, sem letras. |
+| O aluno já tem dois encarregados | Na página Alunos, carrega em Retirar num deles e regista o novo. |
+| Para registar um contacto, falta o encarregado | Regista o encarregado na página Alunos. |
 | Não foi possível ligar ao servidor | Confirma a ligação e avisa quem gere o servidor. |
 
 ## Relatório de testes
