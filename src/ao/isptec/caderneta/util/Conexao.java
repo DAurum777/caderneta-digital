@@ -7,7 +7,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-// Abre ligações à base de dados MySQL com os dados do ficheiro config.properties
+// Abre ligações à base de dados MySQL. Online os dados vêm de variáveis de ambiente,
+// no nosso computador vêm do ficheiro config.properties
 public class Conexao {
 
     private static final String FICHEIRO = "config.properties";
@@ -30,6 +31,11 @@ public class Conexao {
 
     // Abre uma ligação nova. Quem a pede fecha-a no fim, com try-with-resources
     public static Connection abrir() throws SQLException {
+        // Se existir DB_URL, estamos online
+        String url = System.getenv("DB_URL");
+        if (url != null) {
+            return DriverManager.getConnection(url, System.getenv("DB_USER"), System.getenv("DB_PASSWORD"));
+        }
         Properties dados = lerConfig();
         return DriverManager.getConnection(
                 dados.getProperty("url"),

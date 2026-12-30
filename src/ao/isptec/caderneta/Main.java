@@ -24,7 +24,7 @@ import ao.isptec.caderneta.controller.EntrarController;
  */
 public class Main {
 
-    private static final int PORTA = 8080;
+    private static final int PORTA = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
 
     public static void main(String[] args) throws IOException {
         HttpServer servidor = HttpServer.create(new InetSocketAddress(PORTA), 0);
