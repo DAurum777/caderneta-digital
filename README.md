@@ -266,4 +266,80 @@ A página mostra, para cada turma, quantas ocorrências houve e quantos alunos e
 
 ## Relatório de testes
 
-Por fazer.
+Este relatório regista os testes do #58. O Paulo Gaspar correu os 34 casos a 30/12/2026, no navegador, com o servidor e o MySQL reais do computador dele. Os dados são os do `seed.sql`, todos fictícios. Os casos correm com `SIMULAR = false`, que é o valor de `frontend/js/api.js` no main, por isso falam com o servidor e o MySQL reais. A aplicação publicada online não faz parte destes testes.
+
+Resultado: 34 casos passaram e 0 falharam, em 34 casos. O caso 1 só passou depois de uma correcção, descrita em Falhas e correcções.
+
+### Como correr os casos
+
+1. Começa pelo caso 1, num clone novo, só com os passos da secção Documentação técnica. Isto deixa a base de dados limpa, com o `seed.sql`.
+2. Corre os outros casos por rondas, porque os últimos usam dados criados pelos primeiros. A ordem é esta: os casos sem entrar (5 a 9), depois o Administrador (2, 11, 12, 13, 20, 25, 32), depois o Coordenador de turno (3, 14, 16, 17, 18, 21, 22, 23, 26, 27, 28, 10) e no fim a Direcção (4, 15, 19, 24, 29, 30, 31, 33, 34).
+3. No caso 7, usa um utilizador inventado. Com uma conta verdadeira, ficas 5 minutos sem a poder usar.
+4. Os casos 16 e 30 usam a consola do navegador (F12, separador Consola). No Chrome, escreve primeiro `allow pasting` e carrega em Enter. Depois cola o comando. O resultado aparece como `403`.
+
+Caso 16, com a sessão do Coordenador de turno:
+
+```
+fetch('/api/turmas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({nome: 'X1', turno: 'Manhã', curso: 'Teste', classe: '1.ª'})}).then(r => r.status)
+```
+
+Caso 30, com a sessão da Direcção:
+
+```
+fetch('/api/medidas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ocorrenciaId: 1, alunoId: 1, descricao: 'Teste de acesso'})}).then(r => r.status)
+```
+
+### Casos de teste
+
+| Nº | Módulo | Perfil | Passos | Resultado esperado | Resultado obtido | Data | Testou |
+|---|---|---|---|---|---|---|---|
+| 1 | Entrar | Nenhum | Num clone novo, segue só os passos deste README: base de dados, config.properties, compilar e executar. Abre http://localhost:8080 e /api/saude. | Aparece o ecrã de entrar. O /api/saude mostra "baseDeDados":"ok". | Passou | 30/12/2026 | Paulo |
+| 2 | Entrar | Administrador | Entra com a conta administrador. | Abre a página Turmas. O menu mostra o nome e o perfil Administrador. | Passou | 30/12/2026 | Paulo |
+| 3 | Entrar | Coordenador de turno | Entra com a conta coordenador. | Abre a página Turmas. O menu mostra o nome e o perfil Coordenador de turno. | Passou | 30/12/2026 | Paulo |
+| 4 | Entrar | Direcção | Entra com a conta direccao. | Abre a página Turmas. O menu mostra o nome e o perfil Direcção. | Passou | 30/12/2026 | Paulo |
+| 5 | Entrar | Nenhum | Escreve o utilizador coordenador e uma palavra-passe errada. Carrega em Entrar. | Aparece a mensagem de utilizador ou palavra-passe errados. Ficas no ecrã de entrar. | Passou | 30/12/2026 | Paulo |
+| 6 | Entrar | Nenhum | Deixa os dois campos vazios e carrega em Entrar. | Aparece "Escreve o utilizador e a palavra-passe." | Passou | 30/12/2026 | Paulo |
+| 7 | Entrar | Nenhum | Falha 5 vezes a entrada com o utilizador inventado teste-bloqueio. Tenta uma sexta vez. | Depois das 5 falhas, a tentativa seguinte mostra "Falhaste 5 vezes. Espera 5 min e tenta outra vez." | Passou | 30/12/2026 | Paulo |
+| 8 | Entrar | Nenhum | Sem entrar, abre http://localhost:8080/turmas.html. | A página volta ao ecrã de entrar. | Passou | 30/12/2026 | Paulo |
+| 9 | Entrar | Nenhum | Sem entrar, abre http://localhost:8080/api/historico?aluno=1. | O servidor responde 401 com a mensagem "Ainda não entraste...". | Passou | 30/12/2026 | Paulo |
+| 10 | Entrar | Coordenador de turno | Carrega em Sair. Depois abre http://localhost:8080/turmas.html. | Voltas ao ecrã de entrar nos dois passos. | Passou | 30/12/2026 | Paulo |
+| 11 | Turmas e alunos | Administrador | Em Criar turma, escreve nome 13D, turno Noite, curso Informática e classe 13.ª. Carrega em Criar turma. | Aparece "Turma criada." e a 13D entra na tabela. | Passou | 30/12/2026 | Paulo |
+| 12 | Turmas e alunos | Administrador | Na linha da 13D, carrega em Editar. Muda o curso para Contabilidade e carrega em Guardar alterações. | Aparece "Turma guardada." e a tabela mostra o curso novo. | Passou | 30/12/2026 | Paulo |
+| 13 | Turmas e alunos | Administrador | Tenta criar uma turma sem escrever o curso. | Aparece a mensagem de que todos os campos são obrigatórios. O campo do curso fica marcado. | Passou | 30/12/2026 | Paulo |
+| 14 | Turmas e alunos | Coordenador de turno | Abre Turmas. | Vês as turmas. Não vês o formulário Criar turma nem a coluna Editar. Aparece a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 15 | Turmas e alunos | Direcção | Abre Turmas. | Vês as turmas. Não vês o formulário Criar turma nem a coluna Editar. Aparece a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 16 | Turmas e alunos | Coordenador de turno | Na consola do navegador, envia um POST para /api/turmas (comando mais abaixo). | O servidor responde 403. | Passou | 30/12/2026 | Paulo |
+| 17 | Turmas e alunos | Coordenador de turno | Em Alunos, escolhe a 10A no filtro. Em Registar aluno, escreve o nome Mariana Teixeira e o número de processo 2026011, com a turma 10A. Carrega em Registar aluno. | Aparece "Aluno registado." e a Mariana entra na tabela da 10A. | Passou | 30/12/2026 | Paulo |
+| 18 | Turmas e alunos | Coordenador de turno | Regista outro aluno com o mesmo número de processo, 2026011. | Aparece a mensagem de que já existe um aluno com esse número. Nada fica registado. | Passou | 30/12/2026 | Paulo |
+| 19 | Turmas e alunos | Direcção | Abre Alunos e escolhe a turma 10A. | Vês a lista de alunos, com a Mariana do caso 17. Não vês o formulário Registar aluno. Aparece a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 20 | Turmas e alunos | Administrador | Abre Alunos e escolhe a turma 10A. | Vês a lista de alunos. Não vês o formulário Registar aluno. Aparece a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 21 | Ocorrências | Coordenador de turno | Em Ocorrências, escolhe a 10A. Marca Beatriz Fernandes e Carlos Domingos. Em "O que aconteceu", escreve Discussão na sala durante a aula de Matemática. Carrega em Registar ocorrência. | Aparece "Ocorrência registada com 2 alunos." | Passou | 30/12/2026 | Paulo |
+| 22 | Ocorrências | Coordenador de turno | Marca um aluno e escreve só Atraso em "O que aconteceu". Carrega em Registar ocorrência. | Aparece a mensagem dos 10 a 2000 caracteres. Nada fica registado. | Passou | 30/12/2026 | Paulo |
+| 23 | Ocorrências | Coordenador de turno | Marca um aluno, escreve uma descrição com mais de 10 caracteres e muda a data para amanhã. Carrega em Registar ocorrência. | Aparece a mensagem de que a data e a hora ficam no futuro. Nada fica registado. | Passou | 30/12/2026 | Paulo |
+| 24 | Ocorrências | Direcção | Abre Ocorrências. | Não vês o formulário. Aparece só a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 25 | Ocorrências | Administrador | Abre Ocorrências. | Não vês o formulário. Aparece só a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 26 | Medidas | Coordenador de turno | Em Medidas, escolhe a 10A e a Beatriz Fernandes. Na ocorrência do caso 21, escreve em Nova medida: Pedir desculpa à turma. Marca Carlos Domingos em "Incluir também". Carrega em Registar medida. | Aparece "Medida registada para 2 alunos." A medida da Beatriz fica Pendente. | Passou | 30/12/2026 | Paulo |
+| 27 | Medidas | Coordenador de turno | Na medida da Beatriz, carrega em Marcar como cumprida. | O estado passa a Cumprida. O botão passa a Marcar como pendente. | Passou | 30/12/2026 | Paulo |
+| 28 | Medidas | Coordenador de turno | Escreve só Ok em Nova medida e carrega em Registar medida. | Aparece a mensagem dos 5 caracteres. Nada fica registado. | Passou | 30/12/2026 | Paulo |
+| 29 | Medidas | Direcção | Abre Medidas e escolhe a 10A e a Beatriz Fernandes. | Vês as medidas e o estado. Não vês o formulário nem os botões. Aparece a nota do perfil. | Passou | 30/12/2026 | Paulo |
+| 30 | Medidas | Direcção | Na consola do navegador, envia um POST para /api/medidas (comando mais abaixo). | O servidor responde 403. | Passou | 30/12/2026 | Paulo |
+| 31 | Histórico | Direcção | Abre Histórico. Escolhe a 10A e a Beatriz Fernandes. | Aparece a ocorrência da Beatriz, com a medida e o estado Cumprida. | Passou | 30/12/2026 | Paulo |
+| 32 | Histórico | Administrador | Abre Histórico. Escolhe a turma 11B e o aluno Fátima Gomes. | Aparece "Este aluno não tem ocorrências registadas." | Passou | 30/12/2026 | Paulo |
+| 33 | Histórico | Direcção | No histórico da Beatriz, procura o formulário Registar contacto. | O formulário não aparece. | Passou | 30/12/2026 | Paulo |
+| 34 | Histórico | Direcção | Abre http://localhost:8080/api/historico?aluno=9999. | O servidor responde 404 com a mensagem "Este aluno não existe...". | Passou | 30/12/2026 | Paulo |
+
+### Notas dos testes
+
+A versão testada é o main de 30/12/2026. O caso 1 deu problemas à primeira, na configuração. O ficheiro `config.exemplo.properties` tinha o url da base de dados partido em duas linhas, e o Java trata a segunda linha como outra propriedade, por isso o url fica cortado. A correcção está neste PR: o url ficou numa só linha e o caso passou. A procura de alunos por nome (#112) não faz parte destes 34 casos.
+
+### Falhas e correcções
+
+| Caso | O que aconteceu | Issue ou correcção |
+|---|---|---|
+| 1 | O arranque deu problemas na configuração. O `config.exemplo.properties` tinha o url partido em duas linhas. | Corrigido neste PR. O url ficou numa só linha. |
+
+### Captura de ecrã
+
+![Histórico da Beatriz Fernandes, com a ocorrência, a medida e o estado Cumprida](docs/testes/historico-beatriz.png)
+
+A captura mostra o resultado do caso 31. A ocorrência é de 30/12/2026 e os nomes são fictícios. Os textos da ocorrência (Gritou com o professor) e da medida (Limpeza na escola) são diferentes dos da tabela, mas o resultado é o mesmo.
