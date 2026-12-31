@@ -45,6 +45,11 @@
           <select id="filtro-turma" name="turma"></select>
         </div>
 
+        <div class="campo filtro" id="bloco-procura" hidden>
+          <label for="procurar-aluno">Procurar por nome</label>
+          <input id="procurar-aluno" name="procurar" type="search" autocomplete="off" placeholder="Escreve parte do nome">
+        </div>
+
         <div id="erro-lista" class="erro" role="alert" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></svg><span class="erro-texto"></span></div>
 
         <div class="tabela-caixa" id="caixa-alunos" hidden>
@@ -57,6 +62,7 @@
           </table>
         </div>
         <p class="vazio" id="sem-alunos" hidden>Esta turma ainda não tem alunos.</p>
+        <p class="vazio" id="sem-resultados" role="status" hidden>Nenhum aluno desta turma tem esse nome. Confirma o que escreveste.</p>
       </div>
 
       <p class="vazio" id="nota-perfil" hidden>O teu perfil só pode consultar os alunos. Quem os regista é o coordenador de turno.</p>

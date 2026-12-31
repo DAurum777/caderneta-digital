@@ -4,6 +4,9 @@ const filtro = document.getElementById('filtro-turma');
 const corpoTabela = document.getElementById('corpo-alunos');
 const caixaTabela = document.getElementById('caixa-alunos');
 const vazio = document.getElementById('sem-alunos');
+const semResultados = document.getElementById('sem-resultados');
+const blocoProcura = document.getElementById('bloco-procura');
+const procurar = document.getElementById('procurar-aluno');
 const semTurmas = document.getElementById('sem-turmas');
 const erroLista = document.getElementById('erro-lista');
 const legenda = document.getElementById('legenda');
@@ -28,6 +31,14 @@ const sucessoEncarregado = document.getElementById('sucesso-encarregado');
 
 let turmas = [];
 let podeRegistar = false;
+// Os alunos e os encarregados da turma escolhida. A procura por nome filtra estas listas sem falar com o servidor.
+let alunosDaTurma = [];
+let encarregadosDaTurma = [];
+
+// Tira os acentos e as maiúsculas, para a procura não os distinguir
+function simplificar(texto) {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 function preencherTurmas(select) {
   select.replaceChildren();
@@ -50,19 +61,30 @@ async function mostrarAlunos() {
     // Se a turma mudou enquanto esperava, esta resposta já não serve
     if (pedida !== filtro.value) return;
     mostrarEncarregados(alunos, encarregados);
-    corpoTabela.replaceChildren();
-    caixaTabela.hidden = alunos.length === 0;
-    vazio.hidden = alunos.length > 0;
-    alunos.forEach((a) => {
-      const linha = criar('tr');
-      const processoCelula = criar('th', a.numeroProcesso);
-      processoCelula.scope = 'row';
-      linha.append(processoCelula, criar('td', a.nome), celulaDosEncarregados(a, encarregados));
-      corpoTabela.append(linha);
-    });
+    alunosDaTurma = alunos;
+    encarregadosDaTurma = encarregados;
+    desenharTabela();
   } catch (e) {
     mostrarErro(erroLista, mensagemDe(e));
   }
+}
+
+// Desenha a tabela só com os alunos cujo nome tem o texto escrito na procura
+function desenharTabela() {
+  const texto = simplificar(procurar.value.trim());
+  const visiveis = alunosDaTurma.filter((a) => simplificar(a.nome).includes(texto));
+  corpoTabela.replaceChildren();
+  blocoProcura.hidden = alunosDaTurma.length === 0;
+  caixaTabela.hidden = visiveis.length === 0;
+  vazio.hidden = alunosDaTurma.length > 0;
+  semResultados.hidden = alunosDaTurma.length === 0 || visiveis.length > 0;
+  visiveis.forEach((a) => {
+    const linha = criar('tr');
+    const processoCelula = criar('th', a.numeroProcesso);
+    processoCelula.scope = 'row';
+    linha.append(processoCelula, criar('td', a.nome), celulaDosEncarregados(a, encarregadosDaTurma));
+    corpoTabela.append(linha);
+  });
 }
 
 // Os encarregados de um aluno. O coordenador tem um botão para retirar cada um
@@ -165,7 +187,10 @@ formEncarregado.addEventListener('submit', async (evento) => {
   }
 });
 
+procurar.addEventListener('input', desenharTabela);
+
 filtro.addEventListener('change', () => {
+  procurar.value = '';
   const endereco = new URL(window.location.href);
   endereco.searchParams.set('turma', filtro.value);
   window.history.replaceState(null, '', endereco);
@@ -200,6 +225,7 @@ formulario.addEventListener('submit', async (evento) => {
     turmaForm.value = turmaGravada;
     mostrarSucesso(sucesso, 'Aluno registado.');
     filtro.value = turmaGravada;
+    procurar.value = '';
     await mostrarAlunos();
     nome.focus();
   } catch (e) {
